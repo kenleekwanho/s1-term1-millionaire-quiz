@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#060b24" />
+<title>中一上學期考試｜百萬富翁溫習大挑戰（中史・中文）</title>
+<style>
+  :root {
+    --bg-deep: #05091e;
+    --bg-mid: #0c1744;
+    --bg-card: #101f59;
+    --border-cyan: #38bdf8;
+    --border-gold: #f59e0b;
+    --gold-light: #fde68a;
+    --gold-grad: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+    --hex-bg: linear-gradient(180deg, #132568 0%, #09133a 100%);
+    --hex-hover: linear-gradient(180deg, #1d398f 0%, #0f1f5c 100%);
+    --lock-bg: linear-gradient(180deg, #d97706 0%, #92400e 100%);
+    --ok-bg: linear-gradient(180deg, #16a34a 0%, #14532d 100%);
+    --bad-bg: linear-gradient(180deg, #dc2626 0%, #7f1d1d 100%);
+    --text-main: #f8fafc;
+    --text-muted: #cbd5e1;
+    --safe-bottom: env(safe-area-inset-bottom, 12px);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: radial-gradient(circle at 50% 0%, #172b73 0%, #081031 48%, #040717 100%);
+    color: var(--text-main);
+    font-family: "PingFang HK", "Noto Sans CJK HK", "Noto Sans CJK TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Studio spotlight rays */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 35% at 20% 0%, rgba(56, 189, 248, 0.14), transparent 70%),
+      radial-gradient(ellipse 60% 35% at 80% 0%, rgba(251, 191, 36, 0.12), transparent 70%);
+    z-index: 0;
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    min-height: 100dvh;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 12px calc(20px + var(--safe-bottom));
+  }
+
+  .hidden { display: none !important; }
+
+  /* Top Utility Bar */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .icon-btn {
+    background: rgba(16, 31, 89, 0.88);
+    border: 1.5px solid rgba(56, 189, 248, 0.6);
+    color: var(--text-main);
+    border-radius: 999px;
+    padding: 7px 11px;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: transform 0.12s, border-color 0.2s, background 0.2s;
+  }
+
+  .icon-btn:active { transform: scale(0.95); }
+  .icon-btn.gold { border-color: var(--border-gold); color: var(--gold-light); }
+
+  /* Studio Emblem (Home) */
+  .hero {
+    text-align: center;
+    padding: 12px 6px 10px;
+  }
+
+  .emblem {
+    width: 104px;
+    height: 104px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #2563eb 0%, #1e1b4b 62%, #090d26 100%);
+    border: 3px solid #fbbf24;
+    box-shadow: 0 0 28px rgba(251, 191, 36, 0.35), inset 0 0 18px rgba(56, 189, 248, 0.45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .emblem::after {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(56, 189, 248, 0.55);
+    animation: spinSlow 24s linear infinite;
+  }
+
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+  .emblem-title {
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    background: var(--gold-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .emblem-sub {
+    font-size: 11px;
+    color: #93c5fd;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    margin-top: 2px;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    background: linear-gradient(180deg, #ffffff 0%, #fde68a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero p {
+    margin: 8px 0 0;
+    font-size: 15.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+
+  .badge-pill {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.48);
+    color: #bae6fd;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  /* Subject Selection Cards */
+  .subject-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .subject-card {
+    background: linear-gradient(160deg, rgba(23, 45, 118, 0.92) 0%, rgba(9, 17, 54, 0.96) 100%);
+    border: 2px solid rgba(56, 189, 248, 0.55);
+    border-radius: 16px;
+    padding: 16px 16px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text-main);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.14s, border-color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  }
+
+  .subject-card:active { transform: scale(0.98); }
+  .subject-card.selected {
+    border-color: #fbbf24;
+    box-shadow: 0 0 22px rgba(251, 191, 36, 0.28);
+  }
+
+  .subject-card .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .subject-name {
+    font-size: 21px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .subject-tag {
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(251, 191, 36, 0.18);
+    border: 1px solid rgba(251, 191, 36, 0.55);
+    color: #fde68a;
+    white-space: nowrap;
+  }
+
+  .subject-desc {
+    margin: 9px 0 11px;
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .subject-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #93c5fd;
+  }
+
+  .stat-chip {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-weight: 600;
+  }
+
+  .action-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 16px;
+  }
+
+  .primary-btn {
+    width: 100%;
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: none;
+    background: var(--gold-grad);
+    color: #0f172a;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(245, 158, 11, 0.35);
+    transition: transform 0.12s, filter 0.15s;
+  }
+
+  .primary-btn:active { transform: scale(0.98); }
+
+  .secondary-btn {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(56, 189, 248, 0.6);
+    background: rgba(16, 31, 89, 0.82);
+    color: #e0f2fe;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.12s, background 0.15s;
+  }
+
+  .secondary-btn:active { transform: scale(0.98); }
+  .secondary-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .rules-box {
+    margin-top: 16px;
+    padding: 14px 15px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.58);
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    font-size: 14.5px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .rules-box strong { color: var(--gold-light); }
+
+  /* Game HUD */
+  .hud-strip {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 8px;
+    background: rgba(10, 20, 62, 0.88);
+    border: 1.5px solid rgba(56, 189, 248, 0.45);
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+  }
+
+  .hud-level {
+    font-size: 14.5px;
+    color: #93c5fd;
+    font-weight: 700;
+  }
+
+  .hud-prize {
+    font-size: 24px;
+    font-weight: 900;
+    color: #fbbf24;
+    letter-spacing: 0.4px;
+    line-height: 1.25;
+  }
+
+  .hud-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .safe-pill {
+    font-size: 13px;
+    color: #86efac;
+    background: rgba(22, 163, 74, 0.2);
+    border: 1px solid rgba(34, 197, 94, 0.5);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-weight: 700;
+  }
+
+  /* Lifelines Row */
+  .lifelines {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+
+  .life-btn {
+    background: radial-gradient(circle at 50% 30%, #1d3a8a 0%, #0b1644 100%);
+    border: 1.5px solid var(--border-cyan);
+    border-radius: 14px;
+    padding: 9px 4px;
+    color: #f8fafc;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.3;
+    transition: transform 0.12s, opacity 0.2s, border-color 0.2s;
+  }
+
+  .life-sub {
+    font-size: 11.5px;
+    font-weight: 600;
+    opacity: 0.85;
+    margin-top: 1px;
+  }
+
+  .life-btn:active:not(:disabled) { transform: scale(0.94); }
+  .life-btn.walk { border-color: rgba(251, 191, 36, 0.75); color: #fde68a; }
+  .life-btn:disabled {
+    opacity: 0.3;
+    border-color: #475569;
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+
+  /* Progress Dots */
+  .progress-dots {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+
+  .p-dot {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(148, 163, 184, 0.24);
+    transition: background 0.25s;
+  }
+
+  .p-dot.done { background: #22c55e; }
+  .p-dot.curr { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; }
+  .p-dot.safe { border: 1px solid rgba(251, 191, 36, 0.75); }
+
+  /* Question Box (Iconic Millionaire Lozenge) */
+  .question-panel {
+    background: var(--hex-bg);
+    border: 2px solid var(--border-cyan);
+    border-radius: 18px;
+    padding: 16px 16px 17px;
+    margin-bottom: 13px;
+    box-shadow: 0 0 24px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    position: relative;
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+
+  .q-topic {
+    color: #fde68a;
+    background: rgba(245, 158, 11, 0.18);
+    border: 1px solid rgba(251, 191, 36, 0.5);
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-weight: 800;
+  }
+
+  .q-diff {
+    color: #7dd3fc;
+    font-weight: 800;
+  }
+
+  .q-text {
+    font-size: 20.5px;
+    font-weight: 800;
+    line-height: 1.58;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  /* Helper Panel (Phone a Friend / Audience Poll) */
+  .helper-panel {
+    background: rgba(15, 23, 42, 0.94);
+    border: 2px solid #fbbf24;
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin-bottom: 12px;
+    font-size: 15.5px;
+    line-height: 1.6;
+    animation: fadeUp 0.22s ease;
+  }
+
+  .helper-title {
+    font-weight: 800;
+    color: #fde68a;
+    margin-bottom: 7px;
+    font-size: 15.5px;
+  }
+
+  .poll-bars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    align-items: end;
+    min-height: 112px;
+    padding: 8px 2px 2px;
+  }
+
+  .poll-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+
+  .poll-pct { font-size: 13.5px; font-weight: 800; color: #bae6fd; }
+  .poll-bar {
+    width: 100%;
+    max-width: 48px;
+    border-radius: 6px 6px 2px 2px;
+    background: linear-gradient(180deg, #38bdf8 0%, #2563eb 100%);
+    min-height: 4px;
+    transition: height 0.4s ease;
+  }
+  .poll-lbl { font-size: 15px; font-weight: 900; color: #fbbf24; }
+
+  /* 4 Options — 2x2 Grid (田字型兩欄兩列) */
+  .options-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .opt-btn {
+    width: 100%;
+    min-height: 92px;
+    padding: 11px 12px 13px;
+    border-radius: 15px;
+    border: 2px solid rgba(56, 189, 248, 0.7);
+    background: var(--hex-bg);
+    color: #f8fafc;
+    font-size: 16.5px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 6px;
+    line-height: 1.48;
+    word-break: break-word;
+    transition: transform 0.1s, background 0.18s, border-color 0.18s, opacity 0.25s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+  }
+
+  .opt-btn:active:not(:disabled) { transform: scale(0.975); }
+  .opt-btn:hover:not(:disabled) { background: var(--hex-hover); border-color: #7dd3fc; }
+
+  .opt-letter {
+    flex-shrink: 0;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: rgba(251, 191, 36, 0.2);
+    border: 1.5px solid rgba(251, 191, 36, 0.75);
+    color: #fde68a;
+    font-weight: 900;
+    font-size: 14.5px;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .opt-text {
+    display: block;
+    width: 100%;
+  }
+
+  .opt-btn.eliminated {
+    opacity: 0.18;
+    pointer-events: none;
+    border-color: #334155;
+  }
+
+  .opt-btn.locked {
+    background: var(--lock-bg);
+    border-color: #fde68a;
+    color: #ffffff;
+  }
+
+  .opt-btn.correct {
+    background: var(--ok-bg);
+    border-color: #4ade80;
+    box-shadow: 0 0 18px rgba(34, 197, 94, 0.45);
+    animation: pulseWin 0.45s ease 2;
+  }
+
+  .opt-btn.wrong {
+    background: var(--bad-bg);
+    border-color: #f87171;
+    box-shadow: 0 0 16px rgba(239, 68, 68, 0.4);
+  }
+
+  @keyframes pulseWin {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.018); }
+  }
+
+  /* Post-Answer Explanation & Memory Card */
+  .explain-card {
+    margin-top: 14px;
+    border-radius: 16px;
+    padding: 16px 16px 15px;
+    background: linear-gradient(180deg, rgba(15, 27, 74, 0.98) 0%, rgba(8, 14, 42, 0.99) 100%);
+    border: 2px solid var(--border-cyan);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    animation: fadeUp 0.25s ease;
+  }
+
+  .explain-card.is-ok { border-color: #4ade80; }
+  .explain-card.is-bad { border-color: #f87171; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .exp-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+  }
+
+  .exp-verdict {
+    font-size: 18.5px;
+    font-weight: 900;
+  }
+
+  .exp-verdict.ok { color: #4ade80; }
+  .exp-verdict.bad { color: #fca5a5; }
+
+  .exp-ans-pill {
+    font-size: 14.5px;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 8px;
+    background: rgba(34, 197, 94, 0.22);
+    border: 1px solid rgba(74, 222, 128, 0.55);
+    color: #bbf7d0;
+  }
+
+  .exp-block {
+    margin-bottom: 12px;
+    font-size: 16.5px;
+    line-height: 1.65;
+  }
+
+  .exp-label {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 7px;
+    margin-bottom: 5px;
+  }
+
+  .lbl-src { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; }
+  .lbl-why { background: rgba(251, 191, 36, 0.22); color: #fde68a; }
+  .lbl-tip { background: rgba(168, 85, 247, 0.25); color: #e9d5ff; }
+
+  .exp-text {
+    color: #f1f5f9;
+    margin: 0;
+  }
+
+  .exp-tip-box {
+    background: rgba(88, 28, 135, 0.3);
+    border-left: 4px solid #c084fc;
+    border-radius: 0 10px 10px 0;
+    padding: 10px 13px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: #f3e8ff;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  .exp-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  /* Prize Ladder Modal Drawer */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.78);
+    z-index: 50;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .modal-sheet {
+    width: 100%;
+    max-width: 520px;
+    max-height: 84dvh;
+    overflow-y: auto;
+    background: #0a143c;
+    border: 2px solid var(--border-gold);
+    border-radius: 18px;
+    padding: 16px 16px 18px;
+    box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.6);
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .modal-head h3 {
+    margin: 0;
+    font-size: 18.5px;
+    color: #fde68a;
+  }
+
+  .ladder-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .ladder-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 13px;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #93c5fd;
+  }
+
+  .ladder-row.safe {
+    color: #fde68a;
+    background: rgba(251, 191, 36, 0.14);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+  }
+
+  .ladder-row.passed {
+    color: #86efac;
+  }
+
+  .ladder-row.active {
+    background: var(--gold-grad);
+    color: #0f172a;
+    font-weight: 900;
+  }
+
+  /* Result Screen */
+  .result-card {
+    background: linear-gradient(160deg, rgba(20, 38, 102, 0.96) 0%, rgba(7, 13, 42, 0.98) 100%);
+    border: 2px solid #fbbf24;
+    border-radius: 20px;
+    padding: 22px 16px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  .result-trophy { font-size: 50px; margin-bottom: 6px; }
+  .result-title { font-size: 24px; font-weight: 900; color: #fde68a; margin: 0 0 6px; }
+  .result-prize { font-size: 36px; font-weight: 900; color: #4ade80; margin: 6px 0; }
+  .result-sub { font-size: 15.5px; color: var(--text-muted); margin: 0 0 16px; line-height: 1.6; }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .sum-box {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 12px;
+    padding: 11px 6px;
+  }
+
+  .sum-val { font-size: 22px; font-weight: 900; color: #ffffff; }
+  .sum-lbl { font-size: 13.5px; color: #93c5fd; margin-top: 3px; font-weight: 600; }
+
+  .review-list {
+    text-align: left;
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    max-height: 380px;
+    overflow-y: auto;
+  }
+
+  .rev-item {
+    background: rgba(15, 23, 42, 0.74);
+    border-left: 4px solid #f87171;
+    border-radius: 0 10px 10px 0;
+    padding: 12px 13px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .rev-item.ok { border-left-color: #4ade80; }
+  .rev-q { font-weight: 800; color: #ffffff; margin-bottom: 5px; }
+  .rev-a { color: #86efac; font-weight: 800; }
+  .rev-s { color: #7dd3fc; font-size: 13.5px; margin-top: 3px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- Top Utility Bar -->
+  <div class="top-bar">
+    <button id="btnHome" class="icon-btn hidden" onclick="confirmHome()">← 選科</button>
+    <div id="topTitle" style="font-size:15px;font-weight:800;color:#93c5fd;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">S.1 一月上學期考試溫習</div>
+    <div style="display:flex;gap:5px;flex-shrink:0;">
+      <button id="btnLadder" class="icon-btn gold hidden" onclick="toggleLadder(true)">🏆 獎金</button>
+      <button id="btnSound" class="icon-btn" onclick="toggleSound()" aria-label="音效開關">🔊 音效</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 1: HOME / SUBJECT SELECTION -->
+  <section id="screenHome">
+    <div class="hero">
+      <div class="emblem">
+        <div class="emblem-title">百萬富翁</div>
+        <div class="emblem-sub">S.1 TERM 1</div>
+      </div>
+      <h1>中一上學期・百萬富翁</h1>
+      <p>專為一月份上學期考試設計｜每題即時拆解<br />【答覆出處・解題原因・考點速記】</p>
+      <span class="badge-pill">元朗信義中學 S.1 上學期考核範圍（共 60 題精選題庫）</span>
+    </div>
+
+    <div class="subject-grid">
+      <button class="subject-card selected" id="cardChist" onclick="selectSubject('chist')">
+        <div class="card-top">
+          <div class="subject-name">📜 中國歷史科</div>
+          <span class="subject-tag">上學期 單元一至二</span>
+        </div>
+        <div class="subject-desc">
+          涵蓋：西周封建・宗法井田禮樂・春秋五霸與戰國變法・百家爭鳴・秦始皇統一（三公九卿／郡縣制／嶺南南海郡番禺縣／秦亡）・漢武帝獨尊儒術・太學與察舉制・張騫通西域與絲綢之路。
+        </div>
+        <div class="subject-stats" id="statsChist"></div>
+      </button>
+
+      <button class="subject-card" id="cardClang" onclick="selectSubject('clang')">
+        <div class="card-top">
+          <div class="subject-name">📖 中國語文科</div>
+          <span class="subject-tag">上學期 單元一至三</span>
+        </div>
+        <div class="subject-desc">
+          涵蓋：精讀《楊修之死》《岳飛之少年時代》《背影》・記敘六要素與順／倒／插敘・人物描寫與借事抒情・一字多義・標點詞性・反語修辭・實用文家書・文言人稱代詞與虛詞（之也以安因何）。
+        </div>
+        <div class="subject-stats" id="statsClang"></div>
+      </button>
+    </div>
+
+    <div class="action-stack">
+      <button class="primary-btn" onclick="startGame('millionaire')">🎯 開始百萬富翁挑戰（15 關衝擊 $1,000,000）</button>
+      <button id="btnWrongMode" class="secondary-btn" onclick="startGame('wrong')">📝 錯題重溫特訓（0 題待攻克）</button>
+    </div>
+
+    <div class="rules-box">
+      <strong>遊戲玩法與溫習貼士：</strong><br />
+      1. 每局由淺入深挑戰 <strong>15 道四選一題目</strong>，第 5 關（$8,000）與第 10 關（$60,000）設保險線。<br />
+      2. 善用三大經典錦囊：<strong>50:50 刪兩錯項</strong>、<strong>致電老師問提示</strong>、<strong>現場觀眾投票</strong>。<br />
+      3. <strong>每題作答後均顯示詳細解題、課本出處與記憶口訣</strong>；答錯亦可選擇「溫習模式復活繼續」，確保每次練習都溫得紮實！
+    </div>
+  </section>
+
+  <!-- SCREEN 2: GAMEPLAY ARENA -->
+  <section id="screenGame" class="hidden">
+    <div class="hud-strip">
+      <div>
+        <div class="hud-level" id="hudLevel">第 1 / 15 題 · 基礎熱身</div>
+        <div class="hud-prize" id="hudPrize">$1,000</div>
+      </div>
+      <div class="hud-right">
+        <span class="safe-pill" id="hudSafe">保險線：$0</span>
+        <span id="hudSubjBadge" style="font-size:13px;color:#cbd5e1;font-weight:700;">中國歷史科</span>
+      </div>
+    </div>
+
+    <div class="progress-dots" id="progressDots"></div>
+
+    <div class="lifelines" id="lifelinesBar">
+      <button class="life-btn" id="life5050" onclick="use5050()">
+        <span>✂️ 50:50</span>
+        <span class="life-sub">刪兩錯項</span>
+      </button>
+      <button class="life-btn" id="lifePhone" onclick="usePhone()">
+        <span>📞 問老師</span>
+        <span class="life-sub">錦囊提示</span>
+      </button>
+      <button class="life-btn" id="lifeAudience" onclick="useAudience()">
+        <span>📊 問觀眾</span>
+        <span class="life-sub">民意投票</span>
+      </button>
+      <button class="life-btn walk" id="lifeWalk" onclick="walkAway()">
+        <span>🏃 離場</span>
+        <span class="life-sub">見好就收</span>
+      </button>
+    </div>
+
+    <div class="question-panel">
+      <div class="q-meta">
+        <span class="q-topic" id="qTopic">單元一・西周封建</span>
+        <span class="q-diff" id="qDiff">★ 基礎必取</span>
+      </div>
+      <p class="q-text" id="qText">題目載入中……</p>
+    </div>
+
+    <div id="helperPanel" class="helper-panel hidden"></div>
+
+    <div class="options-list" id="optionsList"></div>
+
+    <div id="explainCard" class="explain-card hidden"></div>
+  </section>
+
+  <!-- SCREEN 3: RESULT & REVIEW -->
+  <section id="screenResult" class="hidden">
+    <div class="result-card">
+      <div class="result-trophy" id="resTrophy">🏆</div>
+      <h2 class="result-title" id="resTitle">挑戰完成！</h2>
+      <div class="result-prize" id="resPrize">$0</div>
+      <p class="result-sub" id="resSub"></p>
+
+      <div class="summary-grid">
+        <div class="sum-box">
+          <div class="sum-val" id="sumCorrect">0</div>
+          <div class="sum-lbl">答對題數</div>
+        </div>
+        <div class="sum-box">
+          <div class="sum-val" id="sumAcc">0%</div>
+          <div class="sum-lbl">正確率</div>
+        </div>
+        <div class="sum-box">
+          <div class="sum-val" id="sumWrong">0</div>
+          <div class="sum-lbl">已存錯題</div>
+        </div>
+      </div>
+
+      <div class="action-stack" style="margin-top:8px;">
+        <button class="primary-btn" onclick="startGame('millionaire')">🔄 再挑戰一局（重新抽題）</button>
+        <button class="secondary-btn" onclick="goHome()">📚 返回切換學科／錯題特訓</button>
+      </div>
+
+      <div style="text-align:left;margin-top:16px;font-size:15.5px;font-weight:800;color:#fde68a;">
+        📋 本局答題重溫（錯題排於最前）：
+      </div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+  </section>
+
+</div>
+
+<!-- PRIZE LADDER MODAL -->
+<div id="ladderModal" class="modal-backdrop hidden" onclick="if(event.target===this) toggleLadder(false)">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3>🏆 百萬富翁獎金階梯（15 關）</h3>
+      <button class="icon-btn" onclick="toggleLadder(false)">✕ 關閉</button>
+    </div>
+    <div class="ladder-list" id="ladderList"></div>
+  </div>
+</div>
+
+<script>
+// ==================== 15-LEVEL HK MILLIONAIRE PRIZE LADDER ====================
+const PRIZES = [
+  1000, 2000, 3000, 4000, 8000,
+  10000, 20000, 30000, 40000, 60000,
+  80000, 150000, 250000, 500000, 1000000
+];
+const SAFE_LEVELS = [4, 9]; // 0-indexed: Q5 ($8,000), Q10 ($60,000)
+
+// ==================== QUESTION BANK (60 VERIFIED S.1 TERM 1 QUESTIONS) ====================
+// tier: 1 = 基礎必取 (Lv 1-5), 2 = 進階考點 (Lv 6-10), 3 = 滿分挑戰 (Lv 11-15)
+const BANK = {
+  chist: [
+    // ---------- TIER 1 (10 questions) ----------
+    {
+      id: "ch1", tier: 1, topic: "單元一・西周封建",
+      q: "西周實行封建制度，周天子把土地和人民分封給諸侯，並訂立了五等爵位。下列哪項的爵位由高至低排列正確？",
+      opts: ["公、侯、伯、子、男", "公、伯、侯、男、子", "侯、公、伯、子、男", "王、公、侯、伯、男"],
+      ans: 0,
+      source: "《現代初中中國歷史（第三版）》中一 單元一：西周封建",
+      reason: "西周封建爵位由高至低依次為「公、侯、伯、子、男」五等，各級貴族按爵位高低領有不同面積的封地與軍隊數目。「王」是最高統治者（周天子），並不屬於諸侯五等爵位之內。",
+      tip: "口訣記住五字序：「公侯伯子男」，天子在五等之上！"
+    },
+    {
+      id: "ch2", tier: 1, topic: "單元一・宗法制度",
+      q: "西周為配合封建制度、避免貴族爭奪王位和爵位而推行「宗法制度」。宗法制最核心的繼承原則是甚麼？",
+      opts: ["兄終弟及制", "嫡長子繼承制", "禪讓推舉制", "功勳冊封制"],
+      ans: 1,
+      source: "《現代初中中國歷史（第三版）》中一 單元一：西周封建（宗法制度）",
+      reason: "宗法制規定由正妻所生的長子（嫡長子）繼承王位或爵位，稱為「大宗」；其餘庶子則分封為次一級貴族，稱為「小宗」，小宗必須服從大宗，藉此把血緣關係與政治從屬關係結合。",
+      tip: "宗法核心＝「嫡長子繼承」，大宗領小宗，止紛爭穩江山。"
+    },
+    {
+      id: "ch3", tier: 1, topic: "單元一・井田與禮樂",
+      q: "西周的「井田制」把方形農田劃分為九塊，農民在耕作時必須遵守哪一項規定？",
+      opts: ["只須耕種中央公田，毋須繳稅", "先耕種周圍八塊私田，再耕種公田", "先共同耕種中央公田，才可耕種各自私田", "九塊農田全部歸農民私有，可自由買賣"],
+      ans: 2,
+      source: "《現代初中中國歷史（第三版）》中一 單元一：西周封建（井田制）",
+      reason: "井田制呈「井」字形，中央一塊為「公田」（收成歸領主），周圍八塊為「私田」（分給八家農民耕種維生）。農民必須「先公後私」，集體先耕公田，且土地歸周王所有不得買賣。",
+      tip: "「井」字九格＝中公外八私，記住四字：「先公後私」！",
+    },
+    {
+      id: "ch4", tier: 1, topic: "單元一・平王東遷",
+      q: "犬戎攻破西周都城鎬京、殺死周幽王後，周平王於公元前 770 年被迫東遷至哪裏，開展東周時期？",
+      opts: ["咸陽", "洛邑", "大興", "臨淄"],
+      ans: 1,
+      source: "《現代初中中國歷史（第三版）》中一 單元一：春秋戰國",
+      reason: "西周原都鎬京（今西安一帶）遭犬戎焚毀後殘破不堪，周平王於公元前 770 年東遷至洛邑（今河南洛陽），史稱「平王東遷」。此後周王室勢微，進入春秋、戰國時代。",
+      tip: "西周都「鎬京」→ 前 770 年平王東遷「洛邑」（東周開始）。"
+    },
+    {
+      id: "ch5", tier: 1, topic: "單元一・春秋霸業",
+      q: "春秋時期諸侯爭霸，哪一位君主任用管仲改革，提出「尊王攘夷」口號並成為首位霸主？",
+      opts: ["晉文公", "楚莊王", "齊桓公", "秦穆公"],
+      ans: 2,
+      source: "《現代初中中國歷史（第三版）》中一 單元一：春秋戰國（春秋五霸）",
+      reason: "齊桓公重用賢相管仲整頓內政軍備，並以「尊王攘夷」（尊崇周天子、抵禦外族入侵）為號召，多次會盟諸侯（如葵丘之盟），成為春秋五霸之首。",
+      tip: "「齊桓用管仲，尊王又攘夷，春秋第一霸」。"
+    },
+    {
+      id: "ch6", tier: 1, topic: "單元一・百家爭鳴",
+      q: "春秋戰國時期「百家爭鳴」，哪一個學派主張「嚴刑峻法」、「以法治國」，成為秦國變法圖強的指導思想？",
+      opts: ["儒家", "道家", "墨家", "法家"],
+      ans: 3,
+      source: "《現代初中中國歷史（第三版）》中一 單元一：百家爭鳴",
+      reason: "法家代表人物包括商鞅、韓非子，主張加強君權、獎勵耕戰、明法重罰，非常切合戰國諸侯急求富國強兵的需要；儒家重仁禮、道家重無為、墨家重兼愛非攻。",
+      tip: "四大家核心：儒仁禮、道無為、墨兼愛、法嚴刑！"
+    },
+    {
+      id: "ch7", tier: 1, topic: "單元二・秦統一六國",
+      q: "公元前 221 年，秦王嬴政先後滅掉六國，建立中國歷史上首個大一統中央集權帝國，並定都於何處？",
+      opts: ["咸陽", "長安", "洛陽", "邯鄲"],
+      ans: 0,
+      source: "《現代初中中國歷史（第三版）》中一 單元二：秦的統一",
+      reason: "秦滅韓、趙、魏、楚、燕、齊六國後定都「咸陽」（今陝西咸陽），嬴政自稱「始皇帝」，確立皇帝獨尊制。「長安」則是西漢都城。",
+      tip: "前 221 年秦統一定都「咸陽」；滅六國順序口訣：「喊趙薇去演戲」（韓趙魏楚燕齊）。"
+    },
+    {
+      id: "ch8", tier: 1, topic: "單元二・秦統一措施",
+      q: "秦始皇推行「書同文」政策以利政令推行與文化交流，他下令全國統一使用哪一種標準字體？",
+      opts: ["甲骨文", "大篆", "小篆", "楷書"],
+      ans: 2,
+      source: "《現代初中中國歷史（第三版）》中一 單元二：秦的統一措施",
+      reason: "秦始皇採納丞相李斯的建議，簡化秦國原有大篆，頒布字形工整劃一的「小篆」通行全國（後來民間再簡化出隸書），消除六國文字分歧。",
+      tip: "秦統一三件寶：字用「小篆」、錢用「半兩錢」、長城連「秦趙燕」。"
+    },
+    {
+      id: "ch9", tier: 1, topic: "單元二・漢初治策",
+      q: "西漢建立之初，經歷秦末戰亂，社會殘破、民生凋敝。漢高祖至文帝、景帝主要採用哪一家思想來休養生息？",
+      opts: ["法家嚴刑峻法", "道家無為而治", "墨家節葬非樂", "陰陽家五行說"],
+      ans: 1,
+      source: "《現代初中中國歷史（第三版）》中一 單元二：西漢初年的統治",
+      reason: "漢初統治者鑑於秦朝急政暴虐而亡，推行黃老道家「無為而治」、輕徭薄賦、與民休息，對匈奴暫採和親政策，終造就「文景之治」的富足局面。",
+      tip: "漢初重「道家無為」（休養生息）→ 漢武帝改「獨尊儒術」（積極有為）。"
+    },
+    {
+      id: "ch10", tier: 1, topic: "單元二・張騫通西域",
+      q: "漢武帝派遣張騫出使西域，成功開闢了連接中國與中亞、西亞乃至歐洲的著名商貿文化通道，這條通道稱為甚麼？",
+      opts: ["茶馬古道", "大運河", "絲綢之路", "海上香料之路"],
+      ans: 2,
+      source: "《現代初中中國歷史（第三版）》中一 單元二：兩漢通西域及中外文化交流",
+      reason: "張騫兩次出使西域打通河西走廊與西域交通，中國精美的絲綢經此運往中亞、波斯以至羅馬帝國，後世稱為「絲綢之路」，大大促進中外物產與文化交流。",
+      tip: "張騫兩通西域＝打通「絲綢之路」，葡萄、石榴、胡桃、汗血馬齊入漢！"
+    },
+
+    // ---------- TIER 2 (10 questions) ----------
+    {
+      id: "ch11", tier: 2, topic: "單元一・西周兩次分封",
+      q: "西周的封建制度經歷了兩次大規模分封，其中「第二次分封」是由誰在平定「管蔡之亂（東征）」後主持推行的？",
+      opts: ["周文王", "周武王", "周公旦", "周宣王"],
+      ans: 2,
+      source: "《現代初中中國歷史（第三版）》中一 單元一：西周封建（兩次分封）",
+      reason: "第一次分封由周武王滅商後推行；武王死後三監與商遺民叛亂，周公旦（周公）輔佐成王東征平亂後推行第二次分封，大封同姓宗室與功臣（如魯、齊、衛、晉），並營建東都洛邑以鎮撫東方。",
+      tip: "第一次＝武王克商；第二次＝周公東征（大封宗室、固守東方）。"
+    },
+    {
+      id: "ch12", tier: 2, topic: "單元一・禮樂制度",
+      q: "周公制禮作樂，西周「禮樂制度」包含「禮」與「樂」兩方面，它們分別發揮甚麼社會功能？",
+      opts: ["禮用來鼓勵商業，樂用來操練軍隊", "禮用來「別異」以明尊卑等級，樂用來「和同」以融洽貴族感情", "禮與樂均專為平民祭祀祖先而設", "禮用來廢除階級，樂用來選拔官員"],
+      ans: 1,
+      source: "《現代初中中國歷史（第三版）》中一 單元一：西周封建（禮樂制度）",
+      reason: "「禮」規定各級貴族在祭祀、朝覲、喪葬、器用上的嚴格等級規範（如天子九鼎、諸侯七鼎），作用在於「別異」；「樂」則藉音樂舞蹈調和氣氛，作用在於「和同」，一別一和鞏固封建秩序。",
+      tip: "禮樂雙功能：「禮＝別異（分尊卑）」、「樂＝和同（促和諧）」。"
+    },
+    {
+      id: "ch13", tier: 2, topic: "單元一・戰國變法",
+      q: "戰國時期各國紛紛變法圖強。下列哪一組「君主／改革者與變法措施」配對完全正確？",
+      opts: ["商鞅（秦）— 推行胡服騎射", "趙武靈王（趙）— 推行胡服騎射，增強騎兵戰力", "管仲（齊）— 焚書坑儒與統一小篆", "商鞅（秦）— 恢復井田制與世襲爵位"],
+      ans: 1,
+      source: "《現代初中中國歷史（第三版）》中一 單元一：戰國七雄與變法圖強",
+      reason: "趙武靈王效法北方游牧民族穿緊身窄袖胡服、練習騎馬射箭（「胡服騎射」），令趙國軍力大增；秦孝公任用商鞅變法則是廢井田、獎耕戰、依軍功授爵及行連坐法。",
+      tip: "秦商鞅＝獎耕戰廢井田；趙武靈王＝胡服騎射！"
+    },
+    {
+      id: "ch14", tier: 2, topic: "單元二・秦中央官制",
+      q: "秦始皇在中央設立「三公九卿制」以互相牽制、鞏固皇權。下列哪一項正確描述「三公」各自的職責？",
+      opts: ["丞相掌軍事、太尉掌政務、御史大夫掌財政", "丞相掌行政、太尉掌軍事、御史大夫掌監察與副丞相", "丞相掌監察、太尉掌司法、御史大夫掌祭祀", "三公皆為地方郡守，每三年輪流進京匯報"],
+      ans: 1,
+      source: "《現代初中中國歷史（第三版）》中一 單元二：秦的中央集權制度",
+      reason: "秦代中央「三公」分工明確：丞相協助皇帝處理全國政務；太尉掌管全國軍事（但調兵須憑皇帝虎符）；御史大夫掌管群臣奏章與監察百官。三公互相制衡，最終大權收歸皇帝。",
+      tip: "三公六字訣：「丞政、太軍、御監」！考試高頻必考！"
+    },
+    {
+      id: "ch15", tier: 2, topic: "單元二・秦郡縣與香港",
+      q: "秦始皇廢除封建、在全國推行「郡縣制」，南征百越後設嶺南三郡。按此劃分，現今香港地區在秦代隸屬於哪一郡縣？",
+      opts: ["桂林郡 番禺縣", "象郡 臨洮縣", "南海郡 番禺縣", "九原郡 咸陽縣"],
+      ans: 2,
+      source: "《現代初中中國歷史（第三版）》中一 單元二：秦的疆域與郡縣制（元朗信義中學高頻必考點）",
+      reason: "秦始皇南平百越後，在嶺南設置桂林郡、象郡、南海郡三郡。其中廣東珠江三角洲及香港一帶隸屬「南海郡番禺縣」，這是香港正式納入中國中央行政版圖的重要起點。",
+      tip: "元朗信義必背考點：秦時香港屬「南海郡・番禺縣」！嶺南三郡＝桂林、象、南海。"
+    },
+    {
+      id: "ch16", tier: 2, topic: "單元二・秦代長城",
+      q: "秦始皇命大將蒙恬北擊匈奴後，把戰國時期哪三個北方諸侯國原有的舊長城連接並修築成「萬里長城」？",
+      opts: ["秦、趙、燕", "秦、齊、楚", "韓、趙、魏", "燕、齊、魯"],
+      ans: 0,
+      source: "《現代初中中國歷史（第三版）》中一 單元二：秦的邊防與長城",
+      reason: "戰國時位處北方邊境的秦、趙、燕三國均曾修築長城防禦匈奴。秦始皇統一後，將三國舊長城修繕連接，西起臨洮、東至遼東，成為萬里長城。",
+      tip: "長城三舊國＝「秦、趙、燕」（西臨洮 → 東遼東）。"
+    },
+    {
+      id: "ch17", tier: 2, topic: "單元二・秦朝滅亡",
+      q: "公元前 209 年，陳勝、吳廣在「大澤鄉」率眾揭竿而起，爆發中國歷史上首次大規模農民起義。引發這次起義的直接導火線是甚麼？",
+      opts: ["反抗漢武帝加徵鹽鐵稅", "徵發赴漁陽戍邊途中遇大雨失期，按秦法失期當斬", "不滿焚書坑儒而為儒生伸冤", "不滿分封諸侯王削弱地方"],
+      ans: 1,
+      source: "《現代初中中國歷史（第三版）》中一 單元二：秦的暴政與滅亡",
+      reason: "陳勝、吳廣奉命徵發九百戍卒前往漁陽戍邊，行至大澤鄉遇大雨道路不通無法如期抵達；秦朝刑法極其嚴苛，「失期，法皆斬」，二人遂號召起義，反映秦朝嚴刑峻法與役民過度終致亡國。",
+      tip: "秦亡兩大主因（論述題必背）：1. 役民過度（長城／宮陵）；2. 嚴刑峻法（失期當斬、連坐）。"
+    },
+    {
+      id: "ch18", tier: 2, topic: "單元二・漢武帝獨尊儒術",
+      q: "漢武帝接納哪一位儒學大師的建議，推行「罷黜百家，獨尊儒術」，使儒家思想從此成為中國二千多年來的正統思想？",
+      opts: ["李斯", "董仲舒", "蕭何", "張良"],
+      ans: 1,
+      source: "《現代初中中國歷史（第三版）》中一 單元二：漢武帝獨尊儒術",
+      reason: "大儒董仲舒向漢武帝進呈《天人三策》，主張「罷黜百家，獨尊儒術」以統一全國思想、鞏固中央集權。漢武帝採納其建議，重用儒生（如田蚡、王臧、公孫弘），並於京師設太學教授五經。",
+      tip: "「武帝聽董仲舒，罷黜百家、獨尊儒術」。"
+    },
+    {
+      id: "ch19", tier: 2, topic: "單元二・士人政府",
+      q: "漢武帝設立「太學」與推行「察舉制」，對西漢政局產生了甚麼深遠影響？",
+      opts: ["令軍功貴族永遠壟斷中央大權", "促使以儒生為主體的「士人政府」逐步形成", "完全廢除郡縣制並恢復西周封建", "令法家酷吏取代所有儒家官員"],
+      ans: 1,
+      source: "《現代初中中國歷史（第三版）》中一 單元二：漢武帝文治（元朗信義資料題高頻主題）",
+      reason: "漢武帝設太學、置五經博士培養儒生（博士弟子員成績優異可直接補官），同時令地方官按「孝廉」等科目舉薦賢才（「察舉制」），打破貴族與軍功門第壟斷，形成以儒家知識分子為主的「士人政府」。",
+      tip: "太學（育才）＋察舉制（舉孝廉）＝建立「士人政府」！上學期資料題常客！"
+    },
+    {
+      id: "ch20", tier: 2, topic: "單元二・河西四郡",
+      q: "漢武帝派大將衛青、霍去病大破匈奴，奪取河西走廊後，設置了「河西四郡」以保障通往西域的要道。下列哪項全部屬於河西四郡？",
+      opts: ["武威、張掖、酒泉、敦煌", "桂林、象郡、南海、九原", "咸陽、長安、洛陽、臨洮", "遼東、漁陽、臨洮、番禺"],
+      ans: 0,
+      source: "《現代初中中國歷史（第三版）》中一 單元二：漢武帝伐匈奴與通西域",
+      reason: "霍去病奪取河西走廊後，漢廷先後設立武威、張掖、酒泉、敦煌四郡（合稱「河西四郡」），既切斷匈奴與羌人的聯繫，亦為絲綢之路提供堅實的軍事和補給保障。",
+      tip: "河西四郡口訣：「武張酒敦」（武威、張掖、酒泉、敦煌）。"
+    },
+
+    // ---------- TIER 3 (10 questions) ----------
+    {
+      id: "ch21", tier: 3, topic: "單元一・諸侯義務與封建瓦解",
+      q: "在西周封建制度下，受封諸侯必須向周天子履行多項義務。下列哪一項「並不屬於」諸侯對天子的常規義務？",
+      opts: ["定期前往王畿朝覲天子並繳納貢賦", "在王室受外敵侵擾時出兵勤王、保衛天子", "把封國官員任免權完全交回周天子每兩年輪調", "協助天子鎮守疆土並定期隨同出征"],
+      ans: 2,
+      source: "《現代初中中國歷史（第三版）》中一 單元一：西周封建（諸侯權利與義務）",
+      reason: "西周諸侯在封國內享有世襲統治權、設官權、徵稅權與軍權（這正是封建制與秦代郡縣制的最大分別！）。諸侯對天子的義務主要是朝覲、納貢、鎮守疆土與出兵勤王，並無由中央兩年輪調官員之制。",
+      tip: "辨清兩制差異：西周封建＝爵土世襲自主；秦郡縣制＝官員中央任免、不得世襲！"
+    },
+    {
+      id: "ch22", tier: 3, topic: "單元一・長平之戰與合縱連橫",
+      q: "戰國末期，秦國在哪一場決定性戰役中大敗趙國、坑殺數十萬趙軍，使東方六國從此再無力量獨力抗秦？",
+      opts: ["牧野之戰", "城濮之戰", "長平之戰", "馬陵之戰"],
+      ans: 2,
+      source: "《現代初中中國歷史（第三版）》中一 單元一：戰國七雄（長平之戰）",
+      reason: "公元前 260 年秦趙「長平之戰」，趙王中秦反間計以紙上談兵的趙括取代廉頗，秦將白起大破趙軍並坑殺降卒四十萬，趙國元氣大傷，秦統一六國大勢遂定。",
+      tip: "長平之戰＝秦（白起）大破趙（趙括），六國從此難敵秦！"
+    },
+    {
+      id: "ch23", tier: 3, topic: "單元一・合縱與連橫",
+      q: "戰國時期各國展開激烈外交博弈，當中「合縱」與「連橫」的正確含義分別是甚麼？",
+      opts: ["合縱是六國聯合抗秦；連橫是秦國拉攏個別國家以瓦解六國聯盟", "合縱是秦國拉攏齊楚；連橫是東方六國聯合抗秦", "合縱指南北商貿通航；連橫指東西修築運河", "合縱是商鞅所創；連橫是孔子所創"],
+      ans: 0,
+      source: "《現代初中中國歷史（第三版）》中一 單元一：戰國外交（合縱連橫）",
+      reason: "東方六國南北排列稱「縱」，聯合起來共同抗秦稱為「合縱」（代表如蘇秦）；秦國居西，對東方逐個拉攏、使各國事秦以破合縱，東西聯合稱為「連橫」（代表如張儀）。",
+      tip: "「南北合縱抗強秦，東西連橫破六國」（蘇秦合縱、張儀連橫）。"
+    },
+    {
+      id: "ch24", tier: 3, topic: "單元二・秦代貨幣與度量衡",
+      q: "秦始皇統一全國貨幣以消除六國舊幣（如布幣、刀幣、蟻鼻錢）造成的交易障礙。秦代法定貨幣制度的正確內容是甚麼？",
+      opts: ["以白銀為上幣、鐵錢為下幣", "以黃金為上幣（以鎰為單位）、圓形方孔「半兩錢」為下幣", "全面廢除金屬貨幣，改用交子紙幣", "保留六國刀幣與布幣，只統一重量"],
+      ans: 1,
+      source: "《現代初中中國歷史（第三版）》中一 單元二：秦的經濟統一措施",
+      reason: "秦始皇規定全國通行兩等貨幣：黃金為上幣，銅鑄圓形方孔的「半兩錢」為下幣。圓形方孔錢方便串攜，此形制影響中國古代貨幣長達二千餘年。",
+      tip: "秦幣兩層：上幣黃金、下幣圓形方孔銅錢「半兩錢」（注意寫繁體「兩」字！）。"
+    },
+    {
+      id: "ch25", tier: 3, topic: "單元二・焚書坑儒",
+      q: "秦始皇在丞相李斯建議下推行「焚書」，以加強思想統制。根據當時法令，下列哪一類書籍「獲得保留」而未被銷毀？",
+      opts: ["東方六國史書與《詩》《書》", "百家語與儒家經籍", "醫藥、卜筮與種樹之書（以及秦史與博士官藏書）", "所有民間私人藏書一律保留"],
+      ans: 2,
+      source: "《現代初中中國歷史（第三版）》中一 單元二：秦的思想統制（焚書坑儒）",
+      reason: "公元前 213 年秦始皇下令燒毀民間私藏的六國史書、《詩》《書》及百家著作，但實用性的「醫藥、卜筮、種樹」之書以及朝廷博士官藏書、秦國史書則准予保留。翌年又因方士誹謗而坑殺四百六十餘名方士與儒生。",
+      tip: "焚書留三類實用書：「醫藥、卜筮、種樹」（加秦史與官藏）。"
+    },
+    {
+      id: "ch26", tier: 3, topic: "單元二・郡縣制歷史意義",
+      q: "與西周封建制相比，秦始皇在全國推行「郡縣制」最關鍵的政治意義是甚麼？",
+      opts: ["讓地方宗室世襲土地，增加王室凝聚力", "地方郡守與縣令全由皇帝直接任免且不得世襲，強化中央集權", "減免農民所有賦稅與兵役", "容許各郡自鑄貨幣與自訂律法"],
+      ans: 1,
+      source: "《現代初中中國歷史（第三版）》中一 單元二：郡縣制的推行與影響",
+      reason: "封建制下諸侯世襲久之容易尾大不掉（如春秋戰國割據）；郡縣制則把全國初分為三十六郡（後增至四十餘郡），郡守、縣令由中央直接任免考核、不得世襲，有效防止地方割據，奠定中國二千多年地方行政格局。",
+      tip: "郡縣制最大亮點：「中央直任、不可世襲、防割據、強中央」！",
+    },
+    {
+      id: "ch27", tier: 3, topic: "單元二・張騫首次出使目的",
+      q: "公元前 138 年，漢武帝首次派遣張騫出使西域，當時最主要的外交與軍事目的是甚麼？",
+      opts: ["向羅馬帝國購買戰艦", "聯絡西遷的「大月氏」，相約東西夾擊匈奴", "到天竺（印度）迎取佛教經典", "尋找長生不老仙藥"],
+      ans: 1,
+      source: "《現代初中中國歷史（第三版）》中一 單元二：兩漢通西域（張騫首次出使）",
+      reason: "大月氏曾遭匈奴擊敗西遷，漢武帝聞訊後欲派張騫聯絡大月氏夾擊匈奴。雖然大月氏安居西域無意復仇，但張騫歷時十三年帶回大量西域地理、物產與邦國情報，為漢朝經略西域奠下關鍵基礎。",
+      tip: "張騫第一次（前138）＝聯「大月氏」夾擊匈奴；第二次（前119）＝聯「烏孫」並通西域各國！"
+    },
+    {
+      id: "ch28", tier: 3, topic: "單元二・絲路物產交流",
+      q: "張騫通西域後，絲綢之路促進了中原與西域的雙向文化物產交流。下列哪一組全部屬於「由西域傳入中國」的物產或文化？",
+      opts: ["絲綢、漆器、鐵器、造紙術", "葡萄、石榴、胡桃、苜蓿與汗血馬", "茶葉、瓷器、指南針、印刷術", "稻米、甲骨文、青銅鼎、半兩錢"],
+      ans: 1,
+      source: "《現代初中中國歷史（第三版）》中一 單元二：兩漢通西域及中外文化交流",
+      reason: "由西域傳入中原的有葡萄、石榴、胡桃（核桃）、胡蘿蔔、胡瓜、苜蓿、汗血馬，以及樂舞（胡樂、琵琶、胡琴）與稍後的佛教；而中國傳往西域的則是絲綢、鐵器、漆器、鑄鐵與鑿井技術等。",
+      tip: "記住「胡」字輩（胡桃、胡瓜、胡樂）＋葡萄、石榴、苜蓿、汗血馬＝全由西域傳入！"
+    },
+    {
+      id: "ch29", tier: 3, topic: "單元二・秦代地圖五處考點",
+      q: "根據秦代疆域地圖，秦始皇北築長城、南平百越後，下列哪一組「地名與方位／功能」的配對完全正確？",
+      opts: ["九原郡 — 位於嶺南沿海，管轄今香港一帶", "南海郡 — 位於河套北部，用以防禦匈奴", "九原郡 — 位於北部黃河河套地區，為抗擊匈奴重鎮", "象郡 — 位於關中平原，為秦朝京師所在"],
+      ans: 2,
+      source: "《現代初中中國歷史（第三版）》中一 單元二：秦代疆域圖（元朗信義上學期地圖題必考）",
+      reason: "秦代疆域五大常考地標：咸陽（關中都城）、九原郡（北疆河套防匈奴）、桂林郡（嶺南今廣西）、象郡（嶺南西南至越南北部沿海）、南海郡（嶺南今廣東珠三角及香港）。",
+      tip: "秦疆域五點方位：中咸陽、北九原、南三郡（西象、中桂林、東南南海含香港）！"
+    },
+    {
+      id: "ch30", tier: 3, topic: "單元二・漢武帝太學制度",
+      q: "關於漢武帝設立的「太學」與「五經博士」，下列哪一項敘述最準確？",
+      opts: ["太學設於洛陽，專門教授法家律令與兵法", "太學設於長安，由五經博士教授《詩》《書》《禮》《易》《春秋》，優秀弟子可任官", "太學只招收皇室宗親，平民與地方子弟一律不得入讀", "太學創辦於漢高祖元年，目的是推行道家無為而治"],
+      ans: 1,
+      source: "《現代初中中國歷史（第三版）》中一 單元二：漢武帝獨尊儒術與太學",
+      reason: "漢武帝於西漢都城「長安」創辦中國首所國立最高學府「太學」，設五經博士教授儒家五經（《詩》《書》《禮》《易》《春秋》），招收博士弟子員（含地方選送子弟），學成考核優異者可直接補官，大大推動儒學普及。",
+      tip: "長安太學＝五經博士授《詩書禮易春秋》→ 考核優異即補官！"
+    }
+  ],
+
+  clang: [
+    // ---------- TIER 1 (10 questions) ----------
+    {
+      id: "cl1", tier: 1, topic: "單元一・記敘六要素",
+      q: "在記敘文寫作與閱讀分析中，我們常透過「記敘六要素」來掌握文章脈絡。以下哪項完整列出記敘六要素？",
+      opts: ["時間、地點、人物、起因、經過、結果", "時間、天氣、人物、修辭、對話、結論", "開頭、發展、高潮、結局、插敘、倒敘", "肖像、語言、行動、心理、神態、環境"],
+      ans: 0,
+      source: "《啟思中國語文（第五版）》中一 單元一：記敘的要素",
+      reason: "記敘六要素固定為「時間、地點、人物、事情的起因、經過和結果」，能幫助讀者迅速理清記事文章的核心內容；肖像、語言、行動、心理則屬於「人物描寫手法」。",
+      tip: "六要素口訣：「時、地、人，起、經、果」— 卷一閱讀填表題必考！"
+    },
+    {
+      id: "cl2", tier: 1, topic: "單元一・《楊修之死》",
+      q: "精讀課文《楊修之死》選自哪一部著名古典小說？作者是誰？",
+      opts: ["《水滸傳》・施耐庵", "《三國演義》・羅貫中", "《西遊記》・吳承恩", "《世說新語》・劉義慶"],
+      ans: 1,
+      source: "《啟思中國語文（第五版）》中一 單元一 精讀：《楊修之死》",
+      reason: "《楊修之死》節選自元末明初羅貫中所著的歷史演義小說《三國演義》（第七十二回），記述三國末期曹操在漢中戰事失利時，借「雞肋」軍令事件處死主簿楊修的經過。",
+      tip: "《楊修之死》＝羅貫中《三國演義》，記「雞肋」引出六件舊事！"
+    },
+    {
+      id: "cl3", tier: 1, topic: "單元一・《楊修之死》寫作手法",
+      q: "《楊修之死》開篇先寫楊修因解破「雞肋」軍令而被曹操下令斬首，隨後才追溯楊修過往多次觸怒曹操的往事。這種先寫結果再補敘前因的手法有甚麼主要作用？",
+      opts: ["使文章顯得平鋪直敘、沒有起伏", "製造懸念，吸引讀者追看楊修被殺的深層原因", "純粹為了增加文章字數", "用以描寫漢中戰場的自然風景"],
+      ans: 1,
+      source: "《啟思中國語文（第五版）》中一 單元一 精讀：《楊修之死》（倒敘／插敘作用）",
+      reason: "文章先拋出楊修因一句話遭殺身之禍的震撼結果（倒敘／繼而插敘六件往事），能立刻引起讀者好奇與懸念（「為何僅解讀『雞肋』就被殺？」），從而順理成章揭示曹操久懷殺意與楊修恃才放曠的根源。",
+      tip: "問「倒敘法好處」答題必寫四關鍵詞：製造懸念、引人入勝、避免平鋪直敘、突出主題！"
+    },
+    {
+      id: "cl4", tier: 1, topic: "單元二・《岳飛之少年時代》",
+      q: "在《岳飛之少年時代》一文中，岳飛的老師周同去世後，岳飛每逢「朔望」都會做甚麼，以表現他尊師重道、飲水思源？",
+      opts: ["在家中抄寫兵書一百遍", "親赴周同墓前祭拜、慟哭，並拉開老師生前贈送的弓連射三箭", "辭別母親立刻上京參加科舉考試", "把老師送的弓賣掉以資助鄉民"],
+      ans: 1,
+      source: "《啟思中國語文（第五版）》中一 單元二 精讀：《岳飛之少年時代》（畢沅）",
+      reason: "原文寫「同死，朔望設祭於其冢。父義之，曰：『汝為時用，其徇國死義乎！』」並載岳飛每次祭拜時皆悲慟而哭，拉開周同所贈的弓連射三箭，足見其深厚師恩情誼與高潔品格。",
+      tip: "「朔」＝農曆初一；「望」＝農曆十五。「朔望設祭」＝每月初一、十五祭奠周同！"
+    },
+    {
+      id: "cl5", tier: 1, topic: "單元三・《背影》",
+      q: "朱自清在《背影》一文中，以甚麼作為貫穿全文的記敘線索，並藉以抒發濃厚的父子深情？",
+      opts: ["祖母留下的舊棉袍", "父親的「背影」", "北京大學的入學通知書", "紫毛大衣的價錢"],
+      ans: 1,
+      source: "《啟思中國語文（第五版）》中一 單元三 精讀：《背影》（朱自清）",
+      reason: "全文圍繞父親的「背影」四次出現展開結構：開頭點題難忘背影 → 浦口月台爬月台買橘子（核心詳寫）→ 混入人群消失背影 → 結尾讀父來信於晶瑩淚光中再現背影，線索緊密，情真意切。",
+      tip: "《背影》四次出現口訣：「開篇點題 → 買橘詳寫 → 離去消失 → 淚光再現」！上學期大考重點！"
+    },
+    {
+      id: "cl6", tier: 1, topic: "單元二・人物描寫手法",
+      q: "《背影》寫父親過鐵道買橘子時：「他用兩手攀着上面，兩腳再向上縮；他肥胖的身子向左微傾，顯出努力的樣子。」這句主要運用了哪種人物描寫手法？",
+      opts: ["語言描寫", "行動描寫", "心理描寫", "間接描寫"],
+      ans: 1,
+      source: "《啟思中國語文（第五版）》中一 單元二（人物描寫）＆ 單元三《背影》",
+      reason: "句中連續選用「攀、縮、傾」三個極其精準的動詞，細緻刻畫年老肥胖的父親吃力爬上月台的連串動作，屬於典型的「行動描寫」，令無言而深沉的父愛躍然紙上。",
+      tip: "「探、攀、縮、傾」＝《背影》最經典「行動描寫」，必背動詞！"
+    },
+    {
+      id: "cl7", tier: 1, topic: "文言基礎・人稱代詞",
+      q: "在文言文中，下列哪一組字詞全部屬於「第一人稱代詞」（解作「我」）？",
+      opts: ["汝、爾、君", "予、吾、余", "彼、其、之", "安、何、焉"],
+      ans: 1,
+      source: "元朗信義中學 S.1 上學期文言基礎知識（人稱代詞）",
+      reason: "文言第一人稱（我）常見「予、吾、余、我」；第二人稱（你／您）常見「汝、爾、子、君」；第三人稱（他／她／它）常見「彼、其、之」。「安、何、焉」則屬疑問詞。",
+      tip: "文言代詞三隊：一稱「予吾余」、二稱「汝爾君」、三稱「彼其之」！"
+    },
+    {
+      id: "cl8", tier: 1, topic: "語文運用・結構助詞",
+      q: "請選出「的、地、得」三個結構助詞完全運用正確的句子：",
+      opts: ["他認真地溫習，終於取得優異的成績，開心極了。", "他認真的溫習，終於取地優異得成績，開心極了。", "他認得地溫習，終於取得的優異地成績，開心極了。", "他認真地溫習，終於取的優異地成績，開心極了。"],
+      ans: 0,
+      source: "《啟思中國語文》中一 上學期語文運用（結構助詞：的、地、得）",
+      reason: "白話文規範：「白勺『的』」後接名詞（優異『的』成績）；「土也『地』」後接動詞表示動作狀態（認真『地』溫習）；「雙人『得』」置於動詞或形容詞之後引出補語（跑『得』很快）。",
+      tip: "助詞三字訣：「名詞前用『的』、動詞前用『地』、動形後用『得』」！"
+    },
+    {
+      id: "cl9", tier: 1, topic: "語文運用・反語修辭",
+      q: "《背影》中朱自清寫道：「我那時真是聰明過分，總覺他說話不大漂亮，非自己插嘴不可。」作者說自己「聰明過分」，其實是運用了哪種修辭手法？",
+      opts: ["比喻", "反語", "排比", "擬人"],
+      ans: 1,
+      source: "《啟思中國語文（第五版）》中一 單元三《背影》＆ 卷二簡短寫作（反語句）",
+      reason: "「反語」（說反話）是故意說出與本意相反的字眼。朱自清說自己「聰明過分」「太聰明了」，實際是自責當時年少無知、不懂事、未能體會父親的一片苦心，強烈突顯內疚與悔恨之情。",
+      tip: "《背影》「聰明過分」＝經典「反語」（正話反說），抒發深切自責悔恨！"
+    },
+    {
+      id: "cl10", tier: 1, topic: "卷二實用文・家書格式",
+      q: "撰寫傳統中文「家書（私人書信）」時，以下哪一項格式要求是「正確」的？",
+      opts: ["收信人稱謂應置於正中央並加底線", "開頭稱謂須頂格書寫，後加冒號；每段正文開首須退兩格", "寫信日期應寫在收信人稱謂之上", "毋須寫祝頌語，寫完正文直接簽名即可"],
+      ans: 1,
+      source: "元朗信義中學 S.1 上學期卷二乙部：實用文寫作（家書評分準則）",
+      reason: "傳統中文家書格式共六大項：1. 稱謂（頂格＋冒號）；2. 問候語；3. 正文（分段須退兩格，否則扣格式分！）；4. 祝頌語（如「敬祝」緊接或空兩格，「安康」另行頂格）；5. 自稱及署名（靠右）；6. 日期（另行寫於署名下，格式如「二零二六年一月十日」）。",
+      tip: "家書滿分防扣分位：「稱謂頂格加冒號、分段必退兩格、祝頌分兩行（下段頂格）」！"
+    },
+
+    // ---------- TIER 2 (10 questions) ----------
+    {
+      id: "cl11", tier: 2, topic: "單元一・《楊修之死》細節",
+      q: "在《楊修之死》中，曹操在花園新門上寫了一個「活」字，楊修立刻叫工匠把門改窄。楊修是如何拆解曹操的心意的？",
+      opts: ["「活」字代表生機勃勃，應在門前種樹", "「門」內添「活」字合為「闊」字，意指曹操嫌花園門太寬闊", "「活」字暗示工匠會被免死", "「活」字拆開為「水」與「舌」，暗示園中缺水"],
+      ans: 1,
+      source: "《啟思中國語文（第五版）》中一 單元一 精讀：《楊修之死》",
+      reason: "「門」字裏面寫一個「活」字，正好組成繁體「闊」字！楊修拆字識破曹操嫌門太闊，雖顯其反應敏銳，卻也令多疑愛面子的曹操暗生妒忌（「操雖稱美，心甚忌之」）。",
+      tip: "楊修六件事速記：闊門、一合酥（一人一口酥）、夢中殺人、藏吳質、斬門吏＋答教、雞肋！"
+    },
+    {
+      id: "cl12", tier: 2, topic: "單元一・《楊修之死》人物分析",
+      q: "綜合《楊修之死》全文，楊修最終招致殺身之禍，從他自身性格而言，最核心的致命缺點是甚麼？",
+      opts: ["愚鈍無能，屢次誤解曹操軍令", "貪圖錢財，私吞軍餉", "恃才放曠，屢屢賣弄聰明、揭穿主公隱秘心機且捲入世子之爭", "怯懦怕戰，臨陣逃脫"],
+      ans: 2,
+      source: "《啟思中國語文（第五版）》中一 單元一 精讀：《楊修之死》",
+      reason: "原文點評「楊修為人恃才放曠，數犯曹操之忌」。他不但連番拆穿曹操「夢中好殺人」等偽裝，更介入曹植與曹丕的儲位之爭（為曹植作「答教」），終令陰險忌才的曹操決意借雞肋事件殺之。",
+      tip: "答性格四字詞必背：楊修＝「恃才放曠、聰明敏銳」；曹操＝「陰險多疑、忌才妒賢」。"
+    },
+    {
+      id: "cl13", tier: 2, topic: "單元二・《岳飛之少年時代》文言字詞",
+      q: "《岳飛之少年時代》一句「（周同）盡其術，破其筈，飛射之，亦破其筈」，當中「破其筈」的「筈」字解作甚麼？",
+      opts: ["箭靶的木架", "箭的尾部（箭尾扣弦處）", "弓的木柄", "戰馬的馬鞍"],
+      ans: 1,
+      source: "《啟思中國語文（第五版）》中一 單元二 精讀：《岳飛之少年時代》課文註釋",
+      reason: "「筈」（粵音：括）指箭的末端（扣在弓弦上的部分）。「破其筈」意指後發的一箭竟然精準射中前一支箭的箭尾並將其劈開，極力烘托周同與少年岳飛射藝之神準！",
+      tip: "「筈」＝箭尾。「破其筈」＝後箭劈開前箭之尾，形容箭術百步穿楊！"
+    },
+    {
+      id: "cl14", tier: 2, topic: "單元二・《岳飛之少年時代》",
+      q: "《岳飛之少年時代》結尾寫岳飛父親見岳飛每逢朔望祭拜周同，讚許說：「汝為時用，其徇國死義乎！」這句話中「徇國死義」的意思是甚麼？",
+      opts: ["為逃避戰亂而隱居山林", "為國家和正義獻出生命", "用嚴苛法律懲罰叛軍", "帶兵出使外國求和"],
+      ans: 1,
+      source: "《啟思中國語文（第五版）》中一 單元二 精讀：《岳飛之少年時代》",
+      reason: "「徇」通「殉」，解作犧牲生命以成全某種信念。「汝為時用，其徇國死義乎！」譯作：「你將來如果得到朝廷重用，大概會為國家大義而犧牲生命吧！」既讚揚岳飛重義，亦為岳飛日後精忠報國埋下伏筆。",
+      tip: "「徇國死義」＝為國捐軀、捨生取義（反映岳飛忠義品格＋伏筆）。"
+    },
+    {
+      id: "cl15", tier: 2, topic: "單元三・《背影》詳略與抒情",
+      q: "朱自清在《背影》中略寫祖母去世與徐州奔喪，卻用大量篇幅細寫父親於南京浦口車站穿過鐵道買橘子的經過。這樣「詳略安排」的主要目的是甚麼？",
+      opts: ["因為作者忘記了祖母葬禮的細節", "集中筆墨突出父親不辭勞苦的愛子深情，深化「借事抒情」主題", "為了詳細介紹當時火車站的建築結構", "為了說明橘子在當時非常昂貴"],
+      ans: 1,
+      source: "《啟思中國語文（第五版）》中一 單元三 精讀：《背影》（詳略安排與借事抒情）",
+      reason: "奔喪、典質等事交代家境慘淡背景（略寫以作烘托）；浦口月台買橘子最能體現父親在逆境中對兒子無微不至的牽掛，故詳寫肖像、動作與語言，令「借事抒情」更具震撼人心的感染力。",
+      tip: "「略寫家境慘淡作烘托 → 詳寫買橘背影表父愛」＝《背影》詳略法標準答題思路！"
+    },
+    {
+      id: "cl16", tier: 2, topic: "語文運用・一字多義",
+      q: "下列各句中「故」字的意思，哪一項與其餘三項「不同」？",
+      opts: ["溫「故」而知新（舊的知識）", "他鄉遇「故」知（從前相識的舊友）", "無緣無「故」（原因、緣故）", "仍守「故」土（舊日的家園）"],
+      ans: 2,
+      source: "元朗信義中學 S.1 2025–26 上學期卷一乙部（一）：一字多義（20分重點）",
+      reason: "「溫故」、「故知」、「故土」中的「故」均解作「舊的、從前的」；唯獨「無緣無故」中的「故」解作「原因、緣故」（此外在文言中「故」亦常作連詞解作「所以」）。",
+      tip: "「故」三大考義：1. 舊的（故鄉）；2. 原因（緣故）；3. 所以（連詞，如「故天將降大任」）。"
+    },
+    {
+      id: "cl17", tier: 2, topic: "文言虛詞・「之」字用法",
+      q: "文言虛詞「之」字一詞多用。在句子「送孟浩然『之』廣陵」中，「之」字的詞性與意思是甚麼？",
+      opts: ["代詞，解作「他」", "結構助詞，解作「的」", "動詞，解作「往、前往、去到」", "語氣助詞，無實義"],
+      ans: 2,
+      source: "元朗信義中學 S.1 上學期文言基礎知識（虛詞：之、也、以、安、因、何）",
+      reason: "「之」後面直接跟地點名詞「廣陵」時，必作動詞解作「往、去到」（整句意為：送別孟浩然前往廣陵）。若接在名詞前修飾名詞（如「楊修之死」）則解「的」；置於動詞後指代人或事（如「父義之」）則作代詞「他／這件事」。",
+      tip: "「之」三變法：後接地名＝「往」（動詞）；名＋之＋名＝「的」；動＋之＝「他／它」（代詞）！"
+    },
+    {
+      id: "cl18", tier: 2, topic: "文言虛詞・「以」字用法",
+      q: "在《岳飛之少年時代》或文言短文中，句子「學射於周同，周同『以』所愛弓贈之」的「以」字應解作甚麼？",
+      opts: ["因為", "把、用（介詞）", "認為", "已經"],
+      ans: 1,
+      source: "元朗信義中學 S.1 上學期文言基礎知識（虛詞：以）",
+      reason: "「以所愛弓贈之」意為「把（自己）心愛的弓送給他」，此處「以」為介詞，解作「把、拿、用」。其他常見用法包括表原因的「因為」（如「不以物喜」）及表目的的「來、以便」。",
+      tip: "「以」字高頻三解：把／用（介詞）、因為（表因）、來／以便（表目的）。"
+    },
+    {
+      id: "cl19", tier: 2, topic: "語文運用・詞性辨析",
+      q: "判斷句子「哎呀！那隻敏捷的小貓竟然輕快地躍過圍牆。」中，劃線詞語「哎呀」與「竟然」的詞性分別是甚麼？",
+      opts: ["名詞、動詞", "歎詞、副詞", "形容詞、連詞", "代詞、介詞"],
+      ans: 1,
+      source: "元朗信義中學 S.1 上學期卷一乙部：詞性辨析（名詞／動詞／形容詞／副詞／歎詞）",
+      reason: "「哎呀」用來抒發驚訝感歎，獨立於句子成分之外，屬於「歎詞」；「竟然」修飾後面的動詞「躍過」，表示出乎意料的語氣，屬於「副詞」。",
+      tip: "「哎呀、啊、唉」＝歎詞；「竟然、非常、已經、才」＝副詞（常飾動詞或形容詞）！"
+    },
+    {
+      id: "cl20", tier: 2, topic: "語文運用・標點符號",
+      q: "下列哪一個句子的標點符號運用「完全正確」？",
+      opts: ["我最愛讀的課文有《楊修之死》，《岳飛之少年時代》，和《背影》。", "我最愛讀的課文有《楊修之死》《岳飛之少年時代》和《背影》。", "我最愛讀的課文有：「楊修之死」、「岳飛之少年時代」和「背影」。", "我最愛讀的課文有《楊修之死》；《岳飛之少年時代》；《背影》。"],
+      ans: 1,
+      source: "元朗信義中學 S.1 上學期卷一乙部（二）：標點符號（10分必考）",
+      reason: "篇名／書名必須使用書名號《》，不可誤用引號「」；相鄰書名號並列時，中間毋須加頓號（亦不可誤用逗號或分號），而「有」字之後若非引述說話或總分列舉，亦不加冒號。",
+      tip: "標點高頻陷阱：書名用《》、並列《》《》之間不加頓號、不可用分號隔開短名詞！"
+    },
+
+    // ---------- TIER 3 (10 questions) ----------
+    {
+      id: "cl21", tier: 3, topic: "單元一・《楊修之死》細節考辨",
+      q: "《楊修之死》記述曹操於軍中傳出「雞肋」口令，楊修為何隨即叫隨從收拾行裝，並惹來殺身之禍？",
+      opts: ["他認為軍中糧草已盡，只剩雞骨可食", "他悟出「雞肋者，食之無肉，棄之有味」，推斷曹操進退兩難、不久必退兵，卻私自洩露軍情兼擾亂軍心", "他故意散布假消息協助劉備偷襲曹營", "他以為曹操要犒賞三軍吃雞肉"],
+      ans: 1,
+      source: "《啟思中國語文（第五版）》中一 單元一 精讀：《楊修之死》",
+      reason: "「雞肋」比喻漢中之地攻之難勝（食之無肉）、棄之可惜（棄之有味），故楊修斷言魏王不出數日必班師。但軍機豈容私議，他令營中動搖軍心，正好給早已忌恨他的曹操以「惑亂軍心」之罪處斬的絕佳藉口。",
+      tip: "雞肋典故＝「食之無肉，棄之有味」（進退兩難）→ 曹操借「惑亂軍心」殺楊修！"
+    },
+    {
+      id: "cl22", tier: 3, topic: "單元二・《岳飛之少年時代》文言精譯",
+      q: "《岳飛之少年時代》中「父義之」一句只有三個字，在文言文法中「義」字屬於詞類活用，整句最準確的語譯是甚麼？",
+      opts: ["父親教導他甚麼是仁義", "父親認為他的行為很合乎道義（以他為有義）", "父親是當地最有義氣的人", "父親與他結拜為義父子"],
+      ans: 1,
+      source: "《啟思中國語文（第五版）》中一 單元二 精讀：《岳飛之少年時代》",
+      reason: "「義」原為名詞／形容詞，在此活用作意動動詞，解作「以……為義（認為……很有義氣）」；「之」代指岳飛（或其祭奠恩師之舉）。故「父義之」譯作「父親認為他的行為很有義氣／深表讚許」。",
+      tip: "「父義之」＝意動用法「以之為義」，即「父親認為他很有義氣」！高分必識！"
+    },
+    {
+      id: "cl23", tier: 3, topic: "單元三・《背影》細節與情感層次",
+      q: "朱自清在《背影》中回憶：「近幾年來，父親和我都是東奔西走，家中光景是一日不如一日……我不知何時再能與他相見！」這段文字置於文章結尾，主要起甚麼結構與抒情作用？",
+      opts: ["與開篇「我與父親不相見已二年餘了」首尾呼應，以父老子遠的無奈把思念與愧疚推向高潮", "說明作者準備辭職回家經商", "批評當時火車票價過高", "轉而描寫北京的冬天景色"],
+      ans: 0,
+      source: "《啟思中國語文（第五版）》中一 單元三 精讀：《背影》（首尾呼應與借事抒情）",
+      reason: "《背影》結構極為嚴謹：開首點出兩年未見、最難忘背影；結尾寫讀到父親感歎「大去之期不遠」的來信，在晶瑩淚光中重現那青布棉袍背影並呼應開篇不相見之歎，將濃烈的思念、感傷與愧疚推至頂峰。",
+      tip: "《背影》結尾兩大作用：「首尾呼應」＋「昇華父子深情與愧疚思念」！"
+    },
+    {
+      id: "cl24", tier: 3, topic: "文言基礎・單音詞與古今異義",
+      q: "文言文以單音詞為主，不可直接套用現代雙音詞義。下列文言句子中，劃線詞語「並非」兩個獨立單音詞的是哪一項？",
+      opts: ["率「妻子」邑人來此絕境（妻子和兒女）", "忠之屬也，「可以」一戰（可以憑藉）", "「雖然」，受地於先王（即使這樣）", "「慷慨」激昂、為國捐軀（志氣昂揚，古今同義雙音詞）"],
+      ans: 3,
+      source: "元朗信義中學 S.1 上學期文言基礎知識（單音詞與雙音詞語譯）",
+      reason: "在文言中，「妻子」＝妻＋子（妻子和兒女）、「可以」＝可＋以（可以憑藉）、「雖然」＝雖＋然（雖然如此／即使這樣），皆屬兩個單音詞連用而與現代義不同；「慷慨」則屬古代已定型的雙音聯綿詞，古今同義。",
+      tip: "文言語譯防伏：遇「妻子、可以、雖然、地方、交通」切勿照現代詞直譯，要拆開看！"
+    },
+    {
+      id: "cl25", tier: 3, topic: "文言虛詞・「安」字與「因」字",
+      q: "請辨析下列兩句文言中「安」與「因」的意思：①「燕雀『安』知鴻鵠之志哉？」②「『因』釋其耒而守株。」",
+      opts: ["① 平安；② 原因", "① 怎麼、哪裏（疑問詞）；② 於是、就（連詞）", "① 安放；② 依靠", "① 哪裏；② 因為"],
+      ans: 1,
+      source: "元朗信義中學 S.1 上學期文言基礎知識（虛詞：安、因、何）",
+      reason: "① 出自《史記・陳涉世家》：「燕雀怎麼會知道鴻鵠的遠大志向呢？」當中「安」作疑問代詞／副詞，解作「怎麼、哪裏」；② 出自《韓非子・守株待兔》：「於是放下農具守在樹樁旁」，「因」作連詞解作「於是、就」。",
+      tip: "「安」於問句多解「怎麼／哪裏」（如安能辨我是雄雌）；「因」常解「於是／趁機／因為」。"
+    },
+    {
+      id: "cl26", tier: 3, topic: "語文運用・多音多義字",
+      q: "《一字多義》常考多音字「間」與「冠」。下列哪一組詞語中，「間」或「冠」的解釋「完全正確」？",
+      opts: ["「間」不容髮 — 間隔、空隙；弱「冠」之年 — 男子二十歲行加冠禮", "「間」或一至 — 房間；勇「冠」三軍 — 帽子", "離「間」計 — 時間；怒髮衝「冠」 — 第一名", "「間」接 — 縫隙；衣「冠」楚楚 — 奪得第一"],
+      ans: 0,
+      source: "元朗信義中學 S.1 上學期 1st UT ＆ 1st Exam 語文運用（多音多義字：間／冠）",
+      reason: "「間不容髮」讀 gaan3，指空隙小得連一根頭髮都放不下（形容情況極危急）；「弱冠」指古代男子二十歲行冠禮（帽子），代表成年。而「勇冠三軍」讀 gun3 解居首位、「離間」讀 gaan3 解挑撥離間、「間或」解偶爾。",
+      tip: "「冠」兩大音義：名詞讀 gun1＝帽子（弱冠、怒髮衝冠）；動詞讀 gun3＝居首位（勇冠三軍）。"
+    },
+    {
+      id: "cl27", tier: 3, topic: "語文運用・一字多義（易／亡／道）",
+      q: "在文言閱讀與一字多義題中，「亡羊補牢」的「亡」與「不以為易」的「易」，分別最常見哪組古漢語核心義項？",
+      opts: ["「亡」＝死亡；「易」＝交易", "「亡」＝逃跑／丟失；「易」＝輕視／容易／改變", "「亡」＝忘記；「易」＝衣服", "「亡」＝滅亡；「易」＝太陽"],
+      ans: 1,
+      source: "元朗信義中學 S.1 2025–26 上學期卷一乙部（一）：一字多義（置／朝／故／道／易／亡）",
+      reason: "「亡羊補牢」的「亡」並非死亡，而是「丟失、逃跑」（羊跑丟了趕緊修補羊圈）；「易」在文言中除「容易」外，更常考「改變」（如移風易俗）、「交換」（如以羊易牛）與「輕視」。",
+      tip: "高頻古義防錯：「亡羊補牢」之「亡」＝逃跑／丟失；「以羊易牛」之「易」＝交換／改變！"
+    },
+    {
+      id: "cl28", tier: 3, topic: "語文運用・句式與語氣改寫",
+      q: "卷二甲部常考句式改寫。下列哪一句正確地把陳述句「父母的恩情我們永遠不能忘記。」改寫為「反問句」，同時保持原意不變？",
+      opts: ["父母的恩情我們一定要忘記嗎？", "父母的恩情我們難道能忘記嗎？", "父母的恩情我們怎能不忘記呢？", "父母的恩情真是太偉大了！"],
+      ans: 1,
+      source: "元朗信義中學 S.1 上學期卷二甲部：簡短寫作（語氣／句式改寫）",
+      reason: "反問句「用問句表達肯定的立場」，規則是「否定改肯定＋反問詞（難道／怎能）＋問號」！原句為否定（「不能忘記」），故須改為「難道能忘記嗎？」（意即不能忘記）。「怎能不忘記呢？」多了一重「不」，意思變成「應該忘記」，屬常見失分陷阱！",
+      tip: "反問句改寫鐵律：「原句有『不』就刪『不』，原句無『不』就加『不』，再配『難道……嗎？』」！"
+    },
+    {
+      id: "cl29", tier: 3, topic: "單元一・《賣油翁》與導讀拓展",
+      q: "單元一筆記附錄歐陽修《賣油翁》一文，賣油翁見陳堯咨因善射而自矜，微頷並以銅錢酌油示範，點出「我亦無他，惟手熟爾」。這篇短文與《楊修之死》合讀，對我們待人處事有何共同啟示？",
+      opts: ["只要天資聰穎便毋須練習", "技能源於熟能生巧，切忌像陳堯咨般驕傲自滿，亦不可如楊修般恃才放曠", "射箭比倒油更值得炫耀", "有才能的人必須完全隱居不問世事"],
+      ans: 1,
+      source: "《啟思中國語文（第五版）》中一 單元一筆記工作紙（《楊修之死》＆ 導讀《賣油翁》）",
+      reason: "《賣油翁》借「熟能生巧」告誡世人「人外有人、天外有天」，不可因一技之長而傲慢自矜；與《楊修之死》警示「恃才放曠、鋒芒太露反致禍患」相輔相成，強調謙遜內斂的重要。",
+      tip: "「惟手熟爾」＝熟能生巧、謙虛不自矜（單元一必懂文言課外銜接點）！"
+    },
+    {
+      id: "cl30", tier: 3, topic: "卷二寫作・HKDSE 評分與應試規例",
+      q: "根據元朗信義中學中一級中文卷二（作文）評分及應試規定，以下哪一項做法「符合」校本與 HKDSE 考場要求？",
+      opts: ["在丙部作文開頭把整道題目抄一遍，且不必寫題號", "丙部作文只寫 220 字即可，標點符號不計算字數", "不用抄題目，但必須註明題號；全文不少於 300 字（標點計算在內），並可選用指定人名框內的姓名", "為了真實感，在作文內寫上自己的真實全名與住址"],
+      ans: 2,
+      source: "元朗信義中學 S.1 上學期卷二作文（試題簿應試須知與評分準則）",
+      reason: "元朗信義中一卷二明確規定：1. 丙部作文「不用抄題目，但須註明題號，否則會被扣分」；2. 字數不少於 300 字（標點符號計算在內）；3. 須避免真實個人資料，並提供 HKDSE 十個指定人名（英秀、一心、幼羚、家寶、念慈、思賢、有容、向華、修端、允行）；4. 評分按內容 40＋文句 30＋結構 20＋字體標點 10。",
+      tip: "卷二防冤枉扣分四口訣：「寫題號、不抄題、滿 300 字、用指定人名」！",
+    }
+  ]
+};
+
+// ==================== STATE & STORAGE ====================
+const STORAGE_KEY = "yllss_s1_t1_millionaire_v1";
+let store = loadStore();
+let selectedSubject = "chist";
+let soundOn = true;
+let audioCtx = null;
+
+let game = {
+  mode: "millionaire", // 'millionaire' | 'wrong'
+  subject: "chist",
+  questions: [],
+  idx: 0,
+  locked: false,
+  used5050: false,
+  usedPhone: false,
+  usedAudience: false,
+  revived: false,
+  correctCount: 0,
+  earnedPrize: 0,
+  history: [] // {q, chosen, ok}
+};
+
+function loadStore() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return {
+    chist: { bestPrize: 0, mastered: [], wrong: [] },
+    clang: { bestPrize: 0, mastered: [], wrong: [] }
+  };
+}
+
+function saveStore() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
+}
+
+// ==================== WEB AUDIO API STUDIO SOUND FX ====================
+function ensureAudio() {
+  if (!soundOn) return null;
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
+  }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+
+function playTone(freq, dur, type = "sine", vol = 0.12, delay = 0) {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  const now = ctx.currentTime + delay;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, now);
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(now);
+  osc.stop(now + dur + 0.02);
+}
+
+const SFX = {
+  click() { playTone(520, 0.07, "triangle", 0.09); },
+  lock() {
+    playTone(220, 0.14, "sine", 0.12, 0);
+    playTone(330, 0.22, "sine", 0.12, 0.12);
+  },
+  win() {
+    playTone(523.25, 0.14, "triangle", 0.13, 0);
+    playTone(659.25, 0.14, "triangle", 0.13, 0.11);
+    playTone(783.99, 0.28, "triangle", 0.15, 0.22);
+  },
+  milestone() {
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.28, "triangle", 0.14, i * 0.11));
+  },
+  wrong() {
+    playTone(220, 0.22, "sawtooth", 0.09, 0);
+    playTone(165, 0.38, "sawtooth", 0.10, 0.18);
+  },
+  lifeline() {
+    playTone(587.33, 0.1, "sine", 0.1, 0);
+    playTone(880, 0.2, "sine", 0.11, 0.09);
+  }
+};
+
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById("btnSound").textContent = soundOn ? "🔊 音效" : "🔇 靜音";
+  if (soundOn) SFX.click();
+}
+
+// ==================== HOME UI ====================
+function fmtMoney(n) {
+  return "$" + n.toLocaleString("en-HK");
+}
+
+function renderHomeStats() {
+  ["chist", "clang"].forEach(subj => {
+    const s = store[subj];
+    const total = BANK[subj].length;
+    const el = document.getElementById(subj === "chist" ? "statsChist" : "statsClang");
+    el.innerHTML = `
+      <span class="stat-chip">🏆 最高獎金：${fmtMoney(s.bestPrize)}</span>
+      <span class="stat-chip">✅ 已掌握：${s.mastered.length}/${total} 題</span>
+      <span class="stat-chip">📝 錯題本：${s.wrong.length} 題</span>
+    `;
+  });
+  const wrongCnt = store[selectedSubject].wrong.length;
+  const btn = document.getElementById("btnWrongMode");
+  const subjLabel = selectedSubject === "chist" ? "中國歷史" : "中國語文";
+  btn.textContent = wrongCnt > 0
+    ? `📝 ${subjLabel}・錯題重溫特訓（${wrongCnt} 題待攻克）`
+    : `📝 ${subjLabel}・錯題重溫特訓（暫無錯題）`;
+  btn.disabled = wrongCnt === 0;
+}
+
+function selectSubject(subj) {
+  selectedSubject = subj;
+  SFX.click();
+  document.getElementById("cardChist").classList.toggle("selected", subj === "chist");
+  document.getElementById("cardClang").classList.toggle("selected", subj === "clang");
+  renderHomeStats();
+}
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function randomizeQuestionOptions(q) {
+  const indexed = q.opts.map((text, i) => ({ text, isAns: i === q.ans }));
+  const mixed = shuffle(indexed);
+  return {
+    ...q,
+    opts: mixed.map(x => x.text),
+    ans: mixed.findIndex(x => x.isAns)
+  };
+}
+
+// ==================== START GAME ====================
+function startGame(mode) {
+  SFX.click();
+  const pool = BANK[selectedSubject];
+  let qs = [];
+
+  if (mode === "wrong") {
+    const wrongIds = store[selectedSubject].wrong;
+    qs = shuffle(pool.filter(q => wrongIds.includes(q.id)));
+    if (qs.length === 0) return;
+  } else {
+    // Pick 5 from tier 1, 5 from tier 2, 5 from tier 3 = 15 graded Millionaire levels!
+    const t1 = shuffle(pool.filter(q => q.tier === 1)).slice(0, 5);
+    const t2 = shuffle(pool.filter(q => q.tier === 2)).slice(0, 5);
+    const t3 = shuffle(pool.filter(q => q.tier === 3)).slice(0, 5);
+    qs = [...t1, ...t2, ...t3];
+  }
+  qs = qs.map(randomizeQuestionOptions);
+
+  game = {
+    mode,
+    subject: selectedSubject,
+    questions: qs,
+    idx: 0,
+    locked: false,
+    used5050: false,
+    usedPhone: false,
+    usedAudience: false,
+    revived: false,
+    correctCount: 0,
+    earnedPrize: 0,
+    history: []
+  };
+
+  showScreen("screenGame");
+  document.getElementById("btnHome").classList.remove("hidden");
+  document.getElementById("btnLadder").classList.toggle("hidden", mode !== "millionaire");
+  document.getElementById("lifelinesBar").classList.toggle("hidden", mode !== "millionaire");
+  document.getElementById("topTitle").textContent =
+    (selectedSubject === "chist" ? "📜 中國歷史科" : "📖 中國語文科") +
+    (mode === "wrong" ? "・錯題特訓" : "・百萬富翁");
+
+  resetLifelineButtons();
+  renderQuestion();
+}
+
+function showScreen(id) {
+  ["screenHome", "screenGame", "screenResult"].forEach(s => {
+    document.getElementById(s).classList.toggle("hidden", s !== id);
+  });
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function resetLifelineButtons() {
+  document.getElementById("life5050").disabled = false;
+  document.getElementById("lifePhone").disabled = false;
+  document.getElementById("lifeAudience").disabled = false;
+  document.getElementById("lifeWalk").disabled = true; // enabled after Q1
+}
+
+function getSafeHaven() {
+  if (game.mode !== "millionaire") return 0;
+  if (game.idx > 9) return PRIZES[9];
+  if (game.idx > 4) return PRIZES[4];
+  return 0;
+}
+
+// ==================== RENDER QUESTION ====================
+function renderQuestion() {
+  const q = game.questions[game.idx];
+  game.locked = false;
+
+  const isMil = game.mode === "millionaire";
+  const total = game.questions.length;
+  const tierNames = { 1: "★ 基礎必取", 2: "★★ 進階考點", 3: "★★★ 滿分挑戰" };
+
+  document.getElementById("hudLevel").textContent = isMil
+    ? `第 ${game.idx + 1} / ${total} 關 · ${game.revived ? "溫習復活中" : (q.tier === 1 ? "熱身階段" : q.tier === 2 ? "進階階段" : "百萬衝刺")}`
+    : `錯題特訓 · 第 ${game.idx + 1} / ${total} 題`;
+
+  document.getElementById("hudPrize").textContent = isMil
+    ? fmtMoney(PRIZES[game.idx])
+    : `已攻克 ${game.correctCount} 題`;
+
+  document.getElementById("hudSafe").textContent = isMil
+    ? `保險線：${fmtMoney(getSafeHaven())}`
+    : "答對即移出錯題本";
+
+  document.getElementById("hudSubjBadge").textContent =
+    game.subject === "chist" ? "中一上學期・中史" : "中一上學期・中文";
+
+  if (isMil) {
+    document.getElementById("lifeWalk").disabled = (game.idx === 0 || game.revived);
+  }
+
+  // Progress dots
+  const dotsEl = document.getElementById("progressDots");
+  dotsEl.innerHTML = game.questions.map((_, i) => {
+    let cls = "p-dot";
+    if (i < game.idx) cls += " done";
+    else if (i === game.idx) cls += " curr";
+    if (isMil && (i === 4 || i === 9 || i === 14)) cls += " safe";
+    return `<div class="${cls}"></div>`;
+  }).join("");
+
+  document.getElementById("qTopic").textContent = q.topic;
+  document.getElementById("qDiff").textContent = tierNames[q.tier];
+  document.getElementById("qText").textContent = q.q;
+
+  // Hide helper & explanation
+  const hp = document.getElementById("helperPanel");
+  hp.classList.add("hidden");
+  hp.innerHTML = "";
+  const ec = document.getElementById("explainCard");
+  ec.classList.add("hidden");
+  ec.innerHTML = "";
+
+  // Render 4 options in a 2x2 (田字型) grid
+  const letters = ["A", "B", "C", "D"];
+  const listEl = document.getElementById("optionsList");
+  listEl.innerHTML = q.opts.map((txt, i) => `
+    <button class="opt-btn" id="opt_${i}" onclick="chooseOption(${i})">
+      <span class="opt-letter">◆ ${letters[i]}</span>
+      <span class="opt-text">${txt}</span>
+    </button>
+  `).join("");
+
+  renderLadder();
+}
+
+// ==================== ANSWER HANDLING ====================
+function chooseOption(chosenIdx) {
+  if (game.locked) return;
+  game.locked = true;
+  SFX.lock();
+
+  const q = game.questions[game.idx];
+  const btns = [0, 1, 2, 3].map(i => document.getElementById("opt_" + i));
+  btns.forEach(b => b.disabled = true);
+  btns[chosenIdx].classList.add("locked");
+
+  // Brief classic Millionaire suspense (420ms) then reveal
+  setTimeout(() => {
+    const isOk = chosenIdx === q.ans;
+    btns[chosenIdx].classList.remove("locked");
+
+    if (isOk) {
+      btns[chosenIdx].classList.add("correct");
+      game.correctCount++;
+      if (game.mode === "millionaire" && !game.revived) {
+        game.earnedPrize = PRIZES[game.idx];
+      }
+      // Update mastery & remove from wrong notebook
+      const s = store[game.subject];
+      if (!s.mastered.includes(q.id)) s.mastered.push(q.id);
+      s.wrong = s.wrong.filter(id => id !== q.id);
+      if (game.mode === "millionaire" && !game.revived && game.earnedPrize > s.bestPrize) {
+        s.bestPrize = game.earnedPrize;
+      }
+      saveStore();
+
+      if (game.mode === "millionaire" && (game.idx === 4 || game.idx === 9 || game.idx === 14)) {
+        SFX.milestone();
+      } else {
+        SFX.win();
+      }
+    } else {
+      btns[chosenIdx].classList.add("wrong");
+      btns[q.ans].classList.add("correct");
+      const s = store[game.subject];
+      if (!s.wrong.includes(q.id)) s.wrong.push(q.id);
+      saveStore();
+      SFX.wrong();
+    }
+
+    game.history.push({ q, chosen: chosenIdx, ok: isOk });
+    showExplanation(q, isOk);
+  }, 420);
+}
+
+function showExplanation(q, isOk) {
+  const letters = ["A", "B", "C", "D"];
+  const ec = document.getElementById("explainCard");
+  ec.className = "explain-card " + (isOk ? "is-ok" : "is-bad");
+
+  const isLast = game.idx >= game.questions.length - 1;
+  const isMil = game.mode === "millionaire";
+
+  let verdictText = isOk
+    ? (isMil && game.idx === 14 && !game.revived ? "👑 恭喜！成為百萬富翁！" :
+       isMil && (game.idx === 4 || game.idx === 9) && !game.revived ? `🎉 答對！鎖定保險線 ${fmtMoney(PRIZES[game.idx])}` :
+       "✅ 答對了！記憶加深！")
+    : "❌ 答錯了！已自動收入「錯題本」";
+
+  let actionsHtml = "";
+  if (isOk || !isMil || game.revived) {
+    actionsHtml = isLast
+      ? `<button class="primary-btn" onclick="finishGame('completed')">🏁 查看最終成績與溫習紀錄</button>`
+      : `<button class="primary-btn" onclick="nextQuestion()">➡️ 挑戰下一題（第 ${game.idx + 2} 題）</button>`;
+  } else {
+    // Wrong in live Millionaire mode: allow authentic game-over OR study revive!
+    const safePrize = getSafeHaven();
+    actionsHtml = `
+      <button class="primary-btn" onclick="finishGame('wrong')">📊 依賽制結算（獲得保險線 ${fmtMoney(safePrize)}）</button>
+      ${!isLast ? `<button class="secondary-btn" onclick="reviveAndContinue()">📖 溫習模式復活，繼續做完餘下題目</button>` : ""}
+    `;
+  }
+
+  ec.innerHTML = `
+    <div class="exp-banner">
+      <div class="exp-verdict ${isOk ? "ok" : "bad"}">${verdictText}</div>
+      <span class="exp-ans-pill">正確答案：${letters[q.ans]}</span>
+    </div>
+
+    <div class="exp-block">
+      <span class="exp-label lbl-src">📚 答覆出處</span>
+      <p class="exp-text">${q.source}</p>
+    </div>
+
+    <div class="exp-block">
+      <span class="exp-label lbl-why">💡 解題及原因</span>
+      <p class="exp-text">${q.reason}</p>
+    </div>
+
+    <div class="exp-tip-box">
+      🧠 <strong>考點速記：</strong>${q.tip}
+    </div>
+
+    <div class="exp-actions">${actionsHtml}</div>
+  `;
+
+  setTimeout(() => {
+    ec.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, 80);
+}
+
+function nextQuestion() {
+  SFX.click();
+  game.idx++;
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function reviveAndContinue() {
+  SFX.lifeline();
+  game.revived = true;
+  game.earnedPrize = getSafeHaven();
+  game.idx++;
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ==================== 3 CLASSIC LIFELINES + WALK AWAY ====================
+function use5050() {
+  if (game.locked || game.used5050) return;
+  game.used5050 = true;
+  document.getElementById("life5050").disabled = true;
+  SFX.lifeline();
+
+  const q = game.questions[game.idx];
+  const wrongs = shuffle([0, 1, 2, 3].filter(i => i !== q.ans)).slice(0, 2);
+  wrongs.forEach(i => {
+    const b = document.getElementById("opt_" + i);
+    b.classList.add("eliminated");
+    b.disabled = true;
+  });
+}
+
+function usePhone() {
+  if (game.locked || game.usedPhone) return;
+  game.usedPhone = true;
+  document.getElementById("lifePhone").disabled = true;
+  SFX.lifeline();
+
+  const q = game.questions[game.idx];
+  const letters = ["A", "B", "C", "D"];
+  const teacher = game.subject === "chist" ? "中史科陳老師" : "中文科林老師";
+  const conf = q.tier === 1 ? "九成半" : q.tier === 2 ? "八成半" : "八成";
+  const hp = document.getElementById("helperPanel");
+  hp.classList.remove("hidden");
+  hp.innerHTML = `
+    <div class="helper-title">📞 正在通話：${teacher}</div>
+    <div>「這題出自<strong>${q.topic}</strong>，我記得口訣是：<em>${q.tip}</em>。我有${conf}把握正確答案係 <strong>${letters[q.ans]}</strong>，你再核對一下！」</div>
+  `;
+}
+
+function useAudience() {
+  if (game.locked || game.usedAudience) return;
+  game.usedAudience = true;
+  document.getElementById("lifeAudience").disabled = true;
+  SFX.lifeline();
+
+  const q = game.questions[game.idx];
+  const letters = ["A", "B", "C", "D"];
+  // Check which options are still active (in case 50:50 was already used)
+  const active = [0, 1, 2, 3].filter(i => !document.getElementById("opt_" + i).classList.contains("eliminated"));
+  const pcts = [0, 0, 0, 0];
+
+  const correctBase = q.tier === 1 ? 66 : q.tier === 2 ? 54 : 44;
+  const correctPct = Math.min(82, correctBase + Math.floor(Math.random() * 14));
+  pcts[q.ans] = correctPct;
+
+  let rem = 100 - correctPct;
+  const others = active.filter(i => i !== q.ans);
+  others.forEach((optIdx, k) => {
+    if (k === others.length - 1) {
+      pcts[optIdx] = rem;
+    } else {
+      const share = Math.floor(Math.random() * (rem - (others.length - 1 - k) * 3));
+      pcts[optIdx] = Math.max(2, share);
+      rem -= pcts[optIdx];
+    }
+  });
+
+  const hp = document.getElementById("helperPanel");
+  hp.classList.remove("hidden");
+  hp.innerHTML = `
+    <div class="helper-title">📊 現場觀眾即時投票結果</div>
+    <div class="poll-bars">
+      ${letters.map((l, i) => `
+        <div class="poll-col">
+          <div class="poll-pct">${pcts[i]}%</div>
+          <div class="poll-bar" style="height:${Math.max(4, Math.round(pcts[i] * 0.68))}px;"></div>
+          <div class="poll-lbl">${l}</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function walkAway() {
+  if (game.locked || game.idx === 0 || game.revived) return;
+  const takePrize = PRIZES[game.idx - 1];
+  if (confirm(`確定要見好就收，帶走目前累積的 ${fmtMoney(takePrize)} 嗎？`)) {
+    game.earnedPrize = takePrize;
+    finishGame("walk");
+  }
+}
+
+// ==================== PRIZE LADDER MODAL ====================
+function renderLadder() {
+  const el = document.getElementById("ladderList");
+  const rows = [];
+  for (let i = PRIZES.length - 1; i >= 0; i--) {
+    let cls = "ladder-row";
+    if (SAFE_LEVELS.includes(i) || i === 14) cls += " safe";
+    if (i < game.idx) cls += " passed";
+    if (i === game.idx) cls += " active";
+    const star = i === 14 ? " 👑" : SAFE_LEVELS.includes(i) ? " ★保險線" : "";
+    rows.push(`
+      <div class="${cls}">
+        <span>第 ${i + 1} 關${star}</span>
+        <span>${fmtMoney(PRIZES[i])}</span>
+      </div>
+    `);
+  }
+  el.innerHTML = rows.join("");
+}
+
+function toggleLadder(show) {
+  SFX.click();
+  document.getElementById("ladderModal").classList.toggle("hidden", !show);
+}
+
+// ==================== FINISH & RESULT SCREEN ====================
+function finishGame(reason) {
+  const isMil = game.mode === "millionaire";
+  let finalPrize = 0;
+  let trophy = "🎯";
+  let title = "溫習完成！";
+  let sub = "";
+
+  if (!isMil) {
+    trophy = "🌟";
+    title = "錯題特訓完成！";
+    sub = "答對的題目已從錯題本移除，考前多溫幾次必能事半功倍！";
+  } else if (reason === "completed" && !game.revived) {
+    finalPrize = PRIZES[14];
+    trophy = "👑";
+    title = "恭喜成為「中一百萬富翁」！";
+    sub = "15 關全破！你已極為熟悉一月份上學期考試的核心考點！";
+    SFX.milestone();
+  } else if (reason === "walk") {
+    finalPrize = game.earnedPrize;
+    trophy = "💼";
+    title = "見好就收！穩袋獎金！";
+    sub = "策略明智！記得複習剛才猶豫的考點，下次再向一百萬進發！";
+  } else if (game.revived) {
+    finalPrize = game.earnedPrize;
+    trophy = "📚";
+    title = "溫習復活全卷完成！";
+    sub = `正式賽制保留保險線獎金 ${fmtMoney(finalPrize)}，但你堅持讀完了全套 15 題詳解，讚！`;
+  } else {
+    finalPrize = getSafeHaven();
+    trophy = finalPrize > 0 ? "🏅" : "💪";
+    title = finalPrize > 0 ? "守住保險線！再接再厲！" : "熱身完畢，越戰越勇！";
+    sub = "答錯的題目已自動存進「錯題本」，回到首頁即可針對弱點特訓！";
+  }
+
+  if (isMil && finalPrize > store[game.subject].bestPrize) {
+    store[game.subject].bestPrize = finalPrize;
+    saveStore();
+  }
+
+  const answered = game.history.length;
+  const acc = answered > 0 ? Math.round((game.correctCount / answered) * 100) : 0;
+
+  document.getElementById("resTrophy").textContent = trophy;
+  document.getElementById("resTitle").textContent = title;
+  document.getElementById("resPrize").textContent = isMil ? fmtMoney(finalPrize) : `${game.correctCount} / ${answered} 題攻克`;
+  document.getElementById("resSub").textContent = sub;
+  document.getElementById("sumCorrect").textContent = `${game.correctCount}/${answered}`;
+  document.getElementById("sumAcc").textContent = `${acc}%`;
+  document.getElementById("sumWrong").textContent = `${store[game.subject].wrong.length} 題`;
+
+  // Sort review list: wrong items first for maximum memory reinforcement
+  const letters = ["A", "B", "C", "D"];
+  const sorted = [...game.history].sort((a, b) => Number(a.ok) - Number(b.ok));
+  document.getElementById("reviewList").innerHTML = sorted.map((h, i) => `
+    <div class="rev-item ${h.ok ? "ok" : ""}">
+      <div class="rev-q">${h.ok ? "✅" : "❌"} ${h.q.q}</div>
+      <div class="rev-a">正解：${letters[h.q.ans]}. ${h.q.opts[h.q.ans]}${!h.ok ? `（你選了 ${letters[h.chosen]}）` : ""}</div>
+      <div class="rev-s">📚 ${h.q.source}</div>
+      <div style="color:#e2e8f0;margin-top:3px;">💡 ${h.q.tip}</div>
+    </div>
+  `).join("");
+
+  document.getElementById("btnLadder").classList.add("hidden");
+  showScreen("screenResult");
+}
+
+function confirmHome() {
+  if (!document.getElementById("screenGame").classList.contains("hidden") && game.history.length > 0) {
+    if (!confirm("確定要返回主頁選科嗎？本局進度將不會保留。")) return;
+  }
+  goHome();
+}
+
+function goHome() {
+  SFX.click();
+  document.getElementById("btnHome").classList.add("hidden");
+  document.getElementById("btnLadder").classList.add("hidden");
+  document.getElementById("topTitle").textContent = "S.1 一月上學期考試溫習";
+  renderHomeStats();
+  showScreen("screenHome");
+}
+
+// Init
+renderHomeStats();
+</script>
+</body>
+</html>
