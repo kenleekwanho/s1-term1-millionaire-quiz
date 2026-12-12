@@ -797,6 +797,223 @@
   .rev-q { font-weight: 800; color: #ffffff; margin-bottom: 5px; }
   .rev-a { color: #86efac; font-weight: 800; }
   .rev-s { color: #7dd3fc; font-size: 13.5px; margin-top: 3px; }
+
+  /* Player Profile Card (Home) */
+  .player-box {
+    margin-top: 14px;
+    padding: 13px 14px;
+    border-radius: 15px;
+    background: rgba(12, 23, 68, 0.9);
+    border: 1.5px solid rgba(251, 191, 36, 0.55);
+  }
+
+  .player-box-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #fde68a;
+    margin-bottom: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .player-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 8px;
+  }
+
+  .player-input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 11px;
+    border: 1.5px solid rgba(56, 189, 248, 0.55);
+    background: rgba(5, 11, 36, 0.9);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: inherit;
+    outline: none;
+  }
+
+  .player-input:focus {
+    border-color: #fbbf24;
+    box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25);
+  }
+
+  .player-input::placeholder {
+    color: #94a3b8;
+    font-weight: 500;
+  }
+
+  .timer-pill {
+    font-size: 13px;
+    font-weight: 800;
+    color: #bae6fd;
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Cloud Status Banner (Result Screen) */
+  .cloud-banner {
+    margin: 0 0 14px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: left;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1.5px solid rgba(56, 189, 248, 0.5);
+    color: #e0f2fe;
+  }
+
+  .cloud-banner.ok {
+    background: rgba(20, 83, 45, 0.45);
+    border-color: #4ade80;
+    color: #dcfce7;
+  }
+
+  .cloud-banner.warn {
+    background: rgba(120, 53, 15, 0.42);
+    border-color: #fbbf24;
+    color: #fef3c7;
+  }
+
+  /* Cloud Leaderboard Modal */
+  .lb-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .lb-tab {
+    padding: 10px 8px;
+    border-radius: 11px;
+    border: 1.5px solid rgba(56, 189, 248, 0.45);
+    background: rgba(15, 23, 42, 0.72);
+    color: #cbd5e1;
+    font-size: 15.5px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .lb-tab.active {
+    background: var(--gold-grad);
+    border-color: #fde68a;
+    color: #0f172a;
+  }
+
+  .lb-meta-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-size: 13.5px;
+    color: #93c5fd;
+    font-weight: 600;
+  }
+
+  .lb-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .lb-row {
+    display: grid;
+    grid-template-columns: 42px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1.5px solid rgba(56, 189, 248, 0.28);
+  }
+
+  .lb-row.rank-1 {
+    background: linear-gradient(135deg, rgba(161, 98, 7, 0.42), rgba(30, 41, 59, 0.85));
+    border-color: #fbbf24;
+  }
+
+  .lb-row.rank-2 {
+    background: linear-gradient(135deg, rgba(100, 116, 139, 0.36), rgba(30, 41, 59, 0.85));
+    border-color: #cbd5e1;
+  }
+
+  .lb-row.rank-3 {
+    background: linear-gradient(135deg, rgba(154, 52, 18, 0.36), rgba(30, 41, 59, 0.85));
+    border-color: #fb923c;
+  }
+
+  .lb-row.is-me {
+    box-shadow: 0 0 0 2px #38bdf8;
+  }
+
+  .lb-rank {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 900;
+    color: #fde68a;
+  }
+
+  .lb-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .lb-cls {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.2);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #bae6fd;
+  }
+
+  .lb-me-tag {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: #38bdf8;
+    color: #0f172a;
+  }
+
+  .lb-sub {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-top: 2px;
+  }
+
+  .lb-prize {
+    text-align: right;
+    font-size: 17px;
+    font-weight: 900;
+    color: #4ade80;
+    white-space: nowrap;
+  }
+
+  .lb-empty {
+    text-align: center;
+    padding: 28px 14px;
+    color: #cbd5e1;
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
 </style>
 </head>
 <body>
@@ -807,6 +1024,7 @@
     <button id="btnHome" class="icon-btn hidden" onclick="confirmHome()">← 選科</button>
     <div id="topTitle" style="font-size:15px;font-weight:800;color:#93c5fd;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">S.1 一月上學期考試溫習</div>
     <div style="display:flex;gap:5px;flex-shrink:0;">
+      <button id="btnTopBoard" class="icon-btn gold" onclick="openLeaderboard()">🏆 排行</button>
       <button id="btnLadder" class="icon-btn gold hidden" onclick="toggleLadder(true)">🏆 獎金</button>
       <button id="btnSound" class="icon-btn" onclick="toggleSound()" aria-label="音效開關">🔊 音效</button>
     </div>
@@ -848,8 +1066,19 @@
       </button>
     </div>
 
+    <div class="player-box">
+      <div class="player-box-title">
+        <span>👤 挑戰者資料（完賽自動登上跨手機雲端榜）</span>
+      </div>
+      <div class="player-grid">
+        <input id="inpPlayerName" class="player-input" type="text" maxlength="16" placeholder="輸入暱稱（例：小明）" oninput="saveProfileInputs()" />
+        <input id="inpClassTag" class="player-input" type="text" maxlength="10" placeholder="班別／身分（選填）" oninput="saveProfileInputs()" />
+      </div>
+    </div>
+
     <div class="action-stack">
       <button class="primary-btn" onclick="startGame('millionaire')">🎯 開始百萬富翁挑戰（15 關衝擊 $1,000,000）</button>
+      <button class="secondary-btn" style="border-color:rgba(251,191,36,0.7);color:#fde68a;" onclick="openLeaderboard()">🏆 查看跨手機即時雲端排行榜</button>
       <button id="btnWrongMode" class="secondary-btn" onclick="startGame('wrong')">📝 錯題重溫特訓（0 題待攻克）</button>
     </div>
 
@@ -857,7 +1086,7 @@
       <strong>遊戲玩法與溫習貼士：</strong><br />
       1. 每局由淺入深挑戰 <strong>15 道四選一題目</strong>，第 5 關（$8,000）與第 10 關（$60,000）設保險線。<br />
       2. 善用三大經典錦囊：<strong>50:50 刪兩錯項</strong>、<strong>致電老師問提示</strong>、<strong>現場觀眾投票</strong>。<br />
-      3. <strong>每題作答後均顯示詳細解題、課本出處與記憶口訣</strong>；答錯亦可選擇「溫習模式復活繼續」，確保每次練習都溫得紮實！
+      3. <strong>閱讀詳解期間計時自動暫停</strong>，讓你安心細讀出處與記憶口訣，完賽即自動同步至跨手機雲端排行榜！
     </div>
   </section>
 
@@ -870,7 +1099,10 @@
       </div>
       <div class="hud-right">
         <span class="safe-pill" id="hudSafe">保險線：$0</span>
-        <span id="hudSubjBadge" style="font-size:13px;color:#cbd5e1;font-weight:700;">中國歷史科</span>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="timer-pill" id="hudTimer">⏱ 00:00</span>
+          <span id="hudSubjBadge" style="font-size:13px;color:#cbd5e1;font-weight:700;">中史</span>
+        </div>
       </div>
     </div>
 
@@ -918,6 +1150,8 @@
       <div class="result-prize" id="resPrize">$0</div>
       <p class="result-sub" id="resSub"></p>
 
+      <div id="cloudBanner" class="cloud-banner hidden"></div>
+
       <div class="summary-grid">
         <div class="sum-box">
           <div class="sum-val" id="sumCorrect">0</div>
@@ -928,13 +1162,14 @@
           <div class="sum-lbl">正確率</div>
         </div>
         <div class="sum-box">
-          <div class="sum-val" id="sumWrong">0</div>
-          <div class="sum-lbl">已存錯題</div>
+          <div class="sum-val" id="sumTime">0秒</div>
+          <div class="sum-lbl">思考用時</div>
         </div>
       </div>
 
       <div class="action-stack" style="margin-top:8px;">
-        <button class="primary-btn" onclick="startGame('millionaire')">🔄 再挑戰一局（重新抽題）</button>
+        <button class="primary-btn" onclick="openLeaderboard(game.subject)">🏆 查看跨手機即時雲端排行榜</button>
+        <button class="secondary-btn" onclick="startGame('millionaire')">🔄 再挑戰一局（重新抽題）</button>
         <button class="secondary-btn" onclick="goHome()">📚 返回切換學科／錯題特訓</button>
       </div>
 
@@ -955,6 +1190,25 @@
       <button class="icon-btn" onclick="toggleLadder(false)">✕ 關閉</button>
     </div>
     <div class="ladder-list" id="ladderList"></div>
+  </div>
+</div>
+
+<!-- CLOUD LEADERBOARD MODAL -->
+<div id="leaderboardModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeLeaderboard()">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <h3>🏆 跨手機雲端排行榜（Top 50）</h3>
+      <button class="icon-btn" onclick="closeLeaderboard()">✕ 關閉</button>
+    </div>
+    <div class="lb-tabs">
+      <button id="lbTabChist" class="lb-tab active" onclick="switchLeaderboardTab('chist')">📜 中國歷史榜</button>
+      <button id="lbTabClang" class="lb-tab" onclick="switchLeaderboardTab('clang')">📖 中國語文榜</button>
+    </div>
+    <div class="lb-meta-bar">
+      <span id="lbSyncStatus">🟢 雲端即時同步中…</span>
+      <button class="icon-btn" style="padding:5px 10px;font-size:13px;" onclick="refreshLeaderboard()">🔄 重新整理</button>
+    </div>
+    <div class="lb-list" id="lbList"></div>
   </div>
 </div>
 
@@ -1528,11 +1782,15 @@ const BANK = {
 };
 
 // ==================== STATE & STORAGE ====================
+const CLOUD_API_URL = "https://script.google.com/macros/s/AKfycbzHlUBKrK9by3znF9yuaiJYmsJcBTJXmZNPnn3rUJAdgrQSXfHD7b7lwW-EQeKnOO0ZGw/exec";
 const STORAGE_KEY = "yllss_s1_t1_millionaire_v1";
 let store = loadStore();
 let selectedSubject = "chist";
 let soundOn = true;
 let audioCtx = null;
+let lbActiveTab = "chist";
+let lastSubmissionPayload = null;
+let timerInterval = null;
 
 let game = {
   mode: "millionaire", // 'millionaire' | 'wrong'
@@ -1546,22 +1804,101 @@ let game = {
   revived: false,
   correctCount: 0,
   earnedPrize: 0,
+  activeMs: 0,
+  qStartTs: 0,
   history: [] // {q, chosen, ok}
 };
 
 function loadStore() {
+  const def = {
+    chist: { bestPrize: 0, mastered: [], wrong: [] },
+    clang: { bestPrize: 0, mastered: [], wrong: [] },
+    profile: { name: "", classTag: "" },
+    cloudCache: { chist: [], clang: [] }
+  };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        chist: Object.assign({}, def.chist, parsed.chist || {}),
+        clang: Object.assign({}, def.clang, parsed.clang || {}),
+        profile: Object.assign({}, def.profile, parsed.profile || {}),
+        cloudCache: Object.assign({}, def.cloudCache, parsed.cloudCache || {})
+      };
+    }
   } catch (e) {}
-  return {
-    chist: { bestPrize: 0, mastered: [], wrong: [] },
-    clang: { bestPrize: 0, mastered: [], wrong: [] }
-  };
+  return def;
 }
 
 function saveStore() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) {}
+}
+
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+function fmtDuration(sec) {
+  const s = Math.max(1, Math.round(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return m > 0 ? `${m}分${String(r).padStart(2, "0")}秒` : `${r}秒`;
+}
+
+function fmtClock(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+}
+
+function saveProfileInputs() {
+  const nameEl = document.getElementById("inpPlayerName");
+  const clsEl = document.getElementById("inpClassTag");
+  if (nameEl) store.profile.name = nameEl.value.trim().slice(0, 16);
+  if (clsEl) store.profile.classTag = clsEl.value.trim().slice(0, 10);
+  saveStore();
+}
+
+function loadProfileInputs() {
+  const nameEl = document.getElementById("inpPlayerName");
+  const clsEl = document.getElementById("inpClassTag");
+  if (nameEl) nameEl.value = store.profile.name || "";
+  if (clsEl) clsEl.value = store.profile.classTag || "";
+}
+
+function startActiveTimer() {
+  pauseActiveTimer();
+  game.qStartTs = Date.now();
+  updateTimerDisplay();
+  timerInterval = setInterval(updateTimerDisplay, 500);
+}
+
+function pauseActiveTimer() {
+  if (game.qStartTs > 0) {
+    game.activeMs += (Date.now() - game.qStartTs);
+    game.qStartTs = 0;
+  }
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+  updateTimerDisplay();
+}
+
+function getElapsedSec() {
+  const live = game.qStartTs > 0 ? (Date.now() - game.qStartTs) : 0;
+  return Math.max(1, Math.round((game.activeMs + live) / 1000));
+}
+
+function updateTimerDisplay() {
+  const el = document.getElementById("hudTimer");
+  if (!el) return;
+  const live = game.qStartTs > 0 ? (Date.now() - game.qStartTs) : 0;
+  el.textContent = "⏱ " + fmtClock((game.activeMs + live) / 1000);
 }
 
 // ==================== WEB AUDIO API STUDIO SOUND FX ====================
@@ -1677,6 +2014,7 @@ function randomizeQuestionOptions(q) {
 // ==================== START GAME ====================
 function startGame(mode) {
   SFX.click();
+  saveProfileInputs();
   const pool = BANK[selectedSubject];
   let qs = [];
 
@@ -1693,6 +2031,7 @@ function startGame(mode) {
   }
   qs = qs.map(randomizeQuestionOptions);
 
+  pauseActiveTimer();
   game = {
     mode,
     subject: selectedSubject,
@@ -1705,13 +2044,17 @@ function startGame(mode) {
     revived: false,
     correctCount: 0,
     earnedPrize: 0,
+    activeMs: 0,
+    qStartTs: 0,
     history: []
   };
 
   showScreen("screenGame");
   document.getElementById("btnHome").classList.remove("hidden");
+  document.getElementById("btnTopBoard").classList.add("hidden");
   document.getElementById("btnLadder").classList.toggle("hidden", mode !== "millionaire");
   document.getElementById("lifelinesBar").classList.toggle("hidden", mode !== "millionaire");
+  document.getElementById("hudTimer").classList.toggle("hidden", mode !== "millionaire");
   document.getElementById("topTitle").textContent =
     (selectedSubject === "chist" ? "📜 中國歷史科" : "📖 中國語文科") +
     (mode === "wrong" ? "・錯題特訓" : "・百萬富翁");
@@ -1763,7 +2106,7 @@ function renderQuestion() {
     : "答對即移出錯題本";
 
   document.getElementById("hudSubjBadge").textContent =
-    game.subject === "chist" ? "中一上學期・中史" : "中一上學期・中文";
+    game.subject === "chist" ? "中史" : "中文";
 
   if (isMil) {
     document.getElementById("lifeWalk").disabled = (game.idx === 0 || game.revived);
@@ -1802,12 +2145,14 @@ function renderQuestion() {
   `).join("");
 
   renderLadder();
+  if (isMil) startActiveTimer();
 }
 
 // ==================== ANSWER HANDLING ====================
 function chooseOption(chosenIdx) {
   if (game.locked) return;
   game.locked = true;
+  pauseActiveTimer();
   SFX.lock();
 
   const q = game.questions[game.idx];
@@ -2038,9 +2383,156 @@ function toggleLadder(show) {
   document.getElementById("ladderModal").classList.toggle("hidden", !show);
 }
 
+// ==================== CLOUD LEADERBOARD API ====================
+function openLeaderboard(subj) {
+  SFX.click();
+  lbActiveTab = (subj === "chist" || subj === "clang") ? subj : selectedSubject;
+  document.getElementById("leaderboardModal").classList.remove("hidden");
+  updateLeaderboardTabs();
+  renderLeaderboardRows(store.cloudCache[lbActiveTab] || [], true);
+  refreshLeaderboard();
+}
+
+function closeLeaderboard() {
+  SFX.click();
+  document.getElementById("leaderboardModal").classList.add("hidden");
+}
+
+function switchLeaderboardTab(subj) {
+  SFX.click();
+  lbActiveTab = subj;
+  updateLeaderboardTabs();
+  renderLeaderboardRows(store.cloudCache[lbActiveTab] || [], false);
+}
+
+function updateLeaderboardTabs() {
+  document.getElementById("lbTabChist").classList.toggle("active", lbActiveTab === "chist");
+  document.getElementById("lbTabClang").classList.toggle("active", lbActiveTab === "clang");
+}
+
+async function refreshLeaderboard() {
+  const statusEl = document.getElementById("lbSyncStatus");
+  statusEl.textContent = "🔄 正在從雲端讀取最新排名…";
+  try {
+    const res = await fetch(`${CLOUD_API_URL}?subject=all&_t=${Date.now()}`, {
+      method: "GET",
+      redirect: "follow"
+    });
+    const json = await res.json();
+    if (json && json.ok && json.data) {
+      store.cloudCache.chist = Array.isArray(json.data.chist) ? json.data.chist : [];
+      store.cloudCache.clang = Array.isArray(json.data.clang) ? json.data.clang : [];
+      saveStore();
+      const nowStr = new Date().toLocaleTimeString("zh-HK", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      statusEl.textContent = `🟢 雲端即時同步（更新於 ${nowStr}）`;
+      renderLeaderboardRows(store.cloudCache[lbActiveTab] || [], false);
+    } else {
+      throw new Error("Bad payload");
+    }
+  } catch (err) {
+    statusEl.textContent = "🟡 離線顯示最近快取紀錄（請檢查網絡後重試）";
+    renderLeaderboardRows(store.cloudCache[lbActiveTab] || [], false);
+  }
+}
+
+function renderLeaderboardRows(rows, isLoading) {
+  const listEl = document.getElementById("lbList");
+  if (!rows || rows.length === 0) {
+    listEl.innerHTML = `<div class="lb-empty">${
+      isLoading
+        ? "☁️ 正在載入雲端排行榜……"
+        : "🏅 暫時未有挑戰紀錄，立即開局成為第一位登榜的百萬富翁吧！"
+    }</div>`;
+    return;
+  }
+
+  const myName = (store.profile.name || "").trim().toLowerCase();
+  const myCls = (store.profile.classTag || "").trim().toLowerCase();
+
+  listEl.innerHTML = rows.map((r, i) => {
+    const rank = i + 1;
+    const medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : `#${rank}`;
+    const isMe = myName && r.name.toLowerCase() === myName && (r.classTag || "").toLowerCase() === myCls;
+    const clsStr = `lb-row${rank <= 3 ? " rank-" + rank : ""}${isMe ? " is-me" : ""}`;
+    const classBadge = r.classTag ? `<span class="lb-cls">${escapeHtml(r.classTag)}</span>` : "";
+    const meBadge = isMe ? `<span class="lb-me-tag">你</span>` : "";
+    const revBadge = r.revived ? " · 溫習復活" : "";
+
+    return `
+      <div class="${clsStr}">
+        <div class="lb-rank">${medal}</div>
+        <div>
+          <div class="lb-name">${escapeHtml(r.name)}${classBadge}${meBadge}</div>
+          <div class="lb-sub">${r.correct}/${r.total} 題（${r.accuracy}%）· ${fmtDuration(r.durationSec)}${revBadge}</div>
+        </div>
+        <div class="lb-prize">${fmtMoney(r.prize)}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+async function submitCloudScore(payload) {
+  lastSubmissionPayload = payload;
+  const banner = document.getElementById("cloudBanner");
+  banner.classList.remove("hidden", "ok", "warn");
+  banner.innerHTML = "☁️ 正在將成績同步至跨手機雲端排行榜……";
+
+  try {
+    const res = await fetch(CLOUD_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+      redirect: "follow"
+    });
+    const json = await res.json();
+    if (json && json.ok) {
+      if (Array.isArray(json.board)) {
+        store.cloudCache[payload.subject] = json.board;
+        saveStore();
+      }
+      const subjLabel = payload.subject === "chist" ? "中國歷史榜" : "中國語文榜";
+      banner.classList.add("ok");
+      banner.innerHTML = json.rank
+        ? `🎉 <strong>已成功登榜！</strong>「${escapeHtml(payload.name)}」目前在【${subjLabel}】排 <strong>第 ${json.rank} 名</strong>（共 ${json.totalPlayers} 位挑戰者）！`
+        : `✅ <strong>成績已上傳至雲端【${subjLabel}】！</strong>`;
+    } else {
+      throw new Error((json && json.error) || "Upload failed");
+    }
+  } catch (err) {
+    banner.classList.add("warn");
+    banner.innerHTML = `🟡 暫未能連接雲端排行榜（成績已安全保存於本機）。<button class="icon-btn gold" style="margin-left:8px;padding:4px 10px;font-size:13px;" onclick="retryCloudUpload()">🔄 重試上傳</button>`;
+  }
+}
+
+function retryCloudUpload() {
+  if (lastSubmissionPayload) submitCloudScore(lastSubmissionPayload);
+}
+
+function submitWithQuickName() {
+  const inp = document.getElementById("quickNameInp");
+  const cls = document.getElementById("quickClsInp");
+  const name = inp ? inp.value.trim().slice(0, 16) : "";
+  if (!name) {
+    alert("請先輸入暱稱以上榜！");
+    if (inp) inp.focus();
+    return;
+  }
+  store.profile.name = name;
+  if (cls) store.profile.classTag = cls.value.trim().slice(0, 10);
+  saveStore();
+  loadProfileInputs();
+  if (lastSubmissionPayload) {
+    lastSubmissionPayload.name = store.profile.name;
+    lastSubmissionPayload.classTag = store.profile.classTag;
+    submitCloudScore(lastSubmissionPayload);
+  }
+}
+
 // ==================== FINISH & RESULT SCREEN ====================
 function finishGame(reason) {
+  pauseActiveTimer();
   const isMil = game.mode === "millionaire";
+  const durationSec = getElapsedSec();
   let finalPrize = 0;
   let trophy = "🎯";
   let title = "溫習完成！";
@@ -2087,12 +2579,44 @@ function finishGame(reason) {
   document.getElementById("resSub").textContent = sub;
   document.getElementById("sumCorrect").textContent = `${game.correctCount}/${answered}`;
   document.getElementById("sumAcc").textContent = `${acc}%`;
-  document.getElementById("sumWrong").textContent = `${store[game.subject].wrong.length} 題`;
+  document.getElementById("sumTime").textContent = isMil ? fmtDuration(durationSec) : `${store[game.subject].wrong.length} 題待溫`;
+
+  // Cloud Leaderboard submission (Millionaire mode)
+  const banner = document.getElementById("cloudBanner");
+  if (isMil && answered > 0) {
+    const payload = {
+      subject: game.subject,
+      name: (store.profile.name || "").trim(),
+      classTag: (store.profile.classTag || "").trim(),
+      prize: finalPrize,
+      correct: game.correctCount,
+      total: answered,
+      durationSec: durationSec,
+      revived: game.revived
+    };
+    lastSubmissionPayload = payload;
+    if (payload.name) {
+      submitCloudScore(payload);
+    } else {
+      banner.classList.remove("hidden", "ok");
+      banner.classList.add("warn");
+      banner.innerHTML = `
+        <div style="margin-bottom:8px;">🏆 尚未填寫暱稱！輸入名字即可將本局成績送上跨手機雲端排行榜：</div>
+        <div class="player-grid" style="margin-bottom:8px;">
+          <input id="quickNameInp" class="player-input" type="text" maxlength="16" placeholder="輸入暱稱" />
+          <input id="quickClsInp" class="player-input" type="text" maxlength="10" placeholder="班別（選填）" value="${escapeHtml(store.profile.classTag || "")}" />
+        </div>
+        <button class="primary-btn" style="padding:11px 14px;font-size:15.5px;" onclick="submitWithQuickName()">☁️ 立即上傳成績上榜</button>
+      `;
+    }
+  } else {
+    banner.classList.add("hidden");
+  }
 
   // Sort review list: wrong items first for maximum memory reinforcement
   const letters = ["A", "B", "C", "D"];
   const sorted = [...game.history].sort((a, b) => Number(a.ok) - Number(b.ok));
-  document.getElementById("reviewList").innerHTML = sorted.map((h, i) => `
+  document.getElementById("reviewList").innerHTML = sorted.map((h) => `
     <div class="rev-item ${h.ok ? "ok" : ""}">
       <div class="rev-q">${h.ok ? "✅" : "❌"} ${h.q.q}</div>
       <div class="rev-a">正解：${letters[h.q.ans]}. ${h.q.opts[h.q.ans]}${!h.ok ? `（你選了 ${letters[h.chosen]}）` : ""}</div>
@@ -2102,6 +2626,7 @@ function finishGame(reason) {
   `).join("");
 
   document.getElementById("btnLadder").classList.add("hidden");
+  document.getElementById("btnTopBoard").classList.remove("hidden");
   showScreen("screenResult");
 }
 
@@ -2113,15 +2638,19 @@ function confirmHome() {
 }
 
 function goHome() {
+  pauseActiveTimer();
   SFX.click();
   document.getElementById("btnHome").classList.add("hidden");
   document.getElementById("btnLadder").classList.add("hidden");
+  document.getElementById("btnTopBoard").classList.remove("hidden");
   document.getElementById("topTitle").textContent = "S.1 一月上學期考試溫習";
+  loadProfileInputs();
   renderHomeStats();
   showScreen("screenHome");
 }
 
 // Init
+loadProfileInputs();
 renderHomeStats();
 </script>
 </body>
