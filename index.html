@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="theme-color" content="#060b24" />
-<title>中一上學期考試｜百萬富翁溫習大挑戰（中史・中文・歷史 EMI）</title>
+<title>中一上學期考試｜百萬富翁溫習大挑戰（六科全覆蓋：中史・中文・歷史・CES・電腦・科學）</title>
 <style>
   :root {
     --bg-deep: #05091e;
@@ -172,63 +172,98 @@
     font-weight: 700;
   }
 
-  /* Subject Selection Cards */
+  /* Subject Selection Grid (3 rows x 2 cols for 6 subjects) */
   .subject-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
   }
 
   .subject-card {
     background: linear-gradient(160deg, rgba(23, 45, 118, 0.92) 0%, rgba(9, 17, 54, 0.96) 100%);
-    border: 2px solid rgba(56, 189, 248, 0.55);
-    border-radius: 16px;
-    padding: 16px 16px;
+    border: 2px solid rgba(56, 189, 248, 0.52);
+    border-radius: 15px;
+    padding: 12px 11px 11px;
     cursor: pointer;
     text-align: left;
     color: var(--text-main);
     position: relative;
     overflow: hidden;
-    transition: transform 0.14s, border-color 0.2s, box-shadow 0.2s;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-  }
-
-  .subject-card:active { transform: scale(0.98); }
-  .subject-card.selected {
-    border-color: #fbbf24;
-    box-shadow: 0 0 22px rgba(251, 191, 36, 0.28);
-  }
-
-  .subject-card .card-top {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    flex-direction: column;
+    gap: 5px;
+    transition: transform 0.14s, border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+  }
+
+  .subject-card:active { transform: scale(0.975); }
+  .subject-card.selected {
+    background: linear-gradient(160deg, rgba(37, 65, 155, 0.96) 0%, rgba(16, 28, 82, 0.98) 100%);
+    border-color: #fbbf24;
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.32);
   }
 
   .subject-name {
-    font-size: 21px;
+    font-size: 16.5px;
     font-weight: 900;
+    line-height: 1.25;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 5px;
+    white-space: nowrap;
   }
 
   .subject-tag {
-    font-size: 13px;
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 12px;
     font-weight: 700;
-    padding: 4px 10px;
+    padding: 2px 8px;
     border-radius: 999px;
-    background: rgba(251, 191, 36, 0.18);
-    border: 1px solid rgba(251, 191, 36, 0.55);
+    background: rgba(251, 191, 36, 0.16);
+    border: 1px solid rgba(251, 191, 36, 0.5);
     color: #fde68a;
     white-space: nowrap;
   }
 
+  .subject-mini-stat {
+    font-size: 12.5px;
+    color: #93c5fd;
+    font-weight: 700;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Active Subject Detail Preview Card */
+  .subject-detail-card {
+    margin-top: 12px;
+    background: linear-gradient(160deg, rgba(16, 33, 92, 0.95) 0%, rgba(7, 14, 46, 0.98) 100%);
+    border: 2px solid rgba(251, 191, 36, 0.72);
+    border-radius: 16px;
+    padding: 14px 15px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  }
+
+  .detail-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .detail-title {
+    font-size: 19px;
+    font-weight: 900;
+    color: #ffffff;
+  }
+
   .subject-desc {
-    margin: 9px 0 11px;
-    font-size: 15px;
+    margin: 8px 0 10px;
+    font-size: 14.5px;
     color: var(--text-muted);
     line-height: 1.6;
   }
@@ -236,7 +271,7 @@
   .subject-stats {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 7px;
     font-size: 13.5px;
     color: #93c5fd;
   }
@@ -1043,42 +1078,54 @@
       </div>
       <h1>中一上學期・百萬富翁</h1>
       <p>專為一月份上學期考試設計｜每題即時拆解<br />【答覆出處・解題原因・考點速記】</p>
-      <span class="badge-pill">元朗信義中學 S.1 上學期考核範圍（共 90 題精選題庫）</span>
+      <span class="badge-pill">元朗信義中學 S.1 上學期六科考核範圍（共 180 題精選題庫）</span>
     </div>
 
     <div class="subject-grid">
       <button class="subject-card selected" id="cardChist" onclick="selectSubject('chist')">
-        <div class="card-top">
-          <div class="subject-name">📜 中國歷史科</div>
-          <span class="subject-tag">上學期 單元一至二</span>
-        </div>
-        <div class="subject-desc">
-          涵蓋：西周封建・宗法井田禮樂・春秋五霸與戰國變法・百家爭鳴・秦始皇統一（三公九卿／郡縣制／嶺南南海郡番禺縣／秦亡）・漢武帝獨尊儒術・太學與察舉制・張騫通西域與絲綢之路。
-        </div>
-        <div class="subject-stats" id="statsChist"></div>
+        <div class="subject-name">📜 中國歷史</div>
+        <span class="subject-tag">CMI · 單元一至二</span>
+        <div class="subject-mini-stat" id="miniChist">✅ 0/30 · $0</div>
       </button>
 
       <button class="subject-card" id="cardClang" onclick="selectSubject('clang')">
-        <div class="card-top">
-          <div class="subject-name">📖 中國語文科</div>
-          <span class="subject-tag">上學期 單元一至三</span>
-        </div>
-        <div class="subject-desc">
-          涵蓋：精讀《楊修之死》《岳飛之少年時代》《背影》・記敘六要素與順／倒／插敘・人物描寫與借事抒情・一字多義・標點詞性・反語修辭・實用文家書・文言人稱代詞與虛詞（之也以安因何）。
-        </div>
-        <div class="subject-stats" id="statsClang"></div>
+        <div class="subject-name">📖 中國語文</div>
+        <span class="subject-tag">CMI · 單元一至三</span>
+        <div class="subject-mini-stat" id="miniClang">✅ 0/30 · $0</div>
       </button>
 
       <button class="subject-card" id="cardHist" onclick="selectSubject('hist')">
-        <div class="card-top">
-          <div class="subject-name">🏛️ 歷史科 History</div>
-          <span class="subject-tag">EMI・Books 1–3</span>
-        </div>
-        <div class="subject-desc">
-          全英文題目配中英雙語詳解！涵蓋：Book 1 西曆紀年與石器時代・四大河谷古文明；Book 2 古埃及尼羅河、法老與社會金字塔、象形文字、木乃伊與太陽曆；Book 3 古希臘（雅典民主 vs 斯巴達尚武、希波戰爭、亞歷山大與希臘三哲）及古羅馬共和國與帝國。
-        </div>
-        <div class="subject-stats" id="statsHist"></div>
+        <div class="subject-name">🏛️ 歷史 History</div>
+        <span class="subject-tag">EMI · Books 1–3</span>
+        <div class="subject-mini-stat" id="miniHist">✅ 0/30 · $0</div>
       </button>
+
+      <button class="subject-card" id="cardCes" onclick="selectSubject('ces')">
+        <div class="subject-name">🤝 公經社 C.E.S.</div>
+        <span class="subject-tag">EMI · M1.1–1.2</span>
+        <div class="subject-mini-stat" id="miniCes">✅ 0/30 · $0</div>
+      </button>
+
+      <button class="subject-card" id="cardCl" onclick="selectSubject('cl')">
+        <div class="subject-name">💻 電腦科 CL</div>
+        <span class="subject-tag">EMI · Sheets</span>
+        <div class="subject-mini-stat" id="miniCl">✅ 0/30 · $0</div>
+      </button>
+
+      <button class="subject-card" id="cardIs" onclick="selectSubject('is')">
+        <div class="subject-name">🔬 綜合科學 IS</div>
+        <span class="subject-tag">EMI · Units 1–3</span>
+        <div class="subject-mini-stat" id="miniIs">✅ 0/30 · $0</div>
+      </button>
+    </div>
+
+    <div class="subject-detail-card" id="subjectDetailCard">
+      <div class="detail-top">
+        <div class="detail-title" id="detailTitle">📜 中國歷史科</div>
+        <span class="subject-tag" id="detailTag">上學期 單元一至二</span>
+      </div>
+      <div class="subject-desc" id="detailDesc"></div>
+      <div class="subject-stats" id="detailStats"></div>
     </div>
 
     <div class="player-box">
@@ -1092,8 +1139,8 @@
     </div>
 
     <div class="action-stack">
-      <button class="primary-btn" onclick="startGame('millionaire')">🎯 開始百萬富翁挑戰（15 關衝擊 $1,000,000）</button>
-      <button class="secondary-btn" style="border-color:rgba(251,191,36,0.7);color:#fde68a;" onclick="openLeaderboard()">🏆 查看跨手機即時雲端排行榜</button>
+      <button id="btnStartGame" class="primary-btn" onclick="startGame('millionaire')">🎯 開始【中國歷史】百萬富翁（15 關衝擊 $1,000,000）</button>
+      <button class="secondary-btn" style="border-color:rgba(251,191,36,0.7);color:#fde68a;" onclick="openLeaderboard()">🏆 查看六科跨手機即時雲端排行榜</button>
       <button id="btnWrongMode" class="secondary-btn" onclick="startGame('wrong')">📝 錯題重溫特訓（0 題待攻克）</button>
     </div>
 
@@ -1219,6 +1266,9 @@
       <button id="lbTabChist" class="lb-tab active" onclick="switchLeaderboardTab('chist')">📜 中史榜</button>
       <button id="lbTabClang" class="lb-tab" onclick="switchLeaderboardTab('clang')">📖 中文榜</button>
       <button id="lbTabHist" class="lb-tab" onclick="switchLeaderboardTab('hist')">🏛️ 歷史榜</button>
+      <button id="lbTabCes" class="lb-tab" onclick="switchLeaderboardTab('ces')">🤝 CES榜</button>
+      <button id="lbTabCl" class="lb-tab" onclick="switchLeaderboardTab('cl')">💻 電腦榜</button>
+      <button id="lbTabIs" class="lb-tab" onclick="switchLeaderboardTab('is')">🔬 科學榜</button>
     </div>
     <div class="lb-meta-bar">
       <span id="lbSyncStatus">🟢 雲端即時同步中…</span>
@@ -2077,41 +2127,934 @@ const BANK = {
       reason: "Julius Caesar conquered Gaul, reformed land and the calendar, became dictator for life, and was assassinated in 44 BC. His adopted heir Octavian (Augustus) became the first emperor in 27 BC (ushering in the Pax Romana). The Western Roman Empire fell much later in AD 476 to Germanic/barbarian invasions—NOT to Greek city-states in 44 BC! 【中文精解】凱撒（Julius Caesar）征服高盧、推行改革並成終身獨裁官，於 44 BC 遇刺；屋大維（奧古斯都 Augustus）於 27 BC 成首任羅馬皇帝並開啟「羅馬和平（Pax Romana）」；帝國後來東西分裂，西羅馬帝國於 AD 476 年亡於蠻族入侵（絕非 44 BC 亡於希臘城邦）！",
       tip: "羅馬三關鍵年份必背：44 BC（凱撒遇刺）→ 27 BC（奧古斯都建帝國）→ AD 476（西羅馬帝國滅亡）！"
     }
+  ],
+
+  // ------------------------------------------------------------------
+  // 公民、經濟與社會 C.E.S. (EMI)（30 題：上學期 Modules 1.1 & 1.2）
+  // 涵蓋：自我認識、馬斯洛、ABC情緒理論、時間管理、媒體素養與網絡安全、
+  // 家庭代溝、非暴力溝通 NVC、薩提亞模式、友誼五階段、香港10歲刑責、多元共融 PHAB 及香港青年時事
+  // ------------------------------------------------------------------
+  ces: [
+    // ===== TIER 1 (Q1-Q5 基礎必取：10 題) =====
+    {
+      id: "ce1", tier: 1, topic: "Module 1.1 · Self-Concept 自我概念",
+      q: "In C.E.S. Module 1.1, which of the following best describes a person's 'ideal self'?",
+      opts: ["The way a person actually behaves in daily life", "The kind of person an individual hopes and aspires to become", "The image created purely by social media filters", "The list of grades printed on a school report card"],
+      ans: 1,
+      source: "YLLSS S.1 C.E.S. Module 1.1 — Self-understanding & Self-concept（自我認識與理想我）",
+      reason: "Self-concept includes the 'real self' (who we actually are now) and the 'ideal self' (the person we hope and strive to become in the future). Setting a realistic ideal self motivates healthy growth. 【中文精解】「理想我（Ideal self）」是指個人內心期望及立志成為的人；「現實我（Real self）」才是我們目前實際的表現與特質。",
+      tip: "自我概念兩分法：Real self（現實我＝現在的我） vs Ideal self（理想我＝想成為的我）！"
+    },
+    {
+      id: "ce2", tier: 1, topic: "Module 1.1 · Five Factors 五大影響因素",
+      q: "Which combination lists the FIVE major factors influencing an adolescent's self-concept?",
+      opts: ["Physical appearance, family, school, peers, and the mass media", "Height, pocket money, weather, transport, and diet", "Family income, climate, sports, housing type, and pets", "School uniforms, public holidays, hobbies, exams, and travel"],
+      ans: 0,
+      source: "YLLSS S.1 C.E.S. Module 1.1 — Factors Influencing Self-concept（影響自我概念的五大因素）",
+      reason: "Adolescents' self-concept is shaped primarily by five key factors: physical appearance (puberty changes), family, school, peers, and the mass media. 【中文精解】影響青少年自我概念的五大主要因素為：外貌體格（physical appearance）、家庭（family）、學校（school）、朋輩（peers）及大眾傳媒（mass media）。",
+      tip: "影響自我概念五大因素口訣：「外貌、家庭、學校、朋輩、傳媒」缺一不可！"
+    },
+    {
+      id: "ce3", tier: 1, topic: "Module 1.1 · Self-Esteem 健康自尊",
+      q: "Which attitude best reflects a student with healthy self-esteem?",
+      opts: ["Boasting about exam scores while looking down on classmates", "Believing they are completely worthless after one small mistake", "Accepting both personal strengths and areas for improvement realistically", "Changing all personal hobbies just to please online strangers"],
+      ans: 2,
+      source: "YLLSS S.1 C.E.S. Module 1.1 — Building Healthy Self-esteem（建立健康自尊）",
+      reason: "Healthy self-esteem does not mean arrogance or perfection; it means recognising and valuing one's strengths while calmly accepting weaknesses and working to improve. 【中文精解】健康的自尊（healthy self-esteem）既不是自大傲慢，也不是自卑否定自己，而是「客觀接納自己的優點與不足，並願意持續改進」。",
+      tip: "健康自尊＝「欣賞長處＋接納短處＋願意進步」（不自滿、不自卑）！"
+    },
+    {
+      id: "ce4", tier: 1, topic: "Module 1.1 · Time Management 拖延症",
+      q: "Delaying important homework and exam revision until the very last minute—often causing unnecessary panic—is known as:",
+      opts: ["Empathy", "Self-actualisation", "Levelling", "Procrastination"],
+      ans: 3,
+      source: "YLLSS S.1 C.E.S. Module 1.1 — Time Management（時間管理與克服拖延）",
+      reason: "Procrastination is the habit of postponing important tasks until deadlines are dangerously close, leading to poor quality work and avoidable anxiety. 【中文精解】把重要功課或溫習一拖再拖、臨急抱佛腳的壞習慣稱為「拖延症（Procrastination）」，常導致時間不足及考試焦慮。",
+      tip: "拖延＝Procrastination！克服良方：把大任務拆細（break into small steps）＋預早定時間表！"
+    },
+    {
+      id: "ce5", tier: 1, topic: "Module 1.1 · Digital Safety 數碼足跡",
+      q: "Every photo, comment, like, and post we upload online leaves behind a permanent record called a:",
+      opts: ["Fire triangle", "Digital footprint", "Generation gap", "Social pyramid"],
+      ans: 1,
+      source: "YLLSS S.1 C.E.S. Module 1.1 — Media Literacy & Online Safety（數碼足跡）",
+      reason: "A digital footprint is the lasting trail of data left behind by our online activities. Even deleted posts may have been screenshotted or archived, so we must think carefully before posting. 【中文精解】我們在網上發佈的照片、留言與讚好都會留下難以完全抹去的痕跡，稱為「數碼足跡（Digital footprint）」，發帖前應三思。",
+      tip: "上網留痕＝Digital footprint（數碼足跡），謹記「Think before you post」！"
+    },
+    {
+      id: "ce6", tier: 1, topic: "Module 1.1 · Cyberbullying 惡意起底",
+      q: "Publishing a classmate's home address and mobile phone number online without consent in order to harass them is a form of cyberbullying called:",
+      opts: ["Doxxing", "Fact-checking", "Volunteering", "Mentoring"],
+      ans: 0,
+      source: "YLLSS S.1 C.E.S. Module 1.1 — Cyberbullying & Network Safety（網絡欺凌與起底）",
+      reason: "Doxxing is the malicious disclosure of someone's private personal information (such as phone number, address, or HKID) online without consent to intimidate or harm them, and it is a criminal offence in Hong Kong. 【中文精解】未經同意在網上公開他人私隱資料（如住址、電話）以作騷擾或威嚇的行為稱為「起底（Doxxing）」，在香港屬刑事罪行！",
+      tip: "惡意公開他人私隱＝Doxxing（起底），違反《個人資料（私隱）條例》屬刑事罪行！"
+    },
+    {
+      id: "ce7", tier: 1, topic: "Module 1.2 · Interpersonal Skills 同理心",
+      q: "Putting yourself in another person's shoes to understand their emotions and perspective is known as:",
+      opts: ["Stereotyping", "Procrastination", "Empathy", "Segregation"],
+      ans: 2,
+      source: "YLLSS S.1 C.E.S. Module 1.2 — Interpersonal Relationships（同理心與溝通）",
+      reason: "Empathy means imagining how another person feels from their point of view, which helps resolve family and friendship conflicts peacefully and builds social inclusiveness. 【中文精解】設身處地、易地而處理解他人感受與處境的能力稱為「同理心（Empathy）」，是化解衝突與建立融洽關係的關鍵。",
+      tip: "易地而處、理解他人感受＝Empathy（同理心）！"
+    },
+    {
+      id: "ce8", tier: 1, topic: "Module 1.2 · Peer Influence 朋輩影響",
+      q: "Chloe's friends encourage her to join the school running team so she can stay fit and build healthy habits. This is an example of:",
+      opts: ["Negative peer pressure", "Positive peer influence", "Social exclusion", "Cyberbullying"],
+      ans: 1,
+      source: "YLLSS S.1 C.E.S. Module 1.2 — Friendship & Peer Pressure（朋輩影響正反面）",
+      reason: "Peers can motivate us to grow in healthy directions—such as studying together, exercising, or volunteering—which is positive peer influence, whereas urging someone to skip class or shoplift is negative peer pressure. 【中文精解】朋友鼓勵一起參加校隊、溫習或做義工，屬於「正面朋輩影響（Positive peer influence）」；慫恿作弊、欺凌或偷竊則屬負面朋輩壓力。",
+      tip: "朋輩力量分兩面：向善進步＝Positive peer influence；慫恿違規＝Negative peer pressure（須用 Refusal skills 拒絕）！"
+    },
+    {
+      id: "ce9", tier: 1, topic: "Module 1.2 · HK Youth Law 最低刑事責任年齡",
+      q: "Under the laws of Hong Kong, what is the minimum age of criminal responsibility?",
+      opts: ["7 years old", "10 years old", "14 years old", "18 years old"],
+      ans: 1,
+      source: "YLLSS S.1 C.E.S. Module 1.2 — Resisting Negative Peer Pressure & Law（香港最低刑事責任年齡）",
+      reason: "In Hong Kong, the minimum age of criminal responsibility is 10 years old. Any S.1 student (typically aged 12–13) who commits an offence such as shop theft or assault can already be arrested and prosecuted! 【中文精解】香港法例規定的「最低刑事責任年齡」為 10 歲（10 years old）！中一學生大多已年滿 12 歲，一旦受朋輩唆擺犯法（如店舖盜竊）便須承擔刑事責任。",
+      tip: "香港必考數字：Minimum age of criminal responsibility＝10 years old（10 歲，非 18 歲）！"
+    },
+    {
+      id: "ce10", tier: 1, topic: "Module 1.2 · Social Inclusion 傷健共融 PHAB",
+      q: "What does the acronym 'PHAB' stand for in Hong Kong's social inclusiveness movement?",
+      opts: ["Public Health and Academic Board", "Primary Housing and Accessibility Bureau", "Physically Handicapped and Able-Bodied", "Personal Habits and Attitude Building"],
+      ans: 2,
+      source: "YLLSS S.1 C.E.S. Module 1.2 — Diversity and Social Inclusion（多元與傷健共融）",
+      reason: "PHAB stands for 'Physically Handicapped and Able-Bodied', promoting equal opportunities, mutual respect, and shared activities between people with and without physical disabilities in Hong Kong. 【中文精解】「PHAB」代表「Physically Handicapped and Able-Bodied（傷健共融）」，提倡殘疾人士與健全人士平等參與社會、互相尊重合作。",
+      tip: "香港共融縮寫必背：PHAB＝Physically Handicapped and Able-Bodied（傷健共融）！"
+    },
+
+    // ===== TIER 2 (Q6-Q10 進階考點：10 題) =====
+    {
+      id: "ce11", tier: 2, topic: "Module 1.1 · Maslow's Hierarchy 馬斯洛需求層次",
+      q: "In Maslow's Hierarchy of Needs, which level sits immediately BELOW 'esteem needs' and generally needs to be met first?",
+      opts: ["Self-actualisation needs", "Love and belonging needs", "Aesthetic needs", "Financial investment needs"],
+      ans: 1,
+      source: "YLLSS S.1 C.E.S. Module 1.1 — Maslow's Hierarchy of Needs（馬斯洛五大需求層次）",
+      reason: "Maslow's 5 levels from bottom to top are: (1) Physiological needs → (2) Safety needs → (3) Love and belonging needs → (4) Esteem needs → (5) Self-actualisation needs. Thus Love and belonging sits directly below Esteem. 【中文精解】馬斯洛需求金字塔由底至頂：生理需求 → 安全需求 → 愛與歸屬感（Love and belonging）→ 自尊需求（Esteem）→ 自我實現（Self-actualisation）。",
+      tip: "馬斯洛五層由底至頂口訣：「生理 → 安全 → 愛與歸屬 → 自尊 → 自我實現」！"
+    },
+    {
+      id: "ce12", tier: 2, topic: "Module 1.1 · Maslow's Top Level 自我實現",
+      q: "Reaching one's full personal potential and talents sits at the very TOP of Maslow's Hierarchy of Needs. What is this level called?",
+      opts: ["Physiological needs", "Safety needs", "Esteem needs", "Self-actualisation needs"],
+      ans: 3,
+      source: "YLLSS S.1 C.E.S. Module 1.1 — Maslow's Hierarchy of Needs（最高層次：自我實現）",
+      reason: "Self-actualisation is the highest tier of Maslow's pyramid, representing personal fulfilment, creativity, and achieving one's fullest potential after lower basic and psychological needs are satisfied. 【中文精解】馬斯洛需求層次最頂端為「自我實現（Self-actualisation）」，指充分發揮個人潛能、實現人生目標與理想。",
+      tip: "馬斯洛最高層（Top of pyramid）＝Self-actualisation（自我實現）！"
+    },
+    {
+      id: "ce13", tier: 2, topic: "Module 1.1 · ABC Theory 情緒 ABC 理論",
+      q: "Jason failed one Maths quiz and immediately thought, 'I am completely useless and will never pass S.1.' In Albert Ellis's ABC Theory of Emotion, what does this thought represent?",
+      opts: ["Activating event (A)", "Irrational belief (B)", "Emotional consequence (C)", "Positive reinforcement (R)"],
+      ans: 1,
+      source: "YLLSS S.1 C.E.S. Module 1.1 — Emotion Management & ABC Theory（情緒管理 ABC 理論）",
+      reason: "In Ellis's ABC Theory, A = Activating event (failing the quiz), B = Belief (Jason's extreme, irrational thought 'I am useless'), and C = Consequence (feeling depressed/anxious). Changing irrational beliefs into rational ones helps manage negative emotions! 【中文精解】ABC 理論中，A 是誘發事件（測驗不合格），B 是信念／想法（非理性念頭「我完全無用」），C 是情緒及行為後果（沮喪焦慮）。只要修正非理性信念 B，就能改善情緒 C！",
+      tip: "ABC 理論速記：A＝Event（發生咩事）；B＝Belief（點樣諗，情緒關鍵！）；C＝Consequence（產生咩情緒）！"
+    },
+    {
+      id: "ce14", tier: 2, topic: "Module 1.1 · Time Matrix 時間管理四象限",
+      q: "Using the Time Management Matrix (Urgent vs. Important), which task belongs to the 'Important but Not Urgent' quadrant that students should proactively schedule?",
+      opts: ["Submitting a project due in 20 minutes", "Scrolling random short videos late at night", "Preparing a weekly revision plan three weeks before the Term 1 Exam", "Replying immediately to a trivial chat message while studying"],
+      ans: 2,
+      source: "YLLSS S.1 C.E.S. Module 1.1 — Time Management Matrix（時間管理四象限）",
+      reason: "Making a revision plan weeks ahead is 'Important but Not Urgent' (Quadrant II)—the ideal zone for effective planning. A deadline in 20 minutes is Urgent & Important; trivial messages are Urgent & Not Important; mindless scrolling is Not Urgent & Not Important. 【中文精解】考前三星期擬定溫習計劃屬「重要但不緊急（Important but Not Urgent）」，應優先主動規劃，避免等到最後一刻才變成「緊急又重要」的危機！",
+      tip: "時間管理四象限黃金區：「重要但不緊急」（如預早溫習、運動、建立好習慣）最值得投放時間！"
+    },
+    {
+      id: "ce15", tier: 2, topic: "Module 1.1 · Media Literacy 媒體素養",
+      q: "Which action best demonstrates strong media literacy when you see a shocking, viral post on social media?",
+      opts: ["Cross-checking the claim against credible news organisations and official sources before sharing", "Forwarding it to every class group immediately to warn friends", "Assuming it is true because it already has over 10,000 likes", "Leaving an insulting comment attacking the author's appearance"],
+      ans: 0,
+      source: "YLLSS S.1 C.E.S. Module 1.1 — Media and Information Literacy（媒體與資訊素養）",
+      reason: "Media literacy involves critically evaluating information sources, checking facts against reliable news outlets or official agencies, and refusing to spread unverified rumours or fake news regardless of high 'like' counts. 【中文精解】具備良好媒體素養（media literacy）應先查證資料來源（fact-check），核對具公信力媒體或官方渠道，切忌因「高讚好」就盲信或急於轉發假消息。",
+      tip: "媒體素養三步曲：停一停（Pause）→ 查來源（Verify credible/official sources）→ 唔亂轉發！"
+    },
+    {
+      id: "ce16", tier: 2, topic: "Module 1.1 · Cyberbullying Bystander 拒絕做旁觀者",
+      q: "If a student witnesses cyberbullying in a class chat group, which response turns them from a passive 'bystander' into a responsible upstander?",
+      opts: ["Laughing along with emoji so they are not targeted next", "Forwarding screenshots of the insult to other classes", "Ignoring the victim completely at school the next day", "Reporting the cyberbullying to a teacher or parent and supporting the victim"],
+      ans: 3,
+      source: "YLLSS S.1 C.E.S. Module 1.1 — Responding to Cyberbullying（應對網絡欺凌）",
+      reason: "Staying silent or laughing encourages bullies. A responsible student preserves evidence, refuses to forward hurtful content, offers empathy to the victim, and reports the incident to trusted adults (teachers, parents, or social workers). 【中文精解】目睹網絡欺凌時保持沉默只會助長欺凌（passive bystander）；正確做法是不轉發、不附和、安慰受害同學，並保留證據向師長或社工舉報！",
+      tip: "面對網絡欺凌四不與一報：「不參與、不轉發、不旁觀、留證據、即向師長舉報」！"
+    },
+    {
+      id: "ce17", tier: 2, topic: "Module 1.2 · Family Conflicts 家庭代溝",
+      q: "Which of the following is a major cause of the 'generation gap' between teenagers and their parents?",
+      opts: ["Differences in upbringing, values, and attitudes towards digital technology", "Eating dinner together at the same dining table", "Both parents and teenagers valuing academic honesty", "Living in the same Hong Kong district for several years"],
+      ans: 0,
+      source: "YLLSS S.1 C.E.S. Module 1.2 — Family Conflicts and Generation Gap（家庭衝突與代溝）",
+      reason: "Parents and adolescents grew up in very different eras, leading to contrasting views on smartphone use, leisure, privacy, and independence—creating a generation gap that requires empathetic communication to bridge. 【中文精解】「代溝（Generation gap）」主要源於兩代人成長背景、價值觀及對數碼科技／私隱的態度不同，需要透過尊重與坦誠溝通來收窄分歧。",
+      tip: "代溝成因＝成長背景（Upbringing）＋價值觀（Values）＋科技使用觀念差異！"
+    },
+    {
+      id: "ce18", tier: 2, topic: "Module 1.2 · Satir Model 薩提亞溝通模式",
+      q: "According to Virginia Satir's communication stances, a person who expresses honest feelings calmly while respecting themselves, the other person, and the context is using the:",
+      opts: ["Blaming stance", "Placating stance", "Super-reasonable stance", "Levelling stance"],
+      ans: 3,
+      source: "YLLSS S.1 C.E.S. Module 1.2 — Virginia Satir's Five Communication Stances（薩提亞五種溝通姿態）",
+      reason: "Satir identified four unhealthy stances—Blaming (指責), Placating (討好), Super-reasonable (超理智), and Irrelevant (打岔)—and ONE healthy stance: Levelling (一致型), where feelings, words, and respect for self, others, and context align. 【中文精解】薩提亞五種溝通姿態中，唯一健康有效的是「一致型（Levelling）」，做到真誠表達感受並同時尊重自己、對方及情境；指責、討好、超理智、打岔均屬不健康溝通。",
+      tip: "薩提亞唯一健康溝通姿態＝Levelling（一致型，表裡一致、互相尊重）！"
+    },
+    {
+      id: "ce19", tier: 2, topic: "Module 1.2 · HK Diversity 香港多元社會",
+      q: "Which statement accurately reflects Hong Kong's demographic composition?",
+      opts: ["Over 90% of Hong Kong's population is ethnically Chinese, alongside diverse ethnic minority communities", "Ethnic minorities make up more than 60% of Hong Kong's total population", "Only Chinese residents are allowed to use public parks and libraries", "No ethnic minority families live in the New Territories"],
+      ans: 0,
+      source: "YLLSS S.1 C.E.S. Module 1.2 — Hong Kong's Multicultural Society（香港多元人口結構）",
+      reason: "Hong Kong is an international, multicultural city where roughly 91–92% of residents are ethnically Chinese, living alongside diverse ethnic minority groups (including Filipino, Indonesian, South Asian, and Western communities) who all contribute to society. 【中文精解】香港逾九成（約 91%–92%）人口為華人，同時聚居來自不同族裔的少數族裔社群，共同構成多元共融的國際都會。",
+      tip: "香港人口必記數據：華人約佔逾 90%（Over 90%），連同多元少數族裔共同建設香港！"
+    },
+    {
+      id: "ce20", tier: 2, topic: "Module 1.2 · Volunteering 義務工作價值",
+      q: "Which statement best describes the dual value of volunteering for secondary students and the Hong Kong community?",
+      opts: ["It guarantees high hourly wages for teenagers on weekends", "It replaces the need for government hospitals and schools", "It builds students' empathy, teamwork, and confidence while supporting vulnerable groups", "It is only open to adults aged 30 or above"],
+      ans: 2,
+      source: "YLLSS S.1 C.E.S. Module 1.2 — Principles & Benefits of Volunteering（義務工作原則與好處）",
+      reason: "Volunteering is unpaid, voluntary service driven by care. For students, it nurtures empathy, communication skills, and self-confidence; for society, it helps elderly people, grassroots families, and ethnic minorities, strengthening social cohesion. 【中文精解】義務工作（Volunteering）屬自願且無償的服務，對學生可培養同理心、溝通與自信，對社區則能支援弱勢社群、促進關愛共融。",
+      tip: "義工雙重好處：對個人（同理心＋溝通＋自信）＋對社會（支援弱勢＋促進共融）！"
+    },
+
+    // ===== TIER 3 (Q11-Q15 滿分挑戰：10 題) =====
+    {
+      id: "ce21", tier: 3, topic: "Module 1.2 · Non-Violent Communication 非暴力溝通",
+      q: "Which sequence shows the correct FOUR steps of Non-Violent Communication (NVC) when resolving a family disagreement?",
+      opts: ["Request → Feeling → Observation → Need", "Observation → Feeling → Need → Request", "Feeling → Observation → Request → Need", "Observation → Need → Request → Feeling"],
+      ans: 1,
+      source: "YLLSS S.1 C.E.S. Module 1.2 — Non-Violent Communication Four Steps（非暴力溝通四步曲）",
+      reason: "NVC follows the strict 4-step order OFNR: (1) Observation (state objective facts without judging), (2) Feeling (express your emotion), (3) Need (explain the underlying value/need), and (4) Request (make a clear, polite concrete request). 【中文精解】非暴力溝通（NVC）嚴格順序為四步曲：「觀察（Observation）→ 感受（Feeling）→ 需要（Need）→ 請求（Request）」，先客觀陳述事實而非批評，最後提出具體可行的請求！",
+      tip: "NVC 四步曲英文首字母口訣：O-F-N-R（Observation → Feeling → Need → Request：觀、感、需、請）！"
+    },
+    {
+      id: "ce22", tier: 3, topic: "Module 1.2 · Friendship Stages 友誼發展五階段",
+      q: "Which sequence correctly traces the FIVE stages of how a friendship deepens from first meeting to deepest trust?",
+      opts: ["Strangers → Casual friends → Acquaintances → Intimate friends → Close friends", "Acquaintances → Strangers → Close friends → Casual friends → Intimate friends", "Strangers → Acquaintances → Casual friends → Close friends → Intimate friends", "Strangers → Acquaintances → Close friends → Casual friends → Intimate friends"],
+      ans: 2,
+      source: "YLLSS S.1 C.E.S. Module 1.2 — Five Stages of Friendship Development（友誼發展五階段）",
+      reason: "Friendships typically deepen step by step: Strangers (陌生人) → Acquaintances (點頭之交) → Casual friends (普通朋友) → Close friends (好朋友) → Intimate friends (知心密友). Notice 'Acquaintances' comes before 'Casual friends', and 'Close' before 'Intimate'. 【中文精解】友誼由淺入深五階段：陌生人（Strangers）→ 點頭之交（Acquaintances）→ 普通朋友（Casual friends）→ 親密朋友（Close friends）→ 知己密友（Intimate friends）。",
+      tip: "友誼加深順序口訣：Strangers → Acquaintances（剛認識）→ Casual → Close → Intimate（最深交）！"
+    },
+    {
+      id: "ce23", tier: 3, topic: "Module 1.2 · Disability Inclusion 殘疾共融最高層次",
+      q: "A wheelchair user joins a mainstream school, and the school proactively builds ramps, adapts PE rules, and adjusts seating so EVERY student participates equally. Which level of support does this illustrate?",
+      opts: ["Inclusion", "Exclusion", "Segregation", "Mere physical integration without support"],
+      ans: 0,
+      source: "YLLSS S.1 C.E.S. Module 1.2 — Exclusion, Segregation, Integration vs Inclusion（共融四層次比較）",
+      reason: "Exclusion keeps people out; Segregation puts them in a separate place; Integration places them in a mainstream setting without adapting the environment; Inclusion proactively adapts facilities and rules so everyone belongs and participates equally! 【中文精解】共融四層次分辨：排斥（Exclusion，禁止入學）→ 隔離（Segregation，分開安置）→ 融合（Integration，放入主流但無支援配合）→ 真正共融（Inclusion，主動改善設施與規則讓所有人平等參與）！",
+      tip: "真正共融（Inclusion）關鍵：環境主動配合人（斜道、字幕、調整規則），達致平等參與！"
+    },
+    {
+      id: "ce24", tier: 3, topic: "Module 1.2 · Social Inclusiveness 真共融定義",
+      q: "Which statement accurately captures the true meaning of 'social inclusiveness' in a diverse city like Hong Kong?",
+      opts: ["Forcing all ethnic minorities to abandon their own languages and festivals", "Giving special privileges only to wealthy districts", "Treating every resident identically by ignoring special accessibility needs", "Valuing cultural and individual diversity while ensuring equal opportunities, respect, and participation"],
+      ans: 3,
+      source: "YLLSS S.1 C.E.S. Module 1.2 — Diversity vs Social Inclusiveness（多元與社會共融）",
+      reason: "Social inclusiveness does NOT mean forced assimilation (erasing minority cultures). It means respecting different cultural, religious, and physical backgrounds while removing barriers so everyone enjoys equal dignity and participation. 【中文精解】社會共融絕非「強迫少數族裔放棄自身語言文化（同化）」，而是在尊重多元差異的前提下，消除歧視與障礙，讓不同背景人士享有平等機會與參與感。",
+      tip: "共融大陷阱：強制少數族裔放棄傳統文化＝錯！尊重差異＋消除障礙＋平等參與＝對！"
+    },
+    {
+      id: "ce25", tier: 3, topic: "Module 1.1 · ABC Theory Application ABC 理論應用",
+      q: "According to Albert Ellis's ABC Theory, why can two S.1 students who BOTH score 55% on the same English test feel completely different emotions (one panicked, one motivated)?",
+      opts: ["The test paper must have had different marking schemes", "They interpret the same activating event (A) through different beliefs (B)", "Emotions (C) occur completely randomly with no link to thoughts", "Only students who score 100% can avoid negative emotions"],
+      ans: 1,
+      source: "YLLSS S.1 C.E.S. Module 1.1 — ABC Theory True/False Core Concept（ABC 理論核心概念）",
+      reason: "Ellis's key insight is that Event (A) does NOT directly cause Emotion (C)—our Belief (B) determines our emotion! One student thinks 'I'm hopeless' (panic), while the other thinks 'I see which grammar topics to fix' (motivation). 【中文精解】ABC 理論核心重點：同樣的事件 A（考 55 分）不會必然產生相同情緒 C，真正決定情緒差異的是兩人各自抱持的「信念 B（想法解讀）」！",
+      tip: "ABC 理論是非題必考陷阱：「同一件事必然引起同一情緒」＝False！關鍵在於信念 B 不同！"
+    },
+    {
+      id: "ce26", tier: 3, topic: "Module 1.2 · Criminal Liability 法律應用判斷",
+      q: "A 12-year-old S.1 student in Hong Kong is pressured by older friends into shoplifting snacks. Can the 12-year-old be legally prosecuted in Hong Kong?",
+      opts: ["No, because anyone under 18 can never be prosecuted in Hong Kong", "No, because peer pressure automatically cancels all criminal liability", "Yes, because Hong Kong's minimum age of criminal responsibility is 10", "Only if the stolen items cost more than HK$10,000"],
+      ans: 2,
+      source: "YLLSS S.1 C.E.S. Module 1.2 — Youth Crime & Criminal Responsibility（中一學生刑責陷阱）",
+      reason: "Because Hong Kong's minimum age of criminal responsibility is 10, a 12-year-old CAN be arrested and prosecuted for shop theft—being under 18 or acting under peer pressure does NOT exempt a young person from the law. 【中文精解】切勿誤以為未滿 18 歲便不會被檢控！香港最低刑責年齡為 10 歲，12 歲中一生偷竊一樣會被拘捕及檢控，受朋輩唆擺亦不能作為免責藉口。",
+      tip: "法律防陷阱：12 歲 ≥ 10 歲 → 須負刑事責任！面對違法朋輩壓力必須果斷運用 Refusal skills！"
+    },
+    {
+      id: "ce27", tier: 3, topic: "Current Issues · 4Rs Charter 精神健康時事",
+      q: "What do the four 'R's stand for in the Education Bureau's '4Rs Mental Health Charter' promoted across Hong Kong schools?",
+      opts: ["Rest, Relaxation, Relationship, and Resilience", "Reading, Revision, Running, and Results", "Rules, Respect, Rewards, and Rankings", "Recycling, Reuse, Reduce, and Replace"],
+      ans: 0,
+      source: "YLLSS S.1 C.E.S. Part D Current Issues — EDB 4Rs Mental Health Charter（教育局《4Rs 精神健康約章》）",
+      reason: "Hong Kong's Education Bureau promotes the '4Rs Mental Health Charter'—Rest (休息), Relaxation (放鬆), Relationship (人際關係), and Resilience (抗逆力)—to nurture students' holistic mental well-being. 【中文精解】香港教育局推廣的《4Rs 精神健康約章》四個 R 分別代表：Rest（休息）、Relaxation（放鬆）、Relationship（人際關係）及 Resilience（抗逆力）。",
+      tip: "時事必背 4Rs 口訣：「Rest 休息、Relaxation 放鬆、Relationship 關係、Resilience 抗逆力」！"
+    },
+    {
+      id: "ce28", tier: 3, topic: "Current Issues · Three-Tier Mechanism 三層應急機制",
+      q: "What is the main objective of the HKSAR Government's 'Three-Tier School-based Emergency Mechanism' implemented in Hong Kong secondary schools?",
+      opts: ["To rank secondary schools by sports medal counts", "To identify and support students with mental health needs early through school, community, and medical tiers", "To replace all school exams with online video games", "To inspect cafeteria food prices three times a year"],
+      ans: 1,
+      source: "YLLSS S.1 C.E.S. Part D Current Issues — Youth Mental Health Support（中學「三層應急機制」）",
+      reason: "The Three-Tier School-based Emergency Mechanism mobilises (1) school interdisciplinary teams, (2) off-campus community support networks, and (3) Hospital Authority psychiatric services to identify and help students at mental health risk promptly. 【中文精解】特區政府在中學推行的「三層應急機制」，結合校內跨專業團隊、校外支援網絡及醫管局精神科服務，旨在及早識別和支援有精神健康需要的學生。",
+      tip: "香港校園時事：Three-Tier Mechanism（三層應急機制）＝及早識別與三層支援學生精神健康！"
+    },
+    {
+      id: "ce29", tier: 3, topic: "Current Issues · Strive and Rise 共創明「Teen」計劃",
+      q: "How does the HKSAR Government's 'Strive and Rise Programme' (共創明「Teen」計劃) support Hong Kong youth?",
+      opts: ["It trains professional esports players for overseas tournaments", "It offers free air tickets to university graduates only", "It provides housing loans to retired civil servants", "It pairs junior secondary students from grassroots families with volunteer mentors to broaden their horizons"],
+      ans: 3,
+      source: "YLLSS S.1 C.E.S. Part D Current Issues — Strive and Rise Programme（共創明「Teen」計劃）",
+      reason: "The Strive and Rise Programme brings together government, business, and community partners to match junior secondary students from underprivileged backgrounds with volunteer mentors, offering financial planning guidance and horizon-broadening activities. 【中文精解】「共創明『Teen』計劃」（Strive and Rise Programme）透過政、商、民三方協作，為基層初中生配對義務友師（volunteer mentors），協助他們擴闊眼界、建立正向人生觀與理財規劃。",
+      tip: "共創明「Teen」＝Strive and Rise Programme → 基層初中生配對義務友師（Volunteer mentors）！"
+    },
+    {
+      id: "ce30", tier: 3, topic: "Current Issues · HK Ordinances 私隱與反歧視法例",
+      q: "Which statement accurately reflects Hong Kong's legal protections regarding cyberbullying and racial equality?",
+      opts: ["Malicious doxxing is legal as long as the victim is a teenager", "Hong Kong's Race Discrimination Ordinance applies only to foreign tourists, not local students", "Malicious doxxing is a criminal offence under the Personal Data (Privacy) Ordinance, and the Race Discrimination Ordinance protects ethnic minority students in schools", "Schools are not covered by any anti-discrimination ordinances in Hong Kong"],
+      ans: 2,
+      source: "YLLSS S.1 C.E.S. Part D Current Issues — PDPO & Race Discrimination Ordinance（私隱條例與種族歧視條例）",
+      reason: "Under Hong Kong's amended Personal Data (Privacy) Ordinance, malicious doxxing is a serious criminal offence; meanwhile, the Race Discrimination Ordinance protects ALL Hong Kong residents—including local ethnic minority students in education and daily life—from unlawful racial discrimination. 【中文精解】在香港：(1) 惡意「起底（doxxing）」屬《個人資料（私隱）條例》下的刑事罪行；(2) 《種族歧視條例》全面保障本地少數族裔在教育、就業及日常生活免受歧視，絕非只適用於旅客！",
+      tip: "香港兩大保障法例記牢：起底違法（PDPO）＋《種族歧視條例》全面保障本地少數族裔學生！"
+    }
+  ],
+
+  // ------------------------------------------------------------------
+  // 普通電腦科 Computer Literacy (EMI)（30 題：上學期 Google Sheets & 網絡安全）
+  // 涵蓋：雲端協作與權限、公式語法與運算優先次序、相對／絕對／混合參照、F4、
+  // Fill Handle、View > Freeze、錯誤碼、八大函數（SUM/AVERAGE/COUNT/COUNTIF/SUMIF/IF/MAX/MIN）
+  // 及 NULL/文字陷阱、2FA 與釣魚安全
+  // ------------------------------------------------------------------
+  cl: [
+    // ===== TIER 1 (Q1-Q5 基礎必取：10 題) =====
+    {
+      id: "it1", tier: 1, topic: "Google Sheets · Cloud Collaboration 雲端協作",
+      q: "Which of the following is a major advantage of using Google Sheets for a group project compared with saving a local file on one computer?",
+      opts: ["It never needs any Internet connection to sync", "Multiple team members can edit the same sheet simultaneously in real time", "It hides all formulas so teammates cannot see them", "It removes column letters and row numbers automatically"],
+      ans: 1,
+      source: "YLLSS S.1 Computer Literacy Term 1 — Google Workspace & Cloud Collaboration（雲端協作）",
+      reason: "Google Sheets is stored in the cloud (Google Drive), allowing multiple collaborators to edit the same spreadsheet simultaneously in real time with automatic saving and Version History. 【中文精解】Google Sheets 最大優勢是支援「多人即時同步編輯（real-time collaboration）」，並自動雲端存檔與保留版本紀錄（Version history）。",
+      tip: "Google Sheets 雲端優勢：Real-time collaboration（多人即時協作）＋ Auto-save（自動存檔）＋ Version history！"
+    },
+    {
+      id: "it2", tier: 1, topic: "Google Sheets · Sharing Permissions 分享權限",
+      q: "When sharing a Google Sheet with classmates who should read scores and leave feedback notes WITHOUT editing cell values, which permission role should you grant?",
+      opts: ["Viewer", "Commenter", "Editor", "Owner"],
+      ans: 1,
+      source: "YLLSS S.1 Computer Literacy Term 1 — Google Drive Sharing Roles（分享權限等級）",
+      reason: "Viewer can only read; Commenter can read AND add comments/feedback without modifying cell values; Editor can change data and formulas; Owner has full control including deleting the file. 【中文精解】三級分享權限：Viewer（檢視者，只可看）＜ Commenter（加註者，可看＋留言但不能改數據）＜ Editor（編輯者，可修改內容）。",
+      tip: "權限速辨：「只看不改」＝Viewer；「可留言不可改儲存格」＝Commenter；「可修改」＝Editor！"
+    },
+    {
+      id: "it3", tier: 1, topic: "Google Sheets · Formula Syntax 公式開首符號",
+      q: "In Google Sheets, which symbol MUST be typed first to tell the spreadsheet that an entry is a formula rather than plain text?",
+      opts: ["#", "$", "=", "@"],
+      ans: 2,
+      source: "YLLSS S.1 Computer Literacy Term 1 — Spreadsheet Formula Rules（試算表公式開首規定）",
+      reason: "Every spreadsheet formula or function MUST begin with an equals sign '=' (e.g., =SUM(A1:A5)). Without '=', Google Sheets treats it as plain text—and omitting '=' loses marks in YLLSS exams! 【中文精解】所有試算表公式必須以等號「=」開首！考試漏寫「=」會被視作普通文字而直接失分。",
+      tip: "校本公式鐵律：任何公式第一粒字必寫「=」，漏寫即失分！"
+    },
+    {
+      id: "it4", tier: 1, topic: "Google Sheets · Cell Addressing 儲存格座標",
+      q: "Which cell reference correctly identifies the intersection of the 4th column and the 9th row?",
+      opts: ["9D", "D9", "C9", "4I"],
+      ans: 1,
+      source: "YLLSS S.1 Computer Literacy Term 1 — Columns, Rows & Cell References（欄列座標）",
+      reason: "Cell addresses always write the Column Letter first (A=1, B=2, C=3, D=4) followed by the Row Number (9), giving D9. 【中文精解】儲存格地址永遠是「先寫欄字母（Column）、後寫列數字（Row）」。第 4 欄是 D，第 9 列是 9，因此為 D9（不可寫 9D）。",
+      tip: "儲存格座標規則：「先英文字母（欄）、後數字（列）」，A=1、B=2、C=3、D=4！"
+    },
+    {
+      id: "it5", tier: 1, topic: "Google Sheets · Fill Handle 填滿控點",
+      q: "What is the small solid square at the bottom-right corner of the active cell border used to quickly copy formulas or extend number series?",
+      opts: ["Fill Handle", "Formula Bar", "Name Box", "Freeze Line"],
+      ans: 0,
+      source: "YLLSS S.1 Computer Literacy Term 1 — Basic Interface & Fill Handle（填滿控點）",
+      reason: "Dragging the small square at the bottom-right corner of a selected cell—called the Fill Handle—automatically copies formulas or continues a recognised sequence down or across cells. 【中文精解】選定儲存格右下角的小方塊稱為「填滿控點（Fill Handle）」，向下或向右拖曳即可快速複製公式或延續數列。",
+      tip: "右下角拉公式小方塊＝Fill Handle（填滿控點）！"
+    },
+    {
+      id: "it6", tier: 1, topic: "Google Sheets · Freezing Panes 凍結標題列",
+      q: "To keep the top header row visible on screen while scrolling down through 200 rows of student records in Google Sheets, which menu path should you click?",
+      opts: ["Insert > Header", "View > Freeze", "Format > Lock Row", "Data > Pin Range"],
+      ans: 1,
+      source: "YLLSS S.1 Computer Literacy Term 1 — View > Freeze（凍結窗格功能）",
+      reason: "In Google Sheets, clicking 'View > Freeze' lets you freeze the top row(s) or left column(s) so table headings remain stationary on screen as you scroll. 【中文精解】在 Google Sheets 固定標題列或標題欄的正確選單路徑是「View > Freeze（檢視 > 凍結）」。",
+      tip: "固定標題不隨捲動消失＝View > Freeze（記住係 View 選單，唔係 Insert／Format）！"
+    },
+    {
+      id: "it7", tier: 1, topic: "Google Sheets · Formula Bar 公式列",
+      q: "Which bar near the top of Google Sheets (labelled 'fx') displays the underlying formula stored inside the currently selected cell?",
+      opts: ["Status Bar", "Scroll Bar", "Formula Bar", "Menu Bar"],
+      ans: 2,
+      source: "YLLSS S.1 Computer Literacy Term 1 — Spreadsheet Interface（介面元件認識）",
+      reason: "While the cell itself displays the calculated output value (e.g., 85), the Formula Bar (labelled fx) displays and lets you edit the actual formula stored inside (e.g., =SUM(B2:B5)). 【中文精解】儲存格本身只顯示計算結果，上方標有「fx」的「公式列（Formula Bar）」才會顯示及讓你編輯背後真正的公式。",
+      tip: "睇真正公式（fx 位置）＝Formula Bar（公式列）；睇儲存格地址＝Name Box（名稱方塊）！"
+    },
+    {
+      id: "it8", tier: 1, topic: "Google Sheets · Error Codes 除以零錯誤",
+      q: "If a formula accidentally divides a number by a cell containing 0 (such as =100/0), which error code does Google Sheets display?",
+      opts: ["#REF!", "#DIV/0!", "#NAME?", "#VALUE!"],
+      ans: 1,
+      source: "YLLSS S.1 Computer Literacy Term 1 — Common Spreadsheet Errors（常見錯誤碼）",
+      reason: "#DIV/0! stands for 'Division by zero', appearing whenever a formula tries to divide by 0 or an empty cell acting as zero. 【中文精解】當公式嘗試「除以 0（division by zero）」時，試算表會顯示 #DIV/0! 錯誤碼。",
+      tip: "四大錯誤碼速記：#DIV/0!（除以0）、#REF!（刪了參照欄列）、#NAME?（拼錯函數名／漏引號）、#VALUE!（文字加數字）！"
+    },
+    {
+      id: "it9", tier: 1, topic: "Google Sheets · MAX Function 最大值函數",
+      q: "Which formula correctly returns the HIGHEST numeric score in the range D2:D15?",
+      opts: ["=HIGHEST(D2:D15)", "=TOP(D2:D15)", "=MIN(D2:D15)", "=MAX(D2:D15)"],
+      ans: 3,
+      source: "YLLSS S.1 Computer Literacy Term 1 — Core Functions: MAX & MIN（八大核心函數）",
+      reason: "=MAX(range) finds the largest numerical value in a range (ignoring text), while =MIN(range) finds the smallest numerical value. HIGHEST and TOP are not valid Google Sheets functions. 【中文精解】求範圍內最高分／最大值用「=MAX(範圍)」，求最低分／最小值用「=MIN(範圍)」，均會自動忽略文字。",
+      tip: "八大函數基本功：最高＝MAX、最低＝MIN、總和＝SUM、平均＝AVERAGE！"
+    },
+    {
+      id: "it10", tier: 1, topic: "Cybersecurity · Shared Computers 共用電腦安全",
+      q: "After using a shared school computer in the computer room to check your Google Drive, what is the most essential step before leaving your seat?",
+      opts: ["Minimize the browser window", "Save your password in Chrome Autofill", "Sign out (log out) of all accounts cleanly", "Turn off the monitor screen only"],
+      ans: 2,
+      source: "YLLSS S.1 Computer Literacy Term 1 — Account & Network Security（帳戶安全守則）",
+      reason: "Simply turning off the monitor or minimizing the browser leaves your account signed in for the next student! Always sign out of all accounts cleanly and never save passwords on shared computers. 【中文精解】在電腦室等共用電腦使用完畢後，絕不可只關顯示屏或縮小視窗，必須「完整登出（Sign out / Log out）」所有帳戶，亦切勿儲存密碼！",
+      tip: "共用電腦保命動作：每次離座必先「Sign out（登出）」，絕不按「記住密碼」！"
+    },
+
+    // ===== TIER 2 (Q6-Q10 進階考點：10 題) =====
+    {
+      id: "it11", tier: 2, topic: "Google Sheets · Operators 指數運算子",
+      q: "In a Google Sheets formula, which arithmetic operator represents exponentiation (raising a number to a power, such as 4 squared)?",
+      opts: ["*", "/", "^", "<>"],
+      ans: 2,
+      source: "YLLSS S.1 Computer Literacy Term 1 — Formula Operators（公式運算符號）",
+      reason: "In spreadsheets, * is multiplication, / is division, ^ is exponentiation (e.g., =4^2 evaluates to 16), and <> means 'not equal to'. 【中文精解】試算表常用運算子：乘號用「*」、除號用「/」、次方／指數用「^」（如 4^2 = 16）、「<>」則代表「不等於」。",
+      tip: "運算子速查：乘 * ｜除 / ｜次方 ^ ｜不等於 <> ！"
+    },
+    {
+      id: "it12", tier: 2, topic: "Google Sheets · Comparison Operators 邏輯不等於",
+      q: "In Google Sheets logical conditions (such as inside IF or COUNTIF), what does the operator '<>' mean?",
+      opts: ["Less than or equal to", "Greater than", "Approximately equal", "Not equal to"],
+      ans: 3,
+      source: "YLLSS S.1 Computer Literacy Term 1 — Comparison Operators（比較運算子）",
+      reason: "'<>' means 'not equal to' (e.g., =IF(A1<>0, ...)), while <= means less than or equal to and >= means greater than or equal to. 【中文精解】在試算表中，「不等於」寫作「<>」（例如 \"<>0\" 代表不等於零），而不是數學上的 ≠。",
+      tip: "試算表「不等於」符號＝<>（左箭咀加右箭咀）！"
+    },
+    {
+      id: "it13", tier: 2, topic: "Google Sheets · Cell Range 計算範圍格數",
+      q: "How many individual cells are contained in the cell range A2:D5?",
+      opts: ["12", "15", "16", "20"],
+      ans: 2,
+      source: "YLLSS S.1 Computer Literacy Term 1 — Counting Cells in a Range（範圍儲存格計算）",
+      reason: "Columns A to D = 4 columns (A, B, C, D). Rows 2 to 5 = 5 - 2 + 1 = 4 rows (2, 3, 4, 5). Total cells = 4 × 4 = 16! (Remember to include BOTH start and end rows!) 【中文精解】欄數：A、B、C、D 共 4 欄；列數：2、3、4、5 共 4 列（5 − 2 + 1 = 4，切勿漏了 +1！）。總儲存格數 = 4 × 4 = 16 格。",
+      tip: "數範圍格數公式：(終列 − 始列 + 1) × 欄數！切記頭尾都要計（+1）！"
+    },
+    {
+      id: "it14", tier: 2, topic: "Google Sheets · Fill Handle Pattern 數列推算",
+      q: "Cell A1 contains 10 and cell A2 contains 15. If you select BOTH A1 and A2 and drag the Fill Handle down to A4, what value appears in A4?",
+      opts: ["15", "20", "25", "30"],
+      ans: 2,
+      source: "YLLSS S.1 Computer Literacy Term 1 — Extending Series with Fill Handle（填滿控點數列）",
+      reason: "Selecting 10 (A1) and 15 (A2) establishes an arithmetic step of +5. Dragging down produces A3 = 20 and A4 = 25! 【中文精解】同時選取 A1（10）與 A2（15），系統會偵測等差為 +5，向下拖曳會依次填入 A3 = 20、A4 = 25。",
+      tip: "Fill Handle 兩格拖曳＝等差數列！先算公差（15 − 10 = +5），再逐格加上去！"
+    },
+    {
+      id: "it15", tier: 2, topic: "Google Sheets · #REF! Error 參照錯誤",
+      q: "Which error message appears in a Google Sheets cell when a formula references a row or column that has been deleted?",
+      opts: ["#REF!", "#DIV/0!", "#NAME?", "#VALUE!"],
+      ans: 0,
+      source: "YLLSS S.1 Computer Literacy Term 1 — #REF! Error（無效參照錯誤）",
+      reason: "#REF! stands for 'Invalid cell reference' and triggers when a cell, row, or column still referenced by a formula is deleted. 【中文精解】刪除正在被公式引用的欄或列時，原有座標失效，試算表會顯示「#REF!」（Reference 參照錯誤）。",
+      tip: "刪走咗被公式引用嘅欄／列 → #REF!（REF = Reference 參照失效）！"
+    },
+    {
+      id: "it16", tier: 2, topic: "Google Sheets · #NAME? Error 函數名稱錯誤",
+      q: "When a student accidentally types a misspelled function name such as '=AVERGE(A1:A5)', which error message does Google Sheets display?",
+      opts: ["#REF!", "#NAME?", "#DIV/0!", "#N/A"],
+      ans: 1,
+      source: "YLLSS S.1 Computer Literacy Term 1 — #NAME? Error（名稱錯誤）",
+      reason: "Google Sheets cannot recognise 'AVERGE' as a valid function name (the correct spelling is AVERAGE), so it returns the #NAME? error. 【中文精解】當函數串錯字（如把 AVERAGE 寫成 AVERGE）或漏了文字引號時，系統認不出名稱，便會顯示「#NAME?」錯誤。",
+      tip: "拼錯函數名（如 AVERGE）或文字漏雙引號 → #NAME?（系統唔識呢個名）！"
+    },
+    {
+      id: "it17", tier: 2, topic: "Google Sheets · F4 Shortcut 切換參照快捷鍵",
+      q: "Which keyboard shortcut quickly cycles a cell reference between Relative, Absolute, and Mixed forms (A1 → $A$1 → A$1 → $A1) while editing a formula?",
+      opts: ["F2", "F4", "F5", "Ctrl+Z"],
+      ans: 1,
+      source: "YLLSS S.1 Computer Literacy Term 1 — Cell Addressing Shortcuts（參照快捷鍵 F4）",
+      reason: "Pressing F4 while the cursor is on a cell reference cycles through A1 (relative), $A$1 (absolute), A$1 (row-locked mixed), and $A1 (column-locked mixed). 【中文精解】編輯公式時按快捷鍵「F4」，即可循環切換相對參照（A1）、絕對參照（$A$1）及混合參照（A$1／$A1）。",
+      tip: "鎖定 $ 符號神器快捷鍵＝F4（4 種參照模式循環切換）！"
+    },
+    {
+      id: "it18", tier: 2, topic: "Google Sheets · Absolute Reference 絕對參照",
+      q: "Which of the following cell references is a full ABSOLUTE cell reference (locking BOTH column and row so it never changes when copied)?",
+      opts: ["B5", "$B5", "B$5", "$B$5"],
+      ans: 3,
+      source: "YLLSS S.1 Computer Literacy Term 1 — Relative, Absolute & Mixed References（三類參照辨識）",
+      reason: "The '$' symbol locks whatever immediately follows it: $B$5 has '$' before BOTH column B and row 5, so neither changes when copied anywhere in the sheet. B5 is relative; $B5 and B$5 are mixed. 【中文精解】「$」鎖定其後方緊貼的符號：$B$5 同時鎖定 B 欄及第 5 列，屬絕對參照（Absolute reference）；B5 為相對參照；$B5 與 B$5 則為混合參照。",
+      tip: "「$ 貼住邊個就鎖邊個」：無 $＝相對；1 個 $＝混合；2 個 $（$B$5）＝絕對參照！"
+    },
+    {
+      id: "it19", tier: 2, topic: "Google Sheets · COUNTIF Function 條件計數",
+      q: "Which formula correctly counts how many cells in range C2:C20 contain a score strictly greater than 85?",
+      opts: ['=COUNT(C2:C20, ">85")', '=COUNTIF(C2:C20, ">85")', '=SUMIF(C2:C20, ">85")', '=IF(C2:C20>85, COUNT)'],
+      ans: 1,
+      source: "YLLSS S.1 Computer Literacy Term 1 — COUNTIF Syntax（COUNTIF 函數語法）",
+      reason: 'COUNTIF(range, criterion) counts cells matching a condition, and comparison criteria like ">85" MUST be enclosed in double quotation marks! SUMIF adds values instead of counting. 【中文精解】計算符合條件的儲存格數量用「=COUNTIF(範圍, "條件")」，注意比較條件如 ">85" 必須加上雙引號！',
+      tip: 'COUNTIF 雙要素：「範圍」＋「加雙引號嘅條件」（例：=COUNTIF(C2:C20, ">85")）！'
+    },
+    {
+      id: "it20", tier: 2, topic: "Cybersecurity · Phishing 釣魚攻擊",
+      q: "Receiving an urgent fake message claiming 'Your Instagram account will be deleted in 2 hours—click this link and enter your password now' is an example of:",
+      opts: ["Phishing", "Cloud backup", "Version history", "Freezing panes"],
+      ans: 0,
+      source: "YLLSS S.1 Computer Literacy Term 1 — Network & Social Media Security（網絡釣魚防範）",
+      reason: "Phishing tricks users with fake urgent alerts or look-alike websites into clicking malicious links and revealing passwords or personal data. Never enter credentials via suspicious links! 【中文精解】冒充官方發出緊急恐嚇訊息、誘騙受害者點擊假連結並輸入密碼的騙案稱為「釣魚攻擊（Phishing）」。",
+      tip: "假官網／緊急催你按連結輸入密碼＝Phishing（釣魚攻擊）！"
+    },
+
+    // ===== TIER 3 (Q11-Q15 滿分挑戰：10 題) =====
+    {
+      id: "it21", tier: 3, topic: "Google Sheets · Operator Precedence 運算次序計算",
+      q: "What is the evaluated output of the Google Sheets formula '= 10 + 12 / 4 * 2'?",
+      opts: ["11", "11.5", "16", "22"],
+      ans: 2,
+      source: "YLLSS S.1 Computer Literacy Term 1 — Operator Precedence（先乘除後加減・左至右規則）",
+      reason: "Division and multiplication have equal priority and are evaluated LEFT TO RIGHT before addition: 12 / 4 = 3 → 3 * 2 = 6 → 10 + 6 = 16. (A common error is doing 4*2=8 first!) 【中文精解】乘除同級須「由左至右」計算：先計 12 / 4 = 3，再計 3 * 2 = 6，最後 10 + 6 = 16！切勿錯把 4 * 2 先乘變成 12/8！",
+      tip: "運算優先順序：() 括號 → ^ 次方 → * /（同級由左至右）→ + -（同級由左至右）！"
+    },
+    {
+      id: "it22", tier: 3, topic: "Google Sheets · Power Precedence 次方優先計算",
+      q: "Evaluate the Google Sheets formula '= 2 + 3 * 4 ^ 2 - 10 / 2'. What output value is displayed?",
+      opts: ["139", "45", "39", "70"],
+      ans: 1,
+      source: "YLLSS S.1 Computer Literacy Term 1 — Section D Operator Precedence（校本進階計算題）",
+      reason: "Step 1 (Exponent ^): 4^2 = 16. Step 2 (* and /): 3 * 16 = 48, and 10 / 2 = 5. Step 3 (+ and -): 2 + 48 - 5 = 45! (Never compute (3*4)^2 = 144!) 【中文精解】嚴格按次序計算：(1) 先計次方 4^2 = 16；(2) 再計乘除 3 * 16 = 48 及 10 / 2 = 5；(3) 最後加減 2 + 48 − 5 = 45！",
+      tip: "次方陷阱防中伏：3 * 4 ^ 2 係「3 × (4²)」＝ 48，絕非 (3 × 4)² ＝ 144！"
+    },
+    {
+      id: "it23", tier: 3, topic: "Google Sheets · Mixed Reference 混合參照複製追蹤",
+      q: "Cell C2 contains the mixed-reference formula '=$A2+B$1'. If you copy C2 and paste it into cell E4, what does the formula in E4 become?",
+      opts: ["=$A4+D$1", "=$C4+D$3", "=$A2+D$1", "=$A4+B$1"],
+      ans: 0,
+      source: "YLLSS S.1 Computer Literacy Term 1 — Tracing Mixed Cell References（混合參照必考題）",
+      reason: "Moving from C2 to E4 shifts +2 columns (C→E) and +2 rows (2→4). In $A2: $A stays $A (locked column), row 2+2 = 4 → $A4. In B$1: column B+2 = D, $1 stays $1 (locked row) → D$1. Result: =$A4+D$1! 【中文精解】由 C2 複製到 E4 是「向右 +2 欄、向下 +2 列」：$A2 鎖了 A 欄只變列（2+2=4）→ $A4；B$1 鎖了第 1 列只變欄（B+2=D）→ D$1，合併即為 =$A4+D$1！",
+      tip: "複製公式兩步法：先計位移（欄 +Δc、列 +Δr），有 $ 唔變、無 $ 就加位移！"
+    },
+    {
+      id: "it24", tier: 3, topic: "Google Sheets · Mixed Lock Concept 混合鎖定辨析",
+      q: "What does the mixed cell reference '$C5' actually lock when copied to other cells?",
+      opts: ["It locks row 5 while allowing column C to change sideways", "It locks BOTH column C and row 5 permanently", "It locks neither column C nor row 5", "It locks column C while allowing row 5 to adjust when copied vertically"],
+      ans: 3,
+      source: "YLLSS S.1 Computer Literacy Term 1 — Section B True/False Trap（$C5 常見是非陷阱）",
+      reason: "The '$' sits directly in front of 'C' (not '5'), so column C is locked when dragged horizontally, while row 5 has no '$' and still adjusts when dragged vertically! 【中文精解】$ 號只放喺 C 前面，所以 $C5 係「鎖欄唔鎖列（鎖定 C 欄，但第 5 列向下拉會變 6、7…）」；要鎖第 5 列先應該寫 C$5！",
+      tip: "考試高頻陷阱：$C5＝鎖 C 欄（唔係鎖第 5 列！）；C$5＝先至係鎖第 5 列！"
+    },
+    {
+      id: "it25", tier: 3, topic: "Google Sheets · COUNT Text Trap COUNT 文字陷阱",
+      q: 'Cells A1:A5 contain: 10, "NULL", 20, "" (empty), and 30. What does =COUNT(A1:A5) return?',
+      opts: ["3", "4", "5", "#VALUE!"],
+      ans: 0,
+      source: "YLLSS S.1 Computer Literacy Term 1 — COUNT & Text Traps（校本必考 NULL 文字陷阱）",
+      reason: '=COUNT(range) counts ONLY numerical values—it completely ignores empty cells AND text strings such as "NULL" or "abc". Here only 10, 20, and 30 are numbers, so it returns 3! 【中文精解】=COUNT() 只計算「純數字」儲存格！空格及任何文字（包括 "NULL"、"ABS"、"abc"）一律不計入，所以只有 10、20、30 三個數字 → 答案係 3！',
+      tip: 'YLLSS 每年必考陷阱：COUNT 只數數字，「"NULL"」與「"abc"」係文字，一律當透明唔計！'
+    },
+    {
+      id: "it26", tier: 3, topic: "Google Sheets · AVERAGE Trap AVERAGE 分母陷阱",
+      q: 'Using the same cells A1:A5 (10, "NULL", 20, empty, 30), what does =AVERAGE(A1:A5) return?',
+      opts: ["12", "15", "20", "#DIV/0!"],
+      ans: 2,
+      source: "YLLSS S.1 Computer Literacy Term 1 — AVERAGE Denominator Trap（平均數分母陷阱）",
+      reason: '=AVERAGE() ignores empty cells and text strings ("NULL") in BOTH numerator and denominator! It computes (10 + 20 + 30) / 3 = 60 / 3 = 20 (NOT divided by 5 or 4!). 【中文精解】=AVERAGE() 計算平均數時會自動忽略空格及文字（"NULL"），分母只除「有效數字個數（3）」：(10 + 20 + 30) ÷ 3 = 20，絕非除以 5 變 12！',
+      tip: 'AVERAGE 必背鐵律：文字（NULL）與空格「唔會當 0」，分母只計純數字個數！'
+    },
+    {
+      id: "it27", tier: 3, topic: "Google Sheets · SUM vs + Operator SUM 與加號分別",
+      q: 'Cell B1 contains 50 and cell B2 contains the text "ABS". What is the difference between =SUM(B1:B2) and =B1+B2?',
+      opts: ["Both formulas return 50", "=SUM(B1:B2) returns 50, whereas =B1+B2 returns #VALUE!", "=SUM(B1:B2) returns #VALUE!, whereas =B1+B2 returns 50", "Both formulas return 0"],
+      ans: 1,
+      source: "YLLSS S.1 Computer Literacy Term 1 — SUM Function vs Arithmetic +（SUM 與 + 文字容錯分別）",
+      reason: 'The =SUM() function safely ignores text strings inside a range (returning 50), whereas the "+" arithmetic operator tries to add a number and text directly, causing a #VALUE! error! 【中文精解】=SUM(B1:B2) 函數會自動略過範圍內的文字 "ABS" 而輸出 50；但直接用加號「=B1+B2」把數字與文字相加會立即觸發「#VALUE!」錯誤！',
+      tip: '遇上文字格（如 "ABS"）：=SUM() 自動忽略（出 50）；直接「+」號會爆 #VALUE!！'
+    },
+    {
+      id: "it28", tier: 3, topic: "Google Sheets · SUMIF Arguments SUMIF 參數順序",
+      q: 'Which formula correctly calculates the total sales in D2:D10 ONLY for rows where column B2:B10 equals "Books"?',
+      opts: ['=SUMIF(B2:B10, "Books", D2:D10)', '=SUMIF(D2:D10, "Books", B2:B10)', '=COUNTIF(B2:B10, "Books", D2:D10)', '=SUM(B2:B10="Books", D2:D10)'],
+      ans: 0,
+      source: "YLLSS S.1 Computer Literacy Term 1 — SUMIF Three-Argument Syntax（SUMIF 三參數順序）",
+      reason: 'SUMIF uses three arguments in strict order: =SUMIF(criteria_range, criterion, sum_range). Here we check B2:B10 for "Books", and sum the matching rows in D2:D10! 【中文精解】SUMIF 三個參數順序千萬不可調轉：「(1) 檢查條件範圍 B2:B10 → (2) 條件 "Books" → (3) 加總數值範圍 D2:D10」！',
+      tip: 'SUMIF 三步口訣：「邊度搵（條件欄）、搵啲咩（"條件"）、加邊行（數值欄）」！'
+    },
+    {
+      id: "it29", tier: 3, topic: "Google Sheets · IF Function Quotes IF 文字雙引號",
+      q: 'In the formula =IF(50>=50, "Pass", "Fail"), why must text outputs like "Pass" be enclosed in double quotation marks ""?',
+      opts: ['Without quotation marks, Google Sheets treats Pass as a function/named range and returns #NAME?', 'Double quotation marks automatically colour the text green', 'Quotation marks convert text into an integer for maths', 'Only numeric values need double quotation marks, not text'],
+      ans: 0,
+      source: "YLLSS S.1 Computer Literacy Term 1 — IF Function 4-Mark Rules（IF 函數語法與引號規定）",
+      reason: 'Inside formulas, literal text strings MUST be wrapped in double quotes "". Without quotes, Sheets looks for a function or named range called Pass and fails with #NAME?. Note also that 50>=50 is TRUE, so the formula outputs Pass! 【中文精解】在 IF 函數內輸出文字（如 "Pass"、"Fail"）必須加雙引號，否則系統會當成未知函數名而報「#NAME?」錯！（且 50>=50 成立，故輸出 Pass。）',
+      tip: 'IF 函數滿分 4 分結構：=IF(條件, "真值", "假值")——文字必加雙引號，數字不用加！'
+    },
+    {
+      id: "it30", tier: 3, topic: "Cybersecurity · 2FA & Password Hygiene 雙重認證與密碼安全",
+      q: "Why do cybersecurity experts strongly recommend enabling Two-Factor Authentication (2FA) AND using unique passwords across different accounts?",
+      opts: ["2FA removes the need for any password, and unique passwords speed up Wi-Fi", "2FA shares your password with friends automatically for emergency backup", "2FA still requires a second verification code if a password is stolen, and unique passwords prevent one breach from compromising other accounts", "Unique passwords automatically block all spreadsheet #REF! errors"],
+      ans: 2,
+      source: "YLLSS S.1 Computer Literacy Term 1 — 2FA & Account Protection（雙重認證與獨立密碼）",
+      reason: "Even if hackers steal a password, 2FA blocks login without the second factor (e.g., one-time code or authenticator app). Meanwhile, using unique strong passwords stops attackers from breaking into your school email or social media if one site suffers a data breach. 【中文精解】「雙重認證（2FA）」在密碼外洩時仍需一次性驗證碼把關；各平台使用「不同強密碼」則可防止單一網站外洩牽連其他帳戶遭連環盜用！",
+      tip: "帳號防盜雙保險：強且獨立密碼（大小寫＋數字＋符號）＋ 開啟 2FA 雙重認證！"
+    }
+  ],
+
+  // ------------------------------------------------------------------
+  // 綜合科學 Integrated Science (EMI)（30 題：上學期 Units 1–3）
+  // 涵蓋：Unit 1 科學入門（發現vs發明、科學探究與公平測試、實驗安全與燃燒三角、本生燈與回擊、量度彎液面視差排水法）；
+  // Unit 2 水（物態變化與溫時平台、水循環與蒸發因素、溶解度曲線與冷卻結晶、淨水法沉澱/過濾/蒸餾、香港食水處理）；
+  // Unit 3 觀察生物（七大重要功能、脊椎vs無脊椎、五大類脊椎動物與二分法檢索表）
+  // ------------------------------------------------------------------
+  is: [
+    // ===== TIER 1 (Q1-Q5 基礎必取：10 題) =====
+    {
+      id: "sc1", tier: 1, topic: "Unit 1 · Discovery vs Invention 科學發現與發明",
+      q: "Which statement correctly distinguishes a scientific DISCOVERY from a scientific INVENTION?",
+      opts: ["The telephone is a discovery because it already existed in nature", "Gravity is an invention designed inside a laboratory", "Penicillin (already existing in nature) is a scientific discovery; the telephone is a scientific invention", "There is no difference between a scientific discovery and an invention"],
+      ans: 2,
+      source: "YLLSS S.1 Integrated Science Unit 1 — Introducing Science（近三年 100% 必考重點）",
+      reason: "A scientific discovery is finding something that already exists in nature (e.g., gravity, penicillin mould, DNA), whereas a scientific invention is designing and creating a brand-new device or technology (e.g., telephone, light bulb, smartphone). 【中文精解】「科學發現（Discovery）」是找出大自然本來已存在的事物或規律（如盤尼西林、地心吸力）；「科學發明（Invention）」是人類運用知識創造的新物件（如電話、電燈泡）！",
+      tip: "IS 每年必考速辨：自然界本來就有＝Discovery（發現）；人類設計製造＝Invention（發明）！"
+    },
+    {
+      id: "sc2", tier: 1, topic: "Unit 1 · Scientific Investigation 科學探究步驟",
+      q: "Which sequence shows the correct order of steps in a scientific investigation?",
+      opts: ["Draw a conclusion → Form a hypothesis → Carry out experiments → Observe", "Observe → Form a hypothesis → Design & carry out experiments → Analyse results → Draw a conclusion", "Design experiments → Observe → Draw a conclusion → Form a hypothesis", "Form a hypothesis → Draw a conclusion → Observe → Carry out experiments"],
+      ans: 1,
+      source: "YLLSS S.1 Integrated Science Unit 1 — Five Steps of Scientific Investigation（科學探究五步曲）",
+      reason: "Scientific investigation always starts with careful observation, followed by forming a testable hypothesis, designing and carrying out fair experiments, recording/analysing results, and finally drawing a conclusion. 【中文精解】科學探究標準五步驟：觀察（Observe）→ 提出假說（Hypothesis）→ 設計及進行實驗（Experiments）→ 記錄與分析結果（Analyse）→ 得出結論（Conclusion）。",
+      tip: "科學探究五步口訣：「觀察 → 假說（Hypothesis）→ 實驗 → 分析 → 結論」！"
+    },
+    {
+      id: "sc3", tier: 1, topic: "Unit 1 · Hazard Warning Labels 腐蝕性標籤",
+      q: "A reagent bottle contains concentrated hydrochloric acid, which severely damages skin and clothing on contact. Which hazard warning symbol must be shown on the bottle?",
+      opts: ["Flammable", "Corrosive", "Oxidising", "Irritant only"],
+      ans: 1,
+      source: "YLLSS S.1 Integrated Science Unit 1 — Laboratory Safety & Hazard Symbols（危險警告標籤）",
+      reason: "Strong acids and strong alkalis (such as concentrated hydrochloric acid) destroy skin, eyes, and metals on contact and must display the 'Corrosive' (腐蝕性) hazard warning label. 【中文精解】濃鹽酸、濃硫酸及強鹼會嚴重灼傷皮膚與腐蝕衣物，必須貼上「腐蝕性（Corrosive）」危險警告標籤！",
+      tip: "危險標籤配對：濃酸強鹼＝Corrosive（腐蝕性）；酒精乙醇＝Flammable（易燃性）！"
+    },
+    {
+      id: "sc4", tier: 1, topic: "Unit 1 · Hazard Warning Labels 易燃標籤",
+      q: "Ethanol (alcohol) catches fire very easily near a flame. Which hazard warning symbol must be displayed on its bottle?",
+      opts: ["Flammable", "Corrosive", "Radioactive", "Explosive only"],
+      ans: 0,
+      source: "YLLSS S.1 Integrated Science Unit 1 — Laboratory Safety & Hazard Symbols（易燃化學品）",
+      reason: "Ethanol is a volatile liquid that ignites very easily near heat or flames, so its bottle must carry the 'Flammable' (易燃) hazard symbol and be kept well away from Bunsen burners. 【中文精解】乙醇（Ethanol／酒精）極易起火燃燒，試劑瓶上必須貼有「易燃（Flammable）」警告標籤，並須遠離火種！",
+      tip: "Ethanol（乙醇／酒精）＝Flammable（易燃），加熱時切勿直接靠近明火！"
+    },
+    {
+      id: "sc5", tier: 1, topic: "Unit 1 · Lab Accidents 實驗室緊急處理",
+      q: "During an experiment, a drop of dilute chemical accidentally splashes into a student's eye. What should they do IMMEDIATELY?",
+      opts: ["Rub the eye gently with tissue paper", "Close both eyes tightly and wait until the lesson ends", "Wash the eye with plenty of running water at the eyewash station and inform the teacher", "Pour dilute alkali into the eye to neutralise it"],
+      ans: 2,
+      source: "YLLSS S.1 Integrated Science Unit 1 — Laboratory Safety Rules（化學品濺眼處理）",
+      reason: "Never rub the eye or pour another chemical into it! Flush the affected eye immediately with plenty of clean running water at the eyewash station and report to the teacher at once. 【中文精解】化學品濺入眼睛時，切勿揉眼或倒其他化學品中和，必須立即到洗眼器以「大量流動清水沖洗（wash with plenty of running water）」並通知老師！",
+      tip: "化學品濺眼急救鐵律：立即「大量清水沖洗＋通知老師」（絕不揉眼／絕不倒鹼中和）！"
+    },
+    {
+      id: "sc6", tier: 1, topic: "Unit 1 · Fire Triangle 燃燒三角",
+      q: "What are the THREE essential conditions of the 'Fire Triangle' required for a fire to burn?",
+      opts: ["Water, carbon dioxide, and sand", "Fuel, nitrogen, and electricity", "Wood, sunlight, and wind", "Fuel, oxygen, and high temperature (heat)"],
+      ans: 3,
+      source: "YLLSS S.1 Integrated Science Unit 1 — Fire Triangle & Extinguishing Fires（燃燒三角）",
+      reason: "Burning requires three conditions simultaneously: Fuel (燃料), Oxygen (氧氣), and High temperature / Heat (高溫). Removing ANY ONE of these three sides extinguishes the fire (e.g., a fire blanket cuts off oxygen!). 【中文精解】「燃燒三角（Fire Triangle）」三大條件缺一不可：燃料（Fuel）、氧氣（Oxygen）及高溫（High temperature / Heat）。只要移除其中一項（例如滅火毯隔絕氧氣），火便會熄滅！",
+      tip: "燃燒三角三要素：Fuel（燃料）＋ Oxygen（氧氣）＋ High temperature（高溫）；滅火＝切斷其中一邊！"
+    },
+    {
+      id: "sc7", tier: 1, topic: "Unit 2 · Solutions 溶質與溶劑",
+      q: "When 10 g of blue copper(II) sulphate crystals dissolve completely in 100 cm³ of water to form a clear blue liquid, what are the SOLUTE and SOLVENT respectively?",
+      opts: ["Water; copper(II) sulphate", "Copper(II) sulphate; water", "Blue solution; water", "Copper(II) sulphate; blue solution"],
+      ans: 1,
+      source: "YLLSS S.1 Integrated Science Unit 2 — Water: Dissolving & Solutions（溶質與溶劑）",
+      reason: "The substance that dissolves is the solute (copper(II) sulphate crystals); the liquid in which it dissolves is the solvent (water); together they form a solution (blue copper(II) sulphate solution). 【中文精解】被溶解的物質（硫酸銅晶體）叫「溶質（Solute）」；用來溶解它的液體（水）叫「溶劑（Solvent）」；混合後形成的均勻清澈液體叫「溶液（Solution）」。",
+      tip: "溶液公式：Solute（溶質，被溶的固體）＋ Solvent（溶劑，如水）＝ Solution（溶液）！"
+    },
+    {
+      id: "sc8", tier: 1, topic: "Unit 2 · Filtration 殘渣與濾液",
+      q: "During laboratory filtration of muddy water through filter paper, what are the RESIDUE and FILTRATE?",
+      opts: ["Residue: insoluble solid trapped on filter paper; Filtrate: clear liquid passing through", "Residue: clear liquid passing through; Filtrate: mud trapped on filter paper", "Residue: dissolved salt; Filtrate: pure steam", "Residue: filter funnel; Filtrate: beaker"],
+      ans: 0,
+      source: "YLLSS S.1 Integrated Science Unit 2 — Water Purification: Filtration（過濾法）",
+      reason: "Insoluble solid particles (mud/sand) are too large to pass through the tiny pores of filter paper and remain on it as the 'residue', while water and tiny dissolved particles pass through as the 'filtrate'. 【中文精解】過濾時，留在濾紙上的不溶固體叫「殘渣（Residue）」；穿過濾紙流進燒杯的液體叫「濾液（Filtrate）」。",
+      tip: "過濾雙名詞必記：留在濾紙＝Residue（殘渣）；穿過流下＝Filtrate（濾液）！"
+    },
+    {
+      id: "sc9", tier: 1, topic: "Unit 2 · HK Drinking Water 加氟防蛀牙",
+      q: "Which substance is added in small controlled amounts to Hong Kong's drinking water specifically to help prevent tooth decay?",
+      opts: ["Alum", "Chlorine", "Fluoride", "Ozone"],
+      ans: 2,
+      source: "YLLSS S.1 Integrated Science Unit 2 — Hong Kong Water Treatment Works（香港食水處理）",
+      reason: "In Hong Kong water treatment works, fluoride is added (fluoridation) to strengthen tooth enamel and prevent tooth decay; chlorine or ozone is added to kill microorganisms; alum helps suspended solids clump together during sedimentation. 【中文精解】香港食水處理三種化學物各有專責：加氟化物（Fluoride）＝防蛀牙；加氯氣／臭氧（Chlorine/Ozone）＝殺菌消毒；加明礬（Alum）＝助懸浮物凝聚沉澱！",
+      tip: "香港食水三化學物速配：Alum（明礬＝凝聚沉澱）、Chlorine/Ozone（殺菌）、Fluoride（氟化物＝防蛀牙）！"
+    },
+    {
+      id: "sc10", tier: 1, topic: "Unit 3 · Vital Functions 生物七大重要功能",
+      q: "A mimosa plant quickly folds its leaflets together when lightly touched by a finger. Which vital function of living things does this best illustrate?",
+      opts: ["Excretion", "Respiration", "Reproduction", "Sensitivity"],
+      ans: 3,
+      source: "YLLSS S.1 Integrated Science Unit 3 — Seven Vital Functions of Living Things（生物七大重要功能）",
+      reason: "Sensitivity (irritability) is the ability to detect and respond to stimuli in the environment (such as touch or light). Excretion removes metabolic wastes; respiration breaks down food to release energy; reproduction produces offspring. 【中文精解】含羞草受觸碰即合攏葉片，展現生物偵測並對環境刺激作出反應的能力，稱為「感應性（Sensitivity）」！",
+      tip: "生物七大功能英文口訣 MRS GREN：Movement、Respiration、Sensitivity、Growth、Reproduction、Excretion、Nutrition！"
+    },
+
+    // ===== TIER 2 (Q6-Q10 進階考點：10 題) =====
+    {
+      id: "sc11", tier: 2, topic: "Unit 1 · Bunsen Burner 點燃本生燈第一步",
+      q: "What is the FIRST safety step you must take on a Bunsen burner BEFORE bringing a lighted match near the top of the chimney and turning on the gas tap?",
+      opts: ["Open the air hole fully", "Close the air hole completely", "Turn the gas tap on halfway first", "Remove the collar from the chimney"],
+      ans: 1,
+      source: "YLLSS S.1 Integrated Science Unit 1 — Five-Step Bunsen Burner Lighting（本生燈五步點火法）",
+      reason: "Always close the air hole completely first before lighting! Lighting a Bunsen burner with the air hole open risks 'strike back' (burning dangerously inside the chimney). 【中文精解】點燃本生燈五步法第一步必定是「先完全關閉氣孔（Close the air hole）」，才可點着火柴靠近煙囱口並開啟煤氣掣，否則極易發生回擊（strike back）！",
+      tip: "本生燈點火防回擊口訣：「關氣孔 → 點火柴放煙囱頂 → 開煤氣掣 → 需要加熱先開氣孔變藍焰」！"
+    },
+    {
+      id: "sc12", tier: 2, topic: "Unit 1 · Bunsen Flames 光焰與非光焰",
+      q: "Which statement accurately describes the Bunsen burner flame produced when the air hole is OPEN?",
+      opts: ["A hot, blue, clean non-luminous flame suitable for heating", "A cool, yellow, smoky luminous flame suitable for heating", "A quiet yellow flame that coats glassware with black soot", "A cold flame that cannot boil water"],
+      ans: 0,
+      source: "YLLSS S.1 Integrated Science Unit 1 — Luminous vs Non-luminous Flame（光焰與非光焰比較）",
+      reason: "Opening the air hole allows plenty of oxygen to mix with town gas, producing a hot, blue, regular, clean non-luminous flame ideal for heating. Closing the air hole gives a cooler, yellow, irregular, smoky luminous flame. 【中文精解】打開氣孔讓充足氧氣進入，會產生高溫、藍色、形狀規則且清潔無煙的「非光焰（Non-luminous flame）」，最適合用來加熱！",
+      tip: "氣孔開＝藍焰（Non-luminous，高溫清潔，加熱用）；氣孔關＝黃焰（Luminous，較冷多黑煙，點火／安全焰）！"
+    },
+    {
+      id: "sc13", tier: 2, topic: "Unit 1 · Measuring Volume 彎液面與視差",
+      q: "How should you position your eyes when reading the volume of water in a measuring cylinder to obtain an accurate reading?",
+      opts: ["Look down from above the top of the cylinder", "Look up from below the table level", "Keep your eyes level with the bottom of the curved meniscus to avoid parallax error", "Read the very top edge where water clings to the glass wall"],
+      ans: 2,
+      source: "YLLSS S.1 Integrated Science Unit 1 — Measurements: Meniscus & Parallax Error（彎液面與視差）",
+      reason: "Water forms a downward-curving surface called a meniscus inside a measuring cylinder. Your eyes MUST be horizontal and level with the BOTTOM of the meniscus to avoid parallax error. 【中文精解】量筒內水面會形成下凹的「彎液面（Meniscus）」，讀數時視線必須與彎液面「最低點（bottom of meniscus）」平視，才能避免視差誤差（parallax error）！",
+      tip: "量筒讀數雙關鍵詞：眼睛平視「Bottom of the Meniscus（彎液面底）」→ 避免「Parallax error（視差）」！"
+    },
+    {
+      id: "sc14", tier: 2, topic: "Unit 1 · Water Displacement 排水法測體積",
+      q: "A measuring cylinder initially holds 40.0 cm³ of water. When an irregular stone is gently lowered until completely submerged, the water level rises to 55.0 cm³. What is the volume of the stone?",
+      opts: ["15.0 cm³", "40.0 cm³", "55.0 cm³", "95.0 cm³"],
+      ans: 0,
+      source: "YLLSS S.1 Integrated Science Unit 1 — Displacement Method（排水法求不規則固體體積）",
+      reason: "By water displacement, the volume of a completely submerged insoluble object equals Final water volume − Initial water volume = 55.0 − 40.0 = 15.0 cm³. 【中文精解】排水法（Displacement method）：不規則固體體積 ＝ 最終水面讀數 − 原來水面讀數 ＝ 55.0 − 40.0 = 15.0 cm³（切記寫單位 cm³！）。",
+      tip: "排水法公式：V(固體) = V(後) − V(前)！物件必須完全浸沒且不溶於水！"
+    },
+    {
+      id: "sc15", tier: 2, topic: "Unit 2 · Change of State 凝結與放熱",
+      q: "On a humid afternoon in Hong Kong, water droplets form on the outside of a cold glass of iced lemon tea. Which change of state occurs, and is heat absorbed or released by the water vapour?",
+      opts: ["Melting; heat is absorbed", "Evaporation; heat is absorbed", "Condensation; heat is released", "Freezing; heat is released"],
+      ans: 2,
+      source: "YLLSS S.1 Integrated Science Unit 2 — Changes of State & Energy Transfer（物態變化與吸／放熱）",
+      reason: "Invisible water vapour in warm air touches the cold glass surface, loses heat (releases heat energy), and condenses into liquid water droplets (condensation). 【中文精解】空氣中看不見的水蒸氣遇到冰冷的杯壁，會「釋放熱能（heat is released）」並「凝結（Condensation）」成小水滴！",
+      tip: "物態吸放熱速記：固→液→氣（熔化／蒸發／沸騰）＝吸熱；氣→液→固（凝結／凝固）＝放熱！"
+    },
+    {
+      id: "sc16", tier: 2, topic: "Unit 2 · Rate of Evaporation 影響蒸發四因素",
+      q: "Under which set of weather conditions will wet clothes hung outdoors dry the FASTEST?",
+      opts: ["Low temperature, high humidity, calm air, clothes folded tightly", "High temperature, low humidity, strong wind, clothes spread out widely", "High temperature, high humidity, calm air, clothes spread out widely", "Low temperature, low humidity, strong wind, clothes folded tightly"],
+      ans: 1,
+      source: "YLLSS S.1 Integrated Science Unit 2 — Four Factors Affecting Rate of Evaporation（蒸發速率四因素）",
+      reason: "Evaporation occurs at ANY temperature below boiling point and speeds up with: (1) higher temperature, (2) lower humidity (drier air), (3) higher air speed (wind), and (4) larger exposed surface area. 【中文精解】蒸發在低於 100°C 的任何溫度都會發生！加快蒸發四大因素：高溫、低濕度（乾燥）、強風、大表面積（攤開衣物）。",
+      tip: "加快蒸發四因素口訣：「高溫、低濕（乾爽）、大風、大表面積（攤開）」！"
+    },
+    {
+      id: "sc17", tier: 2, topic: "Unit 2 · Water Treatment 明礬功用",
+      q: "In Hong Kong water treatment works, ALUM is added to raw river water during the sedimentation stage. What is the purpose of adding alum?",
+      opts: ["To kill harmful bacteria and viruses", "To dissolve insoluble mud into clear water", "To make fine suspended solid particles clump together into heavier lumps so they settle faster", "To remove dissolved table salt from seawater"],
+      ans: 2,
+      source: "YLLSS S.1 Integrated Science Unit 2 — Sedimentation & Alum（沉澱與明礬作用）",
+      reason: "Tiny clay and silt particles stay suspended in water for a long time. Adding alum causes these fine suspended particles to stick together into larger, heavier clumps that sink quickly to the bottom during sedimentation. 【中文精解】明礬（Alum）令水中微細的懸浮固體顆粒互相黏結成較大較重的顆粒（clump together），從而加速沉降至池底（sedimentation）！",
+      tip: "明礬（Alum）並非殺菌！它的功用是「令細小懸浮雜質凝聚變重，加快沉澱」！"
+    },
+    {
+      id: "sc18", tier: 2, topic: "Unit 2 · Disinfection 食水消毒殺菌",
+      q: "What is the main purpose of adding CHLORINE or OZONE to filtered water in Hong Kong water treatment works?",
+      opts: ["To kill harmful bacteria and microorganisms", "To prevent tooth decay", "To remove large sand grains and dead leaves", "To make water taste sweeter"],
+      ans: 0,
+      source: "YLLSS S.1 Integrated Science Unit 2 — Chlorination & Ozonation（食水消毒）",
+      reason: "Even after sedimentation and sand filtration, microscopic bacteria and microorganisms remain in the water. Chlorination (or ozonation) disinfects the water by killing these harmful microorganisms before it reaches homes. 【中文精解】經過沉澱和過濾後，水中仍殘留肉眼看不見的微生物及細菌，必須加入氯氣（Chlorine）或臭氧（Ozone）進行消毒殺菌！",
+      tip: "殺菌消毒（Kill microorganisms）＝Chlorine（氯氣）／Ozone（臭氧）／UV light（紫外線）！"
+    },
+    {
+      id: "sc19", tier: 2, topic: "Unit 3 · Invertebrates 無脊椎動物辨識",
+      q: "Which of the following animals is an INVERTEBRATE (an animal WITHOUT a backbone)?",
+      opts: ["Seahorse", "Bat", "Salamander", "Butterfly"],
+      ans: 3,
+      source: "YLLSS S.1 Integrated Science Unit 3 — Vertebrates vs Invertebrates（脊椎與無脊椎動物）",
+      reason: "Butterflies are insects (invertebrates without a backbone). Seahorses (fish), bats (mammals), and salamanders (amphibians) ALL have backbones and are vertebrates! 【中文精解】蝴蝶（Butterfly）屬昆蟲，沒有脊骨，是無脊椎動物（Invertebrate）；海馬（魚類）、蝙蝠（哺乳類）及蠑螈（兩棲類）全都有脊骨，屬脊椎動物！",
+      tip: "常考陷阱動物：海馬＝魚類、蝙蝠＝哺乳類、蠑螈＝兩棲類（全有脊骨）；蝴蝶／水母／蚯蚓＝無脊椎動物！"
+    },
+    {
+      id: "sc20", tier: 2, topic: "Unit 3 · Vertebrate Groups 爬行類特徵",
+      q: "A land animal has dry, hard scales covering its body, breathes with lungs, lays leathery-shelled eggs on land, and is cold-blooded. Which vertebrate group does it belong to?",
+      opts: ["Fish", "Amphibians", "Reptiles", "Mammals"],
+      ans: 2,
+      source: "YLLSS S.1 Integrated Science Unit 3 — Five Classes of Vertebrates（五大類脊椎動物）",
+      reason: "Reptiles (e.g., sea turtles, snakes, lizards) are cold-blooded vertebrates with dry, hard scales that breathe with lungs and lay eggs with tough/leathery shells on land. Fish have slimy scales and gills; amphibians have moist, scaleless skin. 【中文精解】體表有「乾燥硬鱗（dry, hard scales）」、用肺呼吸、於陸地產革質殼卵且屬冷血的脊椎動物是「爬行類（Reptiles）」（如海龜、蛇、蜥蜴）！",
+      tip: "鱗片速辨：濕滑鱗＋鰓＝Fish（魚類）；乾硬鱗＋肺＝Reptiles（爬行類）；濕潤無鱗皮膚＝Amphibians（兩棲類）！"
+    },
+
+    // ===== TIER 3 (Q11-Q15 滿分挑戰：10 題) =====
+    {
+      id: "sc21", tier: 3, topic: "Unit 1 · Strike Back 本生燈回擊事故",
+      q: "A Bunsen burner suddenly makes a loud roaring noise and burns with a green flame INSIDE the chimney ('strike back'). What caused this, and what must you do immediately?",
+      opts: ["Air hole was closed when lighting; blow out the flame with your mouth", "Air hole was open when lighting; turn off the gas tap immediately", "Gas pressure was too high; close the hot collar with bare fingers", "Chimney was wet; pour water down the chimney"],
+      ans: 1,
+      source: "YLLSS S.1 Integrated Science Unit 1 — Bunsen Burner Strike Back（本生燈回擊原因與應對）",
+      reason: "Strike back happens when the air hole is left open while lighting, causing gas to burn dangerously inside the barrel. NEVER touch the hot collar or blow on it—turn off the gas tap immediately and inform the teacher! 【中文精解】「回擊（Strike back）」通常因開着氣孔點火所致，火焰縮入煙囱內燃燒並發出巨響，此時必須「立即關閉煤氣掣（turn off the gas tap immediately）」，切勿徒手觸摸滾燙的氣環或用口吹！",
+      tip: "本生燈回擊（Strike back）兩要點：成因＝開住氣孔點火；處理＝立即關煤氣掣（Turn off gas tap）！"
+    },
+    {
+      id: "sc22", tier: 3, topic: "Unit 1 · Fair Test Variables 公平測試變項",
+      q: "Sophia tests whether Brand P or Brand Q paper towel absorbs more water. She cuts a 10 cm × 10 cm piece of Brand P and a 10 cm × 15 cm piece of Brand Q, dipping both for 30 s. Is this a fair test?",
+      opts: ["No — the size/area of the paper towel was not kept constant as a controlled variable", "Yes — both towels were dipped in water for 30 seconds", "Yes — the brand of towel is a controlled variable", "No — she should have changed both the brand AND the dipping time"],
+      ans: 0,
+      source: "YLLSS S.1 Integrated Science Unit 1 — Fair Test: Independent, Dependent & Controlled Variables（公平測試變項）",
+      reason: "In a fair test, ONLY the independent variable (brand of paper towel) may be changed; all other factors affecting water absorption (such as towel size/area, dipping time, and initial water volume) MUST be kept the same as controlled variables! 【中文精解】公平測試只可改變「一個」自變項（紙巾牌子），其餘所有影響結果的因素都必須保持不變作為「控制變項（controlled variables）」；兩張紙巾面積不同（100 vs 150 cm²），因此並非公平測試！",
+      tip: "公平測試三大變項：只改 1 個＝自變項（IV）；要量度＝依變項（DV）；全部保持一樣＝控制變項（CV）！"
+    },
+    {
+      id: "sc23", tier: 3, topic: "Unit 1 · Averaging Method 測量微小量平均值法",
+      q: "Sophia squeezes 50 drops of water from a dropper into a measuring cylinder and reads a total volume of 2.5 cm³. What is the volume of ONE drop, and why measure 50 drops instead of 1?",
+      opts: ["20 cm³ — to make the water evaporate faster", "0.5 cm³ — because a measuring cylinder cannot hold 1 drop", "0.02 cm³ — to increase parallax error", "0.05 cm³ — measuring 50 drops and dividing by 50 reduces measurement error"],
+      ans: 3,
+      source: "YLLSS S.1 Integrated Science Unit 1 — Measuring Very Small Quantities（多張紙／多滴水取平均值法）",
+      reason: "Volume of 1 drop = 2.5 cm³ ÷ 50 = 0.05 cm³. A single drop is far smaller than the smallest scale division of a measuring cylinder, so measuring 50 drops together and taking the average greatly improves accuracy! 【中文精解】1 滴水體積 ＝ 2.5 cm³ ÷ 50 = 0.05 cm³！因為單一水滴體積小於量筒最小刻度難以直接量度，量 50 滴再取平均值可大幅減少量度誤差、提升準確度！",
+      tip: "微小量量度法（紙張厚度／水滴體積）：量 N 份總值 ÷ N ＝ 單份平均值（目的：提高準確度／減少誤差）！"
+    },
+    {
+      id: "sc24", tier: 3, topic: "Unit 2 · Heating Curve 溫時曲線平台解說",
+      q: "When pure crushed ice is heated steadily over a Bunsen burner, its temperature stays flat at 0 °C during melting and flat at 100 °C during boiling. Why does the temperature NOT rise during these stages?",
+      opts: ["The Bunsen burner automatically stops supplying heat at 0 °C and 100 °C", "The absorbed heat energy is used to change the state of water rather than raise its temperature", "Thermometers cannot detect temperature changes during melting or boiling", "Cold air cools the beaker back down to 0 °C"],
+      ans: 1,
+      source: "YLLSS S.1 Integrated Science Unit 2 — Heating Curve of Pure Water（純水加熱曲線平台）",
+      reason: "During melting (solid + liquid at 0 °C) and boiling (liquid + gas at 100 °C), the heat energy continuously supplied by the burner is absorbed to change the physical state of water rather than increase its temperature. 【中文精解】純冰在 0°C 熔化（固＋液共存）及 100°C 沸騰（液＋氣共存）期間，加熱曲線出現水平平台，因為吸收的熱能全部用於「改變物態（change of state）」，而非提升溫度！",
+      tip: "純水加熱曲線兩平台：0°C 熔點（固＋液）與 100°C 沸點（液＋氣）——吸熱用於「轉物態」，故溫度不變！"
+    },
+    {
+      id: "sc25", tier: 3, topic: "Unit 2 · Solubility Trap 溶解速率 vs 溶解度陷阱",
+      q: "Which statement about dissolving sugar in water is INCORRECT?",
+      opts: ["Crushing sugar cubes into fine powder increases the rate of dissolving", "Raising the water temperature increases both the rate of dissolving and the solubility of sugar", "Stirring faster increases the maximum mass of sugar that can dissolve (solubility) at a fixed temperature", "A clear sugar solution cannot be separated into sugar and water by simple filtration"],
+      ans: 2,
+      source: "YLLSS S.1 Integrated Science Unit 2 — Rate of Dissolving vs Solubility（溶解速率與溶解度陷阱）",
+      reason: "CRITICAL EXAM TRAP! Stirring and crushing ONLY increase the RATE (speed) of dissolving—they do NOT change solubility (the maximum amount of solute that can dissolve in a fixed volume of solvent at a given temperature)! Only changing temperature (or solvent/solute) changes solubility. 【中文精解】超經典必考大陷阱！攪拌（stirring）和磨碎（crushing）只會加快「溶解速率（快慢）」，絕不會增加「溶解度（固定溫度下最多能溶幾多克）」！只有溫度才會改變糖的溶解度！",
+      tip: "分辨兩大概念：攪拌／磨細 → 只加快「溶解速度（Rate）」；溫度 → 才會改變「溶解度（Solubility）」！"
+    },
+    {
+      id: "sc26", tier: 3, topic: "Unit 2 · Simple Distillation 蒸餾冷凝管水流方向",
+      q: "In a simple distillation set-up for purifying seawater, how should cold tap water flow through the Liebig condenser, and why?",
+      opts: ["Water enters from the bottom and leaves from the top, ensuring the condenser stays completely filled with cold water for efficient cooling", "Water enters from the top and leaves from the bottom so gravity speeds up boiling", "No water should flow through the condenser during distillation", "Hot boiling water is pumped in from the top to melt the salt"],
+      ans: 0,
+      source: "YLLSS S.1 Integrated Science Unit 2 — Simple Distillation Apparatus（蒸餾裝置冷凝管必考題）",
+      reason: "Cold tap water MUST enter the condenser at the LOWER inlet and leave from the UPPER outlet ('bottom in, top out'). This fills the entire outer jacket completely with cold water, maximising cooling and condensation of steam into pure distillate! 【中文精解】冷凝管水流鐵律：「下入上出（Water in at bottom, out at top）」！這可確保冷凝管外層完全充滿冷水，提供最佳冷卻效果，令水蒸氣充分凝結成純淨蒸餾水（Distillate）。",
+      tip: "蒸餾冷凝管萬年必考口訣：「冷水下入上出（Bottom in, top out）」→ 確保管內注滿冷水，冷卻效果最佳！"
+    },
+    {
+      id: "sc27", tier: 3, topic: "Unit 2 · Distillation Process 蒸餾過程與防漰沸粒",
+      q: "In simple distillation of seawater, which TWO changes of state occur in sequence, and why are anti-bumping granules placed in the distillation flask?",
+      opts: ["Melting then freezing; granules dissolve the salt faster", "Boiling (evaporation) in the flask then condensation in the condenser; granules ensure smooth boiling", "Condensation then boiling; granules kill bacteria in the flask", "Freezing then sublimation; granules cool down the thermometer"],
+      ans: 1,
+      source: "YLLSS S.1 Integrated Science Unit 2 — Distillation & Anti-bumping Granules（蒸餾物態變化與防漰沸粒）",
+      reason: "During distillation, seawater first boils/evaporates into steam in the flask (leaving salt and impurities behind), and then the steam condenses back into pure liquid water (distillate) inside the condenser. Anti-bumping granules ensure smooth, gentle boiling without vigorous splashing. 【中文精解】蒸餾包含兩個連續物態變化：(1) 燒瓶內「沸騰／蒸發（Boiling/Evaporation）」→ (2) 冷凝管內「凝結（Condensation）」。加入防漰沸粒（Anti-bumping granules）的目的是「確保液體平穩沸騰（ensure smooth boiling）」！",
+      tip: "蒸餾必背兩點：物態順序＝「沸騰／蒸發 → 凝結」；防漰沸粒（Anti-bumping granules）＝「Ensure smooth boiling（確保平穩沸騰）」！"
+    },
+    {
+      id: "sc28", tier: 3, topic: "Unit 2 · Limits of Filtration 過濾為何不能直接飲用",
+      q: "A student filters muddy pond water or seawater through filter paper and gets a crystal-clear filtrate. Why is this clear filtrate STILL NOT safe or pure enough to drink directly?",
+      opts: ["Filter paper adds large sand grains into the beaker", "Filtration turns liquid water into poisonous gas", "Filter paper only removes dissolved salt while letting mud pass through", "Dissolved salts/minerals and microscopic bacteria are smaller than filter paper pores and pass into the filtrate"],
+      ans: 3,
+      source: "YLLSS S.1 Integrated Science Unit 2 — Comparing Sedimentation, Filtration & Distillation（過濾局限性）",
+      reason: "Simple filtration removes ONLY insoluble solid impurities larger than the paper pores. Soluble/dissolved impurities (like salt) and tiny harmful microorganisms (bacteria) pass straight through into the filtrate—only distillation removes all three! 【中文精解】過濾法只能隔走「不溶固體雜質」，但可溶性雜質（如鹽分）及極微細的細菌比濾紙小孔更細，會直接穿過流入濾液！唯獨「蒸餾（Distillation）」才能同時除去不溶雜質、可溶雜質及微生物。",
+      tip: "淨水三法威力對比：沉澱（大不溶物）＜ 過濾（所有不溶物，留溶解物＋細菌）＜ 蒸餾（全除，得純水）！"
+    },
+    {
+      id: "sc29", tier: 3, topic: "Unit 2 · Cooling Crystallisation 溶解度曲線結晶計算",
+      q: "The solubility of Substance X in 100 cm³ of water is 110 g at 60 °C and 32 g at 20 °C. If a saturated solution of X in 100 cm³ of water at 60 °C cools slowly to 20 °C, what mass of crystals forms?",
+      opts: ["32 g", "142 g", "78 g", "110 g"],
+      ans: 2,
+      source: "YLLSS S.1 Integrated Science Unit 2 — Solubility Curve & Cooling Crystallisation（冷卻結晶計算）",
+      reason: "At 60 °C, the saturated solution holds 110 g of dissolved Substance X. When cooled to 20 °C, 100 cm³ of water can hold at most 32 g. The excess solute crystallises out: 110 g − 32 g = 78 g! 【中文精解】60°C 飽和溶液原本溶解了 110 g 物質 X；冷卻至 20°C 時，100 cm³ 水最多只能溶 32 g，多出的溶質會析出成晶體：110 − 32 = 78 g！",
+      tip: "冷卻結晶必考算式：析出晶體質量 ＝ 高溫溶解度 − 低溫溶解度（注意溶劑是否為 100 cm³）！"
+    },
+    {
+      id: "sc30", tier: 3, topic: "Unit 3 · Vertebrate Trap 海豚與鯨魚分類",
+      q: "Chinese white dolphins and whales live entirely in the ocean, yet scientists do NOT classify them as Fish. Which group do they belong to, and why?",
+      opts: ["Mammals — they are warm-blooded, breathe air with lungs, give birth to live young, and feed milk", "Amphibians — they have moist skin and breathe through gills", "Reptiles — they are cold-blooded and lay leathery eggs underwater", "Invertebrates — they swim in seawater without a backbone"],
+      ans: 0,
+      source: "YLLSS S.1 Integrated Science Unit 3 — Vertebrate Classification Traps（海豚／鯨魚必考分類陷阱）",
+      reason: "Habitat alone does NOT determine vertebrate class! Dolphins and whales are Mammals because they are warm-blooded, breathe atmospheric air with lungs (NOT gills), give birth to live young, and nourish their young with milk. 【中文精解】切勿單憑「住在海裡」就誤當魚類！中華白海豚與鯨魚屬「哺乳類（Mammals）」，因牠們恆溫（warm-blooded）、用肺呼吸空氣（非鰓）、胎生並以乳汁哺育幼崽！",
+      tip: "脊椎動物三大經典陷阱：海豚／鯨魚／蝙蝠＝Mammals（哺乳類）；企鵝＝Birds（鳥類）；海龜＝Reptiles（爬行類）！"
+    }
   ]
 };
 
 // ==================== SUBJECT METADATA REGISTRY ====================
-const SUBJECT_KEYS = ["chist", "clang", "hist"];
+const SUBJECT_KEYS = ["chist", "clang", "hist", "ces", "cl", "is"];
 const SUBJECT_META = {
   chist: {
     short: "中史",
     name: "中國歷史",
     title: "📜 中國歷史科",
+    tag: "CMI · 上學期 單元一至二",
+    desc: "涵蓋：西周封建・宗法井田禮樂・春秋五霸與戰國變法・百家爭鳴・秦始皇統一（三公九卿／郡縣制／嶺南南海郡番禺縣／秦亡）・漢武帝獨尊儒術・太學與察舉制・張騫通西域與絲綢之路。",
     boardLabel: "中國歷史榜",
     teacher: "中史科陳老師",
     cardId: "cardChist",
-    statsId: "statsChist",
+    miniId: "miniChist",
     tabId: "lbTabChist"
   },
   clang: {
     short: "中文",
     name: "中國語文",
     title: "📖 中國語文科",
+    tag: "CMI · 上學期 單元一至三",
+    desc: "涵蓋：精讀《楊修之死》《岳飛之少年時代》《背影》・記敘六要素與順／倒／插敘・人物描寫與借事抒情・一字多義・標點詞性・反語修辭・實用文家書・文言人稱代詞與虛詞（之也以安因何）。",
     boardLabel: "中國語文榜",
     teacher: "中文科林老師",
     cardId: "cardClang",
-    statsId: "statsClang",
+    miniId: "miniClang",
     tabId: "lbTabClang"
   },
   hist: {
     short: "History",
-    name: "History 歷史科",
-    title: "🏛️ History 歷史科",
+    name: "歷史科 History",
+    title: "🏛️ 歷史科 History",
+    tag: "EMI · 上學期 Books 1–3",
+    desc: "全英文題目配中英雙語詳解！涵蓋：Book 1 西曆紀年與石器時代・四大河谷古文明；Book 2 古埃及尼羅河、法老與社會金字塔、象形文字、木乃伊與太陽曆；Book 3 古希臘（雅典民主 vs 斯巴達尚武、希臘三哲）及古羅馬共和國與帝國。",
     boardLabel: "歷史科 EMI 榜",
     teacher: "History 科謝老師 (Mr. Tse)",
     cardId: "cardHist",
-    statsId: "statsHist",
+    miniId: "miniHist",
     tabId: "lbTabHist"
+  },
+  ces: {
+    short: "C.E.S.",
+    name: "公經社 C.E.S.",
+    title: "🤝 公民、經濟與社會 C.E.S.",
+    tag: "EMI · 上學期 M1.1 & M1.2",
+    desc: "全英文題目配中英雙語詳解！涵蓋：Module 1.1 自我概念與自尊、馬斯洛需求層次、ABC 情緒理論、時間管理四象限、媒體素養與網絡起底；Module 1.2 家庭代溝、非暴力溝通（NVC）、薩提亞一致型、友誼五階段、香港 10 歲刑責、傷健共融 PHAB 及香港青年時事。",
+    boardLabel: "C.E.S. 公經社榜",
+    teacher: "C.E.S. 科何老師 (Ms. Ho)",
+    cardId: "cardCes",
+    miniId: "miniCes",
+    tabId: "lbTabCes"
+  },
+  cl: {
+    short: "CL",
+    name: "普通電腦科 CL",
+    title: "💻 普通電腦科 Computer Literacy",
+    tag: "EMI · 上學期 Google Sheets",
+    desc: "全英文題目配中英雙語詳解！涵蓋：Google Sheets 雲端協作與權限、公式語法與運算優先次序（^ * / + -）、相對／絕對／混合參照（$ 與 F4）、Fill Handle、View > Freeze、錯誤碼（#REF!/#NAME?/#DIV/0!/#VALUE!）、八大函數與 NULL 文字陷阱、2FA 與釣魚安全。",
+    boardLabel: "普通電腦科 CL 榜",
+    teacher: "CL 電腦科張老師 (Mr. Cheung)",
+    cardId: "cardCl",
+    miniId: "miniCl",
+    tabId: "lbTabCl"
+  },
+  is: {
+    short: "IS",
+    name: "綜合科學 IS",
+    title: "🔬 綜合科學 Integrated Science",
+    tag: "EMI · 上學期 Units 1–3",
+    desc: "全英文題目配中英雙語詳解！涵蓋：Unit 1 科學發現 vs 發明、公平測試變項、實驗安全與燃燒三角、本生燈五步點火與回擊、彎液面視差與排水法；Unit 2 物態變化與溫時平台、蒸發因素、溶解度曲線與結晶、沉澱／過濾／蒸餾與香港食水處理；Unit 3 生物七大功能與五大類脊椎動物。",
+    boardLabel: "綜合科學 IS 榜",
+    teacher: "IS 科學科黃老師 (Ms. Wong)",
+    cardId: "cardIs",
+    miniId: "miniIs",
+    tabId: "lbTabIs"
   }
 };
 
@@ -2125,7 +3068,7 @@ let audioCtx = null;
 let lbActiveTab = "chist";
 let lastSubmissionPayload = null;
 let timerInterval = null;
-let histCloudReady = true;
+let cloudReadyMap = { chist: true, clang: true, hist: true, ces: true, cl: true, is: true };
 let lastSyncTimeStr = "";
 
 let game = {
@@ -2147,23 +3090,26 @@ let game = {
 
 function loadStore() {
   const def = {
-    chist: { bestPrize: 0, mastered: [], wrong: [] },
-    clang: { bestPrize: 0, mastered: [], wrong: [] },
-    hist: { bestPrize: 0, mastered: [], wrong: [] },
     profile: { name: "", classTag: "" },
-    cloudCache: { chist: [], clang: [], hist: [] }
+    cloudCache: {}
   };
+  SUBJECT_KEYS.forEach(k => {
+    def[k] = { bestPrize: 0, mastered: [], wrong: [] };
+    def.cloudCache[k] = [];
+  });
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      return {
-        chist: Object.assign({}, def.chist, parsed.chist || {}),
-        clang: Object.assign({}, def.clang, parsed.clang || {}),
-        hist: Object.assign({}, def.hist, parsed.hist || {}),
+      const merged = {
         profile: Object.assign({}, def.profile, parsed.profile || {}),
         cloudCache: Object.assign({}, def.cloudCache, parsed.cloudCache || {})
       };
+      SUBJECT_KEYS.forEach(k => {
+        merged[k] = Object.assign({}, def[k], parsed[k] || {});
+        if (!Array.isArray(merged.cloudCache[k])) merged.cloudCache[k] = [];
+      });
+      return merged;
     }
   } catch (e) {}
   return def;
@@ -2306,20 +3252,34 @@ function renderHomeStats() {
   SUBJECT_KEYS.forEach(subj => {
     const s = store[subj];
     const total = BANK[subj].length;
-    const el = document.getElementById(SUBJECT_META[subj].statsId);
-    if (!el) return;
-    el.innerHTML = `
-      <span class="stat-chip">🏆 最高獎金：${fmtMoney(s.bestPrize)}</span>
-      <span class="stat-chip">✅ 已掌握：${s.mastered.length}/${total} 題</span>
-      <span class="stat-chip">📝 錯題本：${s.wrong.length} 題</span>
-    `;
+    const miniEl = document.getElementById(SUBJECT_META[subj].miniId);
+    if (miniEl) {
+      miniEl.textContent = `✅ ${s.mastered.length}/${total} · ${fmtMoney(s.bestPrize)}`;
+    }
   });
-  const wrongCnt = store[selectedSubject].wrong.length;
+
+  const meta = SUBJECT_META[selectedSubject];
+  const activeStore = store[selectedSubject];
+  const activeTotal = BANK[selectedSubject].length;
+  document.getElementById("detailTitle").textContent = meta.title;
+  document.getElementById("detailTag").textContent = meta.tag;
+  document.getElementById("detailDesc").textContent = meta.desc;
+  document.getElementById("detailStats").innerHTML = `
+    <span class="stat-chip">🏆 最高獎金：${fmtMoney(activeStore.bestPrize)}</span>
+    <span class="stat-chip">✅ 已掌握：${activeStore.mastered.length}/${activeTotal} 題</span>
+    <span class="stat-chip">📝 錯題本：${activeStore.wrong.length} 題</span>
+  `;
+
+  const startBtn = document.getElementById("btnStartGame");
+  if (startBtn) {
+    startBtn.textContent = `🎯 開始【${meta.name}】百萬富翁（15 關衝擊 $1,000,000）`;
+  }
+
+  const wrongCnt = activeStore.wrong.length;
   const btn = document.getElementById("btnWrongMode");
-  const subjLabel = SUBJECT_META[selectedSubject].name;
   btn.textContent = wrongCnt > 0
-    ? `📝 ${subjLabel}・錯題重溫特訓（${wrongCnt} 題待攻克）`
-    : `📝 ${subjLabel}・錯題重溫特訓（暫無錯題）`;
+    ? `📝 ${meta.name}・錯題重溫特訓（${wrongCnt} 題待攻克）`
+    : `📝 ${meta.name}・錯題重溫特訓（暫無錯題）`;
   btn.disabled = wrongCnt === 0;
 }
 
@@ -2759,8 +3719,9 @@ function updateLeaderboardTabs() {
 function updateLbSyncStatusText() {
   const statusEl = document.getElementById("lbSyncStatus");
   if (!statusEl) return;
-  if (lbActiveTab === "hist" && !histCloudReady) {
-    statusEl.textContent = "🟡 歷史科雲端榜待 Apps Script 更新「新版本」後自動同步（暫存本機榜）";
+  const boardLabel = (SUBJECT_META[lbActiveTab] && SUBJECT_META[lbActiveTab].boardLabel) || "排行榜";
+  if (cloudReadyMap[lbActiveTab] === false) {
+    statusEl.textContent = `🟡 【${boardLabel}】待 Apps Script 更新六科「新版本」後自動同步（暫存本機榜）`;
   } else if (lastSyncTimeStr) {
     statusEl.textContent = `🟢 雲端即時同步（更新於 ${lastSyncTimeStr}）`;
   }
@@ -2805,14 +3766,14 @@ async function refreshLeaderboard() {
     });
     const json = await res.json();
     if (json && json.ok && json.data) {
-      store.cloudCache.chist = Array.isArray(json.data.chist) ? json.data.chist : [];
-      store.cloudCache.clang = Array.isArray(json.data.clang) ? json.data.clang : [];
-      if (Array.isArray(json.data.hist)) {
-        histCloudReady = true;
-        store.cloudCache.hist = json.data.hist;
-      } else {
-        histCloudReady = false;
-      }
+      SUBJECT_KEYS.forEach(k => {
+        if (Array.isArray(json.data[k])) {
+          cloudReadyMap[k] = true;
+          store.cloudCache[k] = json.data[k];
+        } else {
+          cloudReadyMap[k] = false;
+        }
+      });
       saveStore();
       lastSyncTimeStr = new Date().toLocaleTimeString("zh-HK", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
       updateLbSyncStatusText();
@@ -2829,10 +3790,11 @@ async function refreshLeaderboard() {
 function renderLeaderboardRows(rows, isLoading) {
   const listEl = document.getElementById("lbList");
   if (!rows || rows.length === 0) {
+    const boardLabel = (SUBJECT_META[lbActiveTab] && SUBJECT_META[lbActiveTab].boardLabel) || "排行榜";
     const emptyMsg = isLoading
       ? "☁️ 正在載入雲端排行榜……"
-      : (lbActiveTab === "hist" && !histCloudReady
-          ? "🏛️ 本機歷史榜暫無紀錄！開局挑戰即可保存本機紀錄；於 Google Apps Script 更新「新版本」後即與跨手機雲端即時同步！"
+      : (cloudReadyMap[lbActiveTab] === false
+          ? `🏅 本機【${boardLabel}】暫無紀錄！開局挑戰即可保存本機紀錄；於 Google Apps Script 更新六科「新版本」後即與跨手機雲端即時同步！`
           : "🏅 暫時未有挑戰紀錄，立即開局成為第一位登榜的百萬富翁吧！");
     listEl.innerHTML = `<div class="lb-empty">${emptyMsg}</div>`;
     return;
@@ -2879,7 +3841,7 @@ async function submitCloudScore(payload) {
     });
     const json = await res.json();
     if (json && json.ok) {
-      if (payload.subject === "hist") histCloudReady = true;
+      cloudReadyMap[payload.subject] = true;
       if (Array.isArray(json.board)) {
         store.cloudCache[payload.subject] = json.board;
         saveStore();
@@ -2888,11 +3850,11 @@ async function submitCloudScore(payload) {
       banner.innerHTML = json.rank
         ? `🎉 <strong>已成功登榜！</strong>「${escapeHtml(payload.name)}」目前在【${subjLabel}】排 <strong>第 ${json.rank} 名</strong>（共 ${json.totalPlayers} 位挑戰者）！`
         : `✅ <strong>成績已上傳至雲端【${subjLabel}】！</strong>`;
-    } else if (payload.subject === "hist" && json && /invalid subject/i.test(String(json.error || ""))) {
-      histCloudReady = false;
-      upsertLocalBoardRow("hist", payload);
+    } else if (json && /invalid subject/i.test(String(json.error || ""))) {
+      cloudReadyMap[payload.subject] = false;
+      upsertLocalBoardRow(payload.subject, payload);
       banner.classList.add("warn");
-      banner.innerHTML = `⏳ <strong>成績已安全保存至本機【${subjLabel}】！</strong>請於 Google Apps Script 更新「新版本」後即啟用歷史科跨手機雲端同步。`;
+      banner.innerHTML = `⏳ <strong>成績已安全保存至本機【${subjLabel}】！</strong>請於 Google Apps Script 更新六科「新版本」後即啟用該科跨手機雲端同步。`;
     } else {
       throw new Error((json && json.error) || "Upload failed");
     }
