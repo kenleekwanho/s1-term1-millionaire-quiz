@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="theme-color" content="#060b24" />
-<title>中一上學期考試｜百萬富翁溫習大挑戰（六科全覆蓋：中史・中文・歷史・CES・電腦・科學）</title>
+<title>中一上學期考試｜百萬富翁溫習大挑戰（七科全覆蓋：中史・中文・歷史・CES・電腦・科學・地理）</title>
 <style>
   :root {
     --bg-deep: #05091e;
@@ -202,6 +202,22 @@
     background: linear-gradient(160deg, rgba(37, 65, 155, 0.96) 0%, rgba(16, 28, 82, 0.98) 100%);
     border-color: #fbbf24;
     box-shadow: 0 0 20px rgba(251, 191, 36, 0.32);
+  }
+
+  .subject-card.span-2 {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 13px;
+  }
+
+  .subject-card.span-2 .span-left {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
   }
 
   .subject-name {
@@ -949,6 +965,10 @@
     color: #0f172a;
   }
 
+  .lb-tab.span-full {
+    grid-column: 1 / -1;
+  }
+
   .lb-meta-bar {
     display: flex;
     align-items: center;
@@ -1078,7 +1098,7 @@
       </div>
       <h1>中一上學期・百萬富翁</h1>
       <p>專為一月份上學期考試設計｜每題即時拆解<br />【答覆出處・解題原因・考點速記】</p>
-      <span class="badge-pill">元朗信義中學 S.1 上學期六科考核範圍（共 180 題精選題庫）</span>
+      <span class="badge-pill">元朗信義中學 S.1 上學期七科考核範圍（共 210 題精選題庫）</span>
     </div>
 
     <div class="subject-grid">
@@ -1117,6 +1137,14 @@
         <span class="subject-tag">EMI · Units 1–3</span>
         <div class="subject-mini-stat" id="miniIs">✅ 0/30 · $0</div>
       </button>
+
+      <button class="subject-card span-2" id="cardGeog" onclick="selectSubject('geog')">
+        <div class="span-left">
+          <div class="subject-name">🌍 地理科 Geography</div>
+          <span class="subject-tag">EMI · World &amp; Part 1 Urban HK</span>
+        </div>
+        <div class="subject-mini-stat" id="miniGeog">✅ 0/30 · $0</div>
+      </button>
     </div>
 
     <div class="subject-detail-card" id="subjectDetailCard">
@@ -1140,7 +1168,7 @@
 
     <div class="action-stack">
       <button id="btnStartGame" class="primary-btn" onclick="startGame('millionaire')">🎯 開始【中國歷史】百萬富翁（15 關衝擊 $1,000,000）</button>
-      <button class="secondary-btn" style="border-color:rgba(251,191,36,0.7);color:#fde68a;" onclick="openLeaderboard()">🏆 查看六科跨手機即時雲端排行榜</button>
+      <button class="secondary-btn" style="border-color:rgba(251,191,36,0.7);color:#fde68a;" onclick="openLeaderboard()">🏆 查看七科跨手機即時雲端排行榜</button>
       <button id="btnWrongMode" class="secondary-btn" onclick="startGame('wrong')">📝 錯題重溫特訓（0 題待攻克）</button>
     </div>
 
@@ -1269,6 +1297,7 @@
       <button id="lbTabCes" class="lb-tab" onclick="switchLeaderboardTab('ces')">🤝 CES榜</button>
       <button id="lbTabCl" class="lb-tab" onclick="switchLeaderboardTab('cl')">💻 電腦榜</button>
       <button id="lbTabIs" class="lb-tab" onclick="switchLeaderboardTab('is')">🔬 科學榜</button>
+      <button id="lbTabGeog" class="lb-tab span-full" onclick="switchLeaderboardTab('geog')">🌍 地理科 GEOG 榜</button>
     </div>
     <div class="lb-meta-bar">
       <span id="lbSyncStatus">🟢 雲端即時同步中…</span>
@@ -2978,11 +3007,295 @@ const BANK = {
       reason: "Habitat alone does NOT determine vertebrate class! Dolphins and whales are Mammals because they are warm-blooded, breathe atmospheric air with lungs (NOT gills), give birth to live young, and nourish their young with milk. 【中文精解】切勿單憑「住在海裡」就誤當魚類！中華白海豚與鯨魚屬「哺乳類（Mammals）」，因牠們恆溫（warm-blooded）、用肺呼吸空氣（非鰓）、胎生並以乳汁哺育幼崽！",
       tip: "脊椎動物三大經典陷阱：海豚／鯨魚／蝙蝠＝Mammals（哺乳類）；企鵝＝Birds（鳥類）；海龜＝Reptiles（爬行類）！"
     }
+  ],
+
+  // ------------------------------------------------------------------
+  // 地理科 Geography (EMI)（30 題：上學期 World Geography + Map Skills + Part 1 Using Urban Space Wisely）
+  // 涵蓋：七大洲四大洋、經緯度與特殊緯線、香港座標、地圖技能（格網座標／比例尺／方位角）、
+  // 城鄉比較、香港七大城市土地利用、中環中央商業區（Central Business District）與高地租、
+  // 城市問題（土地利用衝突／市區老化／房屋短缺／交通擠塞／光與噪音污染）及可持續對策
+  // ------------------------------------------------------------------
+  geog: [
+    // ===== TIER 1 (Q1-Q5 基礎必取：10 題) =====
+    {
+      id: "gg1", tier: 1, topic: "World Geog · Continents & Oceans 七大洲與四大洋",
+      q: "Which pair correctly names the LARGEST continent and the LARGEST ocean on Earth?",
+      opts: ["Africa / Atlantic Ocean", "Asia / Pacific Ocean", "Asia / Indian Ocean", "North America / Pacific Ocean"],
+      ans: 1,
+      source: "YLLSS S.1 Geography Term 1 — World Geography: Seven Continents & Four Oceans（七大洲與四大洋）",
+      reason: "Asia is the largest of the seven continents by both land area and population, while the Pacific Ocean is the largest and deepest ocean on Earth. 【中文精解】世界面積最大的大洲是「亞洲（Asia）」，面積最大的大洋是「太平洋（Pacific Ocean）」！",
+      tip: "世界地理之最：最大洲＝Asia（亞洲）；最大洋＝Pacific Ocean（太平洋）！"
+    },
+    {
+      id: "gg2", tier: 1, topic: "World Geog · Lines of Latitude 赤道",
+      q: "What is the name of the 0° line of latitude that divides the Earth into the Northern Hemisphere and the Southern Hemisphere?",
+      opts: ["The Equator", "The Prime Meridian", "The Tropic of Cancer", "The Arctic Circle"],
+      ans: 0,
+      source: "YLLSS S.1 Geography Term 1 — Latitude and Longitude（緯線與赤道）",
+      reason: "The Equator is the 0° latitude line circling the middle of the Earth, dividing our planet into the Northern Hemisphere (north of 0°) and Southern Hemisphere (south of 0°). 【中文精解】位於 0° 緯線、將地球平分為北半球與南半球的最長緯線稱為「赤道（The Equator）」；本初子午線（Prime Meridian）則是 0° 經線。",
+      tip: "兩條 0° 線勿混淆：0° 緯線＝Equator（赤道，分南北半球）；0° 經線＝Prime Meridian（本初子午線，分東西半球）！"
+    },
+    {
+      id: "gg3", tier: 1, topic: "World Geog · Special Latitudes 北回歸線",
+      q: "Which important line of latitude is located at 23.5°N?",
+      opts: ["The Equator", "The Arctic Circle", "The Tropic of Cancer", "The Tropic of Capricorn"],
+      ans: 2,
+      source: "YLLSS S.1 Geography Term 1 — Major Lines of Latitude（重要緯線度數）",
+      reason: "The Tropic of Cancer lies at 23.5°N (passing just north of Hong Kong!), while the Tropic of Capricorn lies at 23.5°S, the Equator at 0°, and the Arctic Circle at 66.5°N. 【中文精解】北緯 23.5°（23.5°N）為「北回歸線（Tropic of Cancer）」（剛好經過香港以北的廣東！）；南緯 23.5°（23.5°S）為「南回歸線（Tropic of Capricorn）」。",
+      tip: "五條特殊緯線度數必背：赤道 0°｜北回歸線 23.5°N（Cancer）｜南回歸線 23.5°S（Capricorn）｜北極圈 66.5°N｜南極圈 66.5°S！"
+    },
+    {
+      id: "gg4", tier: 1, topic: "World Geog · Prime Meridian 本初子午線",
+      q: "Which statement about the Prime Meridian (0° longitude) is CORRECT?",
+      opts: ["It divides the Earth into the Northern and Southern Hemispheres", "It passes through Greenwich in London and divides the Earth into the Eastern and Western Hemispheres", "It is the longest line of latitude on Earth", "Every place along the Prime Meridian shares the exact same tropical climate"],
+      ans: 1,
+      source: "YLLSS S.1 Geography Term 1 — Lines of Longitude & Prime Meridian（經線與本初子午線）",
+      reason: "The Prime Meridian is 0° longitude, running from the North Pole to the South Pole through Greenwich, London, and dividing the globe into the Eastern Hemisphere (E) and Western Hemisphere (W). 【中文精解】「本初子午線（Prime Meridian）」是 0° 經線，穿過英國倫敦格林威治（Greenwich），將地球劃分為東半球（E）及西半球（W）。",
+      tip: "Prime Meridian＝0° 經線 → 穿過英國 Greenwich（格林威治）→ 分東／西半球！"
+    },
+    {
+      id: "gg5", tier: 1, topic: "World Geog · Hong Kong Coordinates 香港經緯度",
+      q: "Hong Kong is located at approximately 22°N, 114°E. In which hemispheres is Hong Kong situated?",
+      opts: ["Northern and Eastern Hemispheres", "Northern and Western Hemispheres", "Southern and Eastern Hemispheres", "Southern and Western Hemispheres"],
+      ans: 0,
+      source: "YLLSS S.1 Geography Term 1 — Locating Hong Kong on the Globe（香港地理位置）",
+      reason: "22°N means 22° north of the Equator (Northern Hemisphere), and 114°E means 114° east of the Prime Meridian (Eastern Hemisphere). 【中文精解】香港座標約為 22°N, 114°E：「N」代表北半球（Northern Hemisphere），「E」代表東半球（Eastern Hemisphere）！",
+      tip: "香港座標必記：22°N, 114°E → 北半球（N）＋東半球（E），緊貼北回歸線（23.5°N）以南！"
+    },
+    {
+      id: "gg6", tier: 1, topic: "Part 1 · Urban Land Use 社區／機構土地利用",
+      q: "Public hospitals (e.g., Queen Mary Hospital), government offices, police stations, and secondary schools belong to which type of urban land use?",
+      opts: ["Commercial land use", "Institutional land use", "Recreational land use", "Industrial land use"],
+      ans: 1,
+      source: "YLLSS S.1 Geography Part 1 — Seven Types of Urban Land Use（香港七類城市土地利用）",
+      reason: "Institutional land use provides public and community services for residents, including schools, hospitals, public libraries, police/fire stations, and government offices. 【中文精解】醫院、學校、圖書館、警署及政府辦公大樓為市民提供公共與社區服務，屬於「社區／機構土地利用（Institutional land use）」。",
+      tip: "七類土地利用速配：醫院學校圖書館＝Institutional；公園球場＝Recreational；商廈銀行＝Commercial！"
+    },
+    {
+      id: "gg7", tier: 1, topic: "Part 1 · Urban Land Use 康樂土地利用",
+      q: "Victoria Park, Yuen Long Park, sports grounds, and public swimming pools belong to which type of urban land use?",
+      opts: ["Institutional land use", "Transport land use", "Recreational land use", "Residential land use"],
+      ans: 2,
+      source: "YLLSS S.1 Geography Part 1 — Seven Types of Urban Land Use（康樂土地利用）",
+      reason: "Recreational land use includes open green spaces and leisure/sports facilities—such as parks, playgrounds, football pitches, and swimming pools—where residents relax and exercise. 【中文精解】維多利亞公園、元朗公園、運動場及泳池供市民休憩康樂，屬於「康樂土地利用（Recreational land use）」。",
+      tip: "Parks / Sports pitches / Playgrounds＝Recreational land use（康樂土地利用）！"
+    },
+    {
+      id: "gg8", tier: 1, topic: "Part 1 · Commercial Core 中央商業區全稱",
+      q: "Central District on Hong Kong Island—where major banks, corporate headquarters, and five-star hotels cluster—is Hong Kong's commercial core. What is its FULL geographical term required in YLLSS exams?",
+      opts: ["Commercial Building District", "City Business Department", "Central Banking Division", "Central Business District"],
+      ans: 3,
+      source: "YLLSS S.1 Geography Part 1 — The Central Business District（校本強制全稱規定）",
+      reason: "The commercial core of a city is the 'Central Business District'. YLLSS Geography exams strictly penalise bare abbreviations like 'CBD' (0 marks or half marks)—always spell out 'Central Business District' in full! 【中文精解】城市核心商業區英文全稱為「Central Business District（中央商業區）」！元朗信義地理科明文規定必須寫全稱，只寫縮寫「CBD」會被扣分或零分！",
+      tip: "YLLSS 地理科防扣分鐵律：考試一律寫全稱「Central Business District」，絕不可只寫 CBD！"
+    },
+    {
+      id: "gg9", tier: 1, topic: "Part 1 · Urban Pollution 光污染",
+      q: "Bright, flashing LED billboards and commercial neon signboards shining directly into residential apartments in Mong Kok at night mainly cause:",
+      opts: ["Solid waste pollution", "Water pollution", "Light pollution", "Soil pollution"],
+      ans: 2,
+      source: "YLLSS S.1 Geography Part 1 — Urban Pollution Problems（城市污染問題）",
+      reason: "Excessive artificial lighting from giant LED screens and neon signs intruding into nearby residential flats disturbs residents' sleep and wastes energy—a classic Hong Kong case of 'light pollution'. 【中文精解】旺角、銅鑼灣等旺區巨型閃爍 LED 廣告屏與霓虹燈直射民居影響睡眠，屬於「光污染（Light pollution）」。",
+      tip: "商住混合旺區巨型閃爍廣告燈牌直射民居＝Light pollution（光污染）！"
+    },
+    {
+      id: "gg10", tier: 1, topic: "Part 1 · Land Supply 填海造地",
+      q: "Creating new flat land for housing, transport, and urban development by filling in shallow coastal waters is called:",
+      opts: ["Reclamation", "Urban decay", "Rehabilitation", "Congestion"],
+      ans: 0,
+      source: "YLLSS S.1 Geography Part 1 — Solutions to Land Shortage（填海造地）",
+      reason: "Because Hong Kong is very hilly with scarce natural flat land, the government has long used reclamation (filling in shallow coastal seabed, e.g., West Kowloon, Tseung Kwan O, Chek Lap Kok Airport) to create new flat land. 【中文精解】香港山多平地少，透過填平淺海造出新平地供興建房屋與基建（如將軍澳、西九龍、赤鱲角機場）稱為「填海（Reclamation）」。",
+      tip: "填淺海造平地＝Reclamation（填海）！"
+    },
+
+    // ===== TIER 2 (Q6-Q10 進階考點：10 題) =====
+    {
+      id: "gg11", tier: 2, topic: "World Geog · Polar Circles 南北極圈",
+      q: "Which pair correctly matches the two Polar Circles with their exact latitudes?",
+      opts: ["Arctic Circle: 23.5°N; Antarctic Circle: 23.5°S", "Arctic Circle: 66.5°N; Antarctic Circle: 66.5°S", "Arctic Circle: 66.5°S; Antarctic Circle: 66.5°N", "Arctic Circle: 90°N; Antarctic Circle: 90°S"],
+      ans: 1,
+      source: "YLLSS S.1 Geography Term 1 — Major Lines of Latitude（極圈與回歸線分辨）",
+      reason: "The Arctic Circle lies at 66.5°N (Northern Hemisphere) and the Antarctic Circle lies at 66.5°S (Southern Hemisphere). 23.5°N/S are the Tropics, and 90°N/S are the North and South Poles themselves. 【中文精解】北極圈（Arctic Circle）位於 66.5°N，南極圈（Antarctic Circle）位於 66.5°S；90°N／90°S 則是南北極點本身。",
+      tip: "極圈口訣：Arctic（字較短＝北極圈 66.5°N）｜Antarctic（字較長＝南極圈 66.5°S）！"
+    },
+    {
+      id: "gg12", tier: 2, topic: "Map Skills · Grid Reference 格網座標讀法",
+      q: "When reading a 4-figure or 6-figure grid reference on a Hong Kong topographic map, which reading rule MUST you follow?",
+      opts: ["Read Eastings first (west-to-east along the bottom), then Northings (south-to-north up the side)", "Read Northings first (up the side), then Eastings (along the bottom)", "Read from the top-right corner backwards to the bottom-left", "Read only the odd-numbered grid lines"],
+      ans: 0,
+      source: "YLLSS S.1 Geography Map Reading Skills — 4-Figure & 6-Figure Grid References（格網座標必考規則）",
+      reason: "Grid references ALWAYS list Eastings (vertical lines numbered from west to east) first, followed by Northings (horizontal lines numbered from south to north)—remembered as 'Along the corridor, then up the stairs!' 【中文精解】讀取四位或六位格網座標必須嚴守「先東行（Eastings，由左至右），後北行（Northings，由下至上）」的口訣！",
+      tip: "格網座標不倒置口訣：「先東行（打橫行）、後北行（向上行）」（Along the corridor, up the stairs）！"
+    },
+    {
+      id: "gg13", tier: 2, topic: "Map Skills · Map Scale 比例尺距離換算",
+      q: "On a standard Hong Kong topographic map with a scale of 1:20,000 (1 cm represents 200 m), what actual ground distance does a straight road measuring 4 cm on the map represent?",
+      opts: ["80 m", "200 m", "800 m (0.8 km)", "8,000 m (8 km)"],
+      ans: 2,
+      source: "YLLSS S.1 Geography Map Reading Skills — Representative Fraction & Actual Distance（1:20,000 比例尺計算）",
+      reason: "Scale 1:20,000 means 1 cm on the map = 20,000 cm on the ground = 200 m. Therefore 4 cm × 200 m = 800 m (0.8 km)! 【中文精解】1:20,000 即地圖上 1 cm 代表實際 20,000 cm ＝ 200 m（刪走兩個零變米！）。因此地圖 4 cm ＝ 4 × 200 m ＝ 800 m（0.8 km）！",
+      tip: "比例尺秒算技：把 1:20,000 刪去最後兩個 0 → 1 cm = 200 m！（1:5,000 → 1 cm = 50 m！）"
+    },
+    {
+      id: "gg14", tier: 2, topic: "Part 1 · Urban vs Rural 城市與鄉郊對比",
+      q: "Compared with rural areas in the New Territories, urban areas in Hong Kong generally have:\n(1) higher population density    (2) taller, closely packed buildings\n(3) more residents engaged in farming and fishing",
+      opts: ["(1) and (2) only", "(1) and (3) only", "(2) and (3) only", "(1), (2), and (3)"],
+      ans: 0,
+      source: "YLLSS S.1 Geography Part 1 — Urban Areas vs Rural Areas（城鄉特徵比較）",
+      reason: "Urban areas (e.g., Kowloon, northern Hong Kong Island) have very high population density (1), tall closely packed buildings (2), dense transport networks, and mainly commercial/service jobs. Farming and fishing (3) are primary activities found in rural areas. 【中文精解】城市地區（市區）具高人口密度 (1) 及密集高樓大廈 (2)，居民多從事工商業及服務業；務農與捕魚 (3) 則屬鄉郊地區（rural areas）特徵。",
+      tip: "城鄉速辨：Urban（市區）＝高密度＋高樓＋商業服務；Rural（鄉郊）＝低密度＋村屋農田魚塘！"
+    },
+    {
+      id: "gg15", tier: 2, topic: "Part 1 · Mixed Land Use 混合土地利用",
+      q: "Where in Hong Kong is 'mixed land use' (e.g., shops and workshops on lower floors directly beneath residential flats) MOST commonly found?",
+      opts: ["Inside country parks such as Tai Lam Country Park", "Inside planned industrial estates like Yuen Long Industrial Estate", "At Hong Kong International Airport in Chek Lap Kok", "In older inner-city districts such as Sham Shui Po, Mong Kok, and Wan Chai"],
+      ans: 3,
+      source: "YLLSS S.1 Geography Part 1 — Mixed Land Use in Old Urban Areas（舊區混合土地利用）",
+      reason: "Older urban districts like Sham Shui Po, Mong Kok, To Kwa Wan, and Wan Chai developed decades ago with little urban planning, so commercial shops, workshops, and residential flats are stacked together in the same building. 【中文精解】深水埗、旺角、土瓜灣及灣仔等早期缺乏完善規劃的舊市區，最常見下層商舖／工場、上層住宅的「混合土地利用（Mixed land use）」。",
+      tip: "混合土地利用（Mixed land use）高頻地點：深水埗、旺角、灣仔、土瓜灣等舊市區！"
+    },
+    {
+      id: "gg16", tier: 2, topic: "Part 1 · Land Use Conflict 土地利用衝突",
+      q: "Which of the following situations is the clearest example of 'land use conflict' in Hong Kong?",
+      opts: ["A public swimming pool built beside a community park", "A noisy car-repair workshop and metal factory located directly beneath residential flats", "An MTR station linked to a shopping mall by a covered footbridge", "A primary school located next to a public library"],
+      ans: 1,
+      source: "YLLSS S.1 Geography Part 1 — Urban Problems: Land Use Conflict（土地利用衝突）",
+      reason: "Land use conflict occurs when incompatible neighbouring land uses negatively affect each other—such as noisy, smoky car-repair workshops or factories operating right next to or underneath residential homes, creating noise, exhaust, and fire risks. 【中文精解】「土地利用衝突（Land use conflict）」指互不相容的土地用途緊鄰而互相干擾，最典型例子是喧鬧兼有油煙／易燃物的車房或金屬工場設於民居樓下！",
+      tip: "土地利用衝突經典畫面：Industrial/Workshop（工場／車房）緊貼 Residential（住宅）→ 噪音＋廢氣＋火警風險！"
+    },
+    {
+      id: "gg17", tier: 2, topic: "Part 1 · Urban Decay 市區老化",
+      q: "In older Kowloon districts, ageing tenement buildings (tong lau) with cracked peeling concrete walls, rusted window cages, poor sanitation, and narrow streets best illustrate:",
+      opts: ["Reclamation", "Suburbanisation", "Urban decay", "Buffer zoning"],
+      ans: 2,
+      source: "YLLSS S.1 Geography Part 1 — Urban Decay（市區老化特徵）",
+      reason: "Urban decay refers to the physical deterioration of old inner-city buildings and facilities—evidenced by peeling walls, exposed pipes, narrow congested streets, lack of open green space, and poor hygiene. 【中文精解】舊區唐樓外牆剝落、鐵窗生鏽、環境擠迫衛生欠佳且缺乏休憩綠地，統稱為「市區老化（Urban decay）」。",
+      tip: "Photo Evidence 認「Urban decay」三大線索：外牆剝落（peeling walls）、設施殘舊／喉管外露、街道狹窄缺綠地！"
+    },
+    {
+      id: "gg18", tier: 2, topic: "Part 1 · Urban Renewal 市區復修 vs 重建",
+      q: "Repairing cracked concrete walls, upgrading fire-safety equipment, and repainting an existing 50-year-old building WITHOUT tearing it down is an example of:",
+      opts: ["Urban redevelopment", "Urban rehabilitation", "Land reclamation", "Industrial relocation"],
+      ans: 1,
+      source: "YLLSS S.1 Geography Part 1 — Redevelopment vs Rehabilitation（重建與復修分辨）",
+      reason: "Urban rehabilitation repairs, maintains, and renovates existing old buildings to extend their lifespan without demolition, whereas urban redevelopment completely tears down dilapidated buildings to construct brand-new complexes. 【中文精解】不拆卸原樓宇，僅維修外牆、更新消防及翻新設施稱為「市區復修（Rehabilitation）」；把舊樓徹底清拆再起新廈才是「市區重建（Redevelopment）」！",
+      tip: "市區更新兩招速辨：Rehabilitation（復修＝不拆樓、維修翻新） vs Redevelopment（重建＝拆舊樓起新廈）！"
+    },
+    {
+      id: "gg19", tier: 2, topic: "Part 1 · Urban Planning 緩衝區作用",
+      q: "In newly planned districts such as Yuen Long Industrial Estate, why are lush belts of trees and parks planted between factories and nearby housing estates?",
+      opts: ["They act as green buffer zones to absorb noise and air pollutants and prevent land use conflict", "They increase land rent inside the industrial estate", "They block delivery trucks from entering the factories", "They convert the industrial estate into a Central Business District"],
+      ans: 0,
+      source: "YLLSS S.1 Geography Part 1 — Good Urban Planning & Buffer Zones（規劃與緩衝區）",
+      reason: "Green belts, parks, or institutional buildings placed between industrial and residential areas serve as 'buffer zones', separating incompatible land uses and absorbing noise and air pollutants. 【中文精解】在工業邨與住宅之間種植綠化帶或興建公園，可發揮「緩衝區（Buffer zone）」功能，分隔不相容土地用途並吸收噪音與空氣污染物，有效避免土地利用衝突！",
+      tip: "分隔工業區與住宅的綠化帶／公園＝Buffer zone（緩衝區）→ 減少土地利用衝突！"
+    },
+    {
+      id: "gg20", tier: 2, topic: "Part 1 · Noise Mitigation 隔音屏障",
+      q: "Installing tall acoustic panels along major Hong Kong expressways passing beside residential estates reduces traffic noise. What are these structures called?",
+      opts: ["Reclamation seawalls", "Drainage channels", "Traffic bottlenecks", "Noise barriers"],
+      ans: 3,
+      source: "YLLSS S.1 Geography Part 1 — Mitigating Traffic Noise Pollution（紓緩交通噪音措施）",
+      reason: "Noise barriers (and low-noise road surfacing) are installed along busy highways near housing estates (e.g., Tuen Mun Road, Yuen Long Highway) to block and deflect traffic noise from reaching residents' flats. 【中文精解】設於鄰近屋苑的高速公路旁的吸音／隔音板稱為「隔音屏障（Noise barriers）」，能阻擋及減低汽車噪音傳入民居。",
+      tip: "公路旁減噪音設施＝Noise barriers（隔音屏障）＋ Low-noise road surfacing（低噪音路面）！"
+    },
+
+    // ===== TIER 3 (Q11-Q15 滿分挑戰：10 題) =====
+    {
+      id: "gg21", tier: 3, topic: "Map Skills · Whole-Circle Bearing 整圓方位角",
+      q: "In map reading, whole-circle bearings are measured clockwise from North (000°). What is the whole-circle bearing of South-West (SW)?",
+      opts: ["045°", "135°", "225°", "315°"],
+      ans: 2,
+      source: "YLLSS S.1 Geography Map Reading Skills — 16 Compass Points & Whole-Circle Bearing（方位角換算）",
+      reason: "Measured clockwise from North (0°): East = 090°, South = 180°, West = 270°. South-West (SW) lies halfway between South (180°) and West (270°): 180° + 45° = 225°! 【中文精解】整圓方位角由正北（0°）起順時針量度：東 90°、南 180°、西 270°。西南（SW）在正南與正西正中：180° + 45° = 225°！（045°＝NE、135°＝SE、315°＝NW。）",
+      tip: "整圓方位角十字座標口訣：N=0°、E=90°、S=180°、W=270°；斜向角逐格加 45°（SW = 180° + 45° = 225°）！"
+    },
+    {
+      id: "gg22", tier: 3, topic: "Part 1 · CBD & Land Rent 中環高地租成因",
+      q: "Why are international banks, law firms, and luxury flagship stores concentrated in Central District despite extreme property costs?",
+      opts: ["Land rent in Central is the lowest in Hong Kong because buildings are tall", "Central has vast vacant farmland for horizontal factories", "Central has the highest accessibility and prestige, and these high-order commercial firms can afford the highest land rent", "The government bans all commercial offices outside Hong Kong Island"],
+      ans: 2,
+      source: "YLLSS S.1 Geography Part 1 — Accessibility, Competition & Land Rent in the CBD（可達度與地租）",
+      reason: "Central sits at the hub of Hong Kong's MTR, bus, ferry, and tunnel networks (highest accessibility) with scarce flat land. Intense competition drives land rent to the HIGHEST in Hong Kong—forcing skyscrapers to grow vertically—and only high-profit financial/commercial firms can afford it. 【中文精解】中環交通樞紐匯聚（可達度最高）、平地稀缺且競爭激烈，令地租成為全港最高（絕非最低！），迫使商廈向高空發展；唯獨高利潤的銀行、跨國企業與名店能負擔高昂地租並追求商業威望。",
+      tip: "CBD 高地租因果鏈：可達度最高（High accessibility）＋平地稀缺競爭大 → 地租最高 → 摩天大廈密集！"
+    },
+    {
+      id: "gg23", tier: 3, topic: "Part 1 · Urban Planning Evaluation 應否在中環建工業邨",
+      q: "Why should the HKSAR Government NOT build an industrial estate on a piece of vacant land in the Central Business District?",
+      opts: ["Central has no roads or public transport for workers", "Land rent is far too high for space-demanding factories, and heavy trucks/noise would cause severe land use conflict", "Industrial factories are completely illegal anywhere in Hong Kong", "Central District is a rural farming village with low land rent"],
+      ans: 1,
+      source: "YLLSS S.1 Geography Part 1 — DBQ Stance & Justification（校本立場題必考推理）",
+      reason: "Two core geographical reasons: (1) Economic—land rent in the Central Business District is the highest in Hong Kong, so placing low-profit, large-floor-area factories there wastes prime commercial land; (2) Environmental—factory noise, exhaust, and heavy trucks clash severely with prestigious offices and hotels. 【中文精解】絕不應在中央商業區興建工業邨：(1) 經濟原因——地租全港最貴，佔地大的工廠利潤遠低於金融商廈，極不划算；(2) 環境原因——貨車、噪音與廢氣會與周邊商廈酒店造成嚴重土地利用衝突！",
+      tip: "地理立場題滿分公式：「經濟（地租與土地效益）＋環境（土地利用衝突／污染）」雙角度作答！"
+    },
+    {
+      id: "gg24", tier: 3, topic: "Part 1 · New Towns 新市鎮與新發展區目的",
+      q: "Why has the HKSAR Government developed New Towns (e.g., Yuen Long, Sha Tin, Tin Shui Wai) and New Development Areas in the New Territories?\n(1) To ease overcrowding in the main urban areas\n(2) To provide better-planned housing and open spaces\n(3) To move all factories into Central District",
+      opts: ["(1) and (2) only", "(1) and (3) only", "(2) and (3) only", "(1), (2), and (3)"],
+      ans: 0,
+      source: "YLLSS S.1 Geography Part 1 — New Towns & New Development Areas（新市鎮規劃目標）",
+      reason: "New Towns and NDAs (like Yuen Long, Sha Tin, Tuen Mun, Kwu Tung North) decentralise population away from crowded Kowloon/HK Island (1) into well-planned, self-contained communities with housing, schools, parks, and separated industrial estates (2). 【中文精解】發展元朗、沙田、天水圍等新市鎮及新發展區，旨在分散舊市區擠迫人口 (1)，並提供規劃完善、配套齊全的居住環境與綠化休憩空間 (2)。",
+      tip: "新市鎮（New Towns）兩大核心目的：分散市區擠迫人口（Ease overcrowding）＋完善社區規劃！"
+    },
+    {
+      id: "gg25", tier: 3, topic: "Part 1 · Renewal Trade-offs 復修相比重建的優勢",
+      q: "What is a major advantage of URBAN REHABILITATION compared with full URBAN REDEVELOPMENT?",
+      opts: ["It completely tears down old districts to build 60-storey shopping malls", "It creates new flat land by filling in Victoria Harbour", "It turns residential flats into heavy industrial workshops", "Lower cost, less construction waste, and preserves neighbourhood social networks without displacing elderly residents"],
+      ans: 3,
+      source: "YLLSS S.1 Geography Part 1 — Comparing Redevelopment & Rehabilitation（重建與復修利弊比較）",
+      reason: "While redevelopment thoroughly solves severe structural decay and adds new flats, rehabilitation costs less, completes faster, generates much less construction waste, and preserves local character and elderly residents' community ties! 【中文精解】相比拆樓重建（Redevelopment），「復修（Rehabilitation）」成本較低、建築廢料少、工期較短，且能保留社區人情味與鄰里網絡，避免迫遷老街坊！",
+      tip: "復修三大優點：平（低成本）、環保（少建築廢料）、留人情（免迫遷、保留社區網絡）！"
+    },
+    {
+      id: "gg26", tier: 3, topic: "Part 1 · Housing Problem 劏房與房屋問題",
+      q: "Subdivided flats (tong fong / 劏房), rooftop huts, and long waiting times for public rental housing in Hong Kong mainly reflect which urban problem?",
+      opts: ["Excess vacant flat land in the city centre", "Housing shortage, high housing prices, and cramped living conditions", "Declining population across the New Territories", "Too many public parks replacing expressways"],
+      ans: 1,
+      source: "YLLSS S.1 Geography Part 1 — Housing Problems in Hong Kong（房屋短缺與居住擠迫）",
+      reason: "Because flat developable land is scarce and population is large, Hong Kong faces severe housing shortage and very high property prices/rents—forcing low-income households into tiny, poorly ventilated subdivided flats (tong fong). 【中文精解】「劏房（Subdivided flats）」與天台屋反映香港平地稀缺下出現的「房屋短缺（Housing shortage）、樓價租金高昂及居住環境擠迫」問題。",
+      tip: "劏房（Subdivided flats）＝房屋短缺（Housing shortage）＋高樓價＋狹窄居住環境的典型證據！"
+    },
+    {
+      id: "gg27", tier: 3, topic: "Part 1 · Traffic Congestion 隧道塞車成因",
+      q: "Which factors help explain severe peak-hour traffic congestion at Hong Kong's major tunnels (such as the Cross-Harbour Tunnel and Lion Rock Tunnel)?\n(1) Steady growth in licensed private cars    (2) Limited road space & tunnel bottlenecks\n(3) Daily commuters travelling between New Territories homes and urban workplaces",
+      opts: ["(1) and (2) only", "(1) and (3) only", "(2) and (3) only", "(1), (2), and (3)"],
+      ans: 3,
+      source: "YLLSS S.1 Geography Part 1 — Causes of Traffic Congestion（香港交通擠塞三大成因）",
+      reason: "All three interact during rush hours: private car numbers grew steadily (carrying few passengers per car), hilly terrain limits road widening while tunnels act as narrow bottlenecks, and massive New Territories–urban commuting peaks simultaneously! 【中文精解】香港紅隧、獅隧等繁忙時段擠塞三大成因齊集：(1) 私家車數量持續增長、(2) 山多路窄及隧道樽頸位（bottlenecks）、(3) 新界與市區跨區上班人流高度集中！",
+      tip: "交通擠塞三成因：私家車增（需求升）＋路窄隧道樽頸（供應有限）＋新界往市區職住分離！"
+    },
+    {
+      id: "gg28", tier: 3, topic: "Part 1 · Sustainable Solutions 城市問題與對策配對",
+      q: "Which pair of Hong Kong urban problem and sustainable government solution is CORRECTLY matched?",
+      opts: ["Solid waste pollution — Installing roadside noise barriers along expressways", "Roadside air pollution — Promoting electric vehicles (EVs) and expanding the MTR network", "Housing shortage — Raising First Registration Tax on private cars", "Traffic congestion — Dumping construction waste into landfills"],
+      ans: 1,
+      source: "YLLSS S.1 Geography Part 1 — Sustainable Urban Solutions（可持續城市對策配對）",
+      reason: "Electric vehicles (EVs) produce zero tailpipe exhaust and expanding the MTR shifts commuters off petrol vehicles—directly cutting roadside air pollution! Noise barriers tackle noise (not solid waste); car tax tackles congestion (not housing). 【中文精解】推廣電動車（零尾氣排放）及擴建港鐵網絡能直接減少路邊汽車廢氣，針對「路邊空氣污染（Roadside air pollution）」完全對應！",
+      tip: "對策精準配對：EV／港鐵 → 路邊空氣污染；隔音屏障 → 噪音；公屋／新市鎮／填海 → 房屋短缺！"
+    },
+    {
+      id: "gg29", tier: 3, topic: "Part 1 · Transport Policy 紓緩擠塞政策",
+      q: "Which combination of transport policies is MOST effective in easing traffic congestion in Hong Kong?",
+      opts: ["Expanding the MTR network and raising First Registration Tax / applying time-varying tunnel tolls", "Encouraging every household to buy two extra private cars", "Replacing all railway lines with narrow one-lane roads", "Removing all bus lanes and pedestrian footbridges"],
+      ans: 0,
+      source: "YLLSS S.1 Geography Part 1 — Sustainable Transport Measures（紓緩交通擠塞可持續對策）",
+      reason: "Relieving congestion requires BOTH 'pull' measures (expanding high-capacity, fast MTR and bus networks) and 'push' measures (higher First Registration Tax, electronic road pricing, or time-varying tunnel tolls to discourage unnecessary peak-hour private driving). 【中文精解】紓緩塞車必須「軟硬兼施」：一方面擴建高效集體運輸（港鐵／巴士專線），另一方面透過提高私家車首次登記稅、分時段隧道收費等措施控制私家車增長與分流繁忙車潮！",
+      tip: "治塞車雙管齊下：擴建港鐵（鼓勵公交）＋ 提高首次登記稅／分時段隧道收費（抑私家車）！"
+    },
+    {
+      id: "gg30", tier: 3, topic: "Exam Skills · YLLSS Marking 校本滿分答題法則",
+      q: "In YLLSS S.1 Geography exams, how are marks strictly awarded on a 2-mark structured question asking 'Identify the urban problem shown with photo evidence'?",
+      opts: ["2 marks for writing a short abbreviation without mentioning the photo", "2 marks for describing colours in the sky without naming any geographical term", "1 mark for naming the FULL geographical concept + 1 mark for citing a specific visual observation directly from the photo", "2 marks for copying the question stem word for word"],
+      ans: 2,
+      source: "YLLSS S.1 Geography Exam Marking Scheme — 1m Concept + 1m Photo Evidence Rule（校本評分法則）",
+      reason: "YLLSS Geography applies the strict '1 mark geographical concept (full term) + 1 mark specific photo/map evidence' split! Writing only the concept without concrete photo clues caps you at 1/2 marks. 【中文精解】元朗信義地理科凡見「with photo/map evidence」必行「1 分地理專有名詞（須寫全稱）＋ 1 分具體圖片／地圖證據」拆給制，只寫概念唔舉相中實證必扣一半！",
+      tip: "地理資料題滿分鐵律：「1 分準確全稱概念 ＋ 1 分相中／圖中具體線索」，缺一不可！"
+    }
   ]
 };
 
 // ==================== SUBJECT METADATA REGISTRY ====================
-const SUBJECT_KEYS = ["chist", "clang", "hist", "ces", "cl", "is"];
+const SUBJECT_KEYS = ["chist", "clang", "hist", "ces", "cl", "is", "geog"];
 const SUBJECT_META = {
   chist: {
     short: "中史",
@@ -3055,6 +3368,18 @@ const SUBJECT_META = {
     cardId: "cardIs",
     miniId: "miniIs",
     tabId: "lbTabIs"
+  },
+  geog: {
+    short: "GEOG",
+    name: "地理科 GEOG",
+    title: "🌍 地理科 Geography",
+    tag: "EMI · 上學期 World & Part 1",
+    desc: "全英文題目配中英雙語詳解！涵蓋：七大洲四大洋、經緯度與特殊緯線（赤道／南北回歸線／極圈）、地圖閱讀（格網座標／1:20,000 比例尺／方位角）、香港七類城市土地利用、中環中央商業區（Central Business District）與高地租、市區老化／土地衝突／交通擠塞及可持續對策。",
+    boardLabel: "地理科 GEOG 榜",
+    teacher: "地理科李老師 (Mr. Lee)",
+    cardId: "cardGeog",
+    miniId: "miniGeog",
+    tabId: "lbTabGeog"
   }
 };
 
@@ -3068,7 +3393,7 @@ let audioCtx = null;
 let lbActiveTab = "chist";
 let lastSubmissionPayload = null;
 let timerInterval = null;
-let cloudReadyMap = { chist: true, clang: true, hist: true, ces: true, cl: true, is: true };
+let cloudReadyMap = { chist: true, clang: true, hist: true, ces: true, cl: true, is: true, geog: true };
 let lastSyncTimeStr = "";
 
 let game = {
@@ -3721,7 +4046,7 @@ function updateLbSyncStatusText() {
   if (!statusEl) return;
   const boardLabel = (SUBJECT_META[lbActiveTab] && SUBJECT_META[lbActiveTab].boardLabel) || "排行榜";
   if (cloudReadyMap[lbActiveTab] === false) {
-    statusEl.textContent = `🟡 【${boardLabel}】待 Apps Script 更新六科「新版本」後自動同步（暫存本機榜）`;
+    statusEl.textContent = `🟡 【${boardLabel}】待 Apps Script 更新最新「新版本」後自動同步（暫存本機榜）`;
   } else if (lastSyncTimeStr) {
     statusEl.textContent = `🟢 雲端即時同步（更新於 ${lastSyncTimeStr}）`;
   }
@@ -3794,7 +4119,7 @@ function renderLeaderboardRows(rows, isLoading) {
     const emptyMsg = isLoading
       ? "☁️ 正在載入雲端排行榜……"
       : (cloudReadyMap[lbActiveTab] === false
-          ? `🏅 本機【${boardLabel}】暫無紀錄！開局挑戰即可保存本機紀錄；於 Google Apps Script 更新六科「新版本」後即與跨手機雲端即時同步！`
+          ? `🏅 本機【${boardLabel}】暫無紀錄！開局挑戰即可保存本機紀錄；於 Google Apps Script 更新最新「新版本」後即與跨手機雲端即時同步！`
           : "🏅 暫時未有挑戰紀錄，立即開局成為第一位登榜的百萬富翁吧！");
     listEl.innerHTML = `<div class="lb-empty">${emptyMsg}</div>`;
     return;
@@ -3854,7 +4179,7 @@ async function submitCloudScore(payload) {
       cloudReadyMap[payload.subject] = false;
       upsertLocalBoardRow(payload.subject, payload);
       banner.classList.add("warn");
-      banner.innerHTML = `⏳ <strong>成績已安全保存至本機【${subjLabel}】！</strong>請於 Google Apps Script 更新六科「新版本」後即啟用該科跨手機雲端同步。`;
+      banner.innerHTML = `⏳ <strong>成績已安全保存至本機【${subjLabel}】！</strong>請於 Google Apps Script 更新最新「新版本」後即啟用該科跨手機雲端同步。`;
     } else {
       throw new Error((json && json.error) || "Upload failed");
     }
