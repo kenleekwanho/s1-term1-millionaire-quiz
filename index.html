@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="theme-color" content="#060b24" />
-<title>中一上學期考試｜百萬富翁溫習大挑戰（中史・中文）</title>
+<title>中一上學期考試｜百萬富翁溫習大挑戰（中史・中文・歷史 EMI）</title>
 <style>
   :root {
     --bg-deep: #05091e;
@@ -441,6 +441,8 @@
   .q-diff {
     color: #7dd3fc;
     font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .q-text {
@@ -449,6 +451,7 @@
     line-height: 1.58;
     color: #ffffff;
     margin: 0;
+    white-space: pre-line;
   }
 
   /* Helper Panel (Phone a Friend / Audience Poll) */
@@ -887,19 +890,20 @@
   /* Cloud Leaderboard Modal */
   .lb-tabs {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
     margin-bottom: 10px;
   }
 
   .lb-tab {
-    padding: 10px 8px;
+    padding: 9px 4px;
     border-radius: 11px;
     border: 1.5px solid rgba(56, 189, 248, 0.45);
     background: rgba(15, 23, 42, 0.72);
     color: #cbd5e1;
-    font-size: 15.5px;
+    font-size: 14.5px;
     font-weight: 800;
+    white-space: nowrap;
     cursor: pointer;
     transition: background 0.15s, border-color 0.15s;
   }
@@ -1039,7 +1043,7 @@
       </div>
       <h1>中一上學期・百萬富翁</h1>
       <p>專為一月份上學期考試設計｜每題即時拆解<br />【答覆出處・解題原因・考點速記】</p>
-      <span class="badge-pill">元朗信義中學 S.1 上學期考核範圍（共 60 題精選題庫）</span>
+      <span class="badge-pill">元朗信義中學 S.1 上學期考核範圍（共 90 題精選題庫）</span>
     </div>
 
     <div class="subject-grid">
@@ -1063,6 +1067,17 @@
           涵蓋：精讀《楊修之死》《岳飛之少年時代》《背影》・記敘六要素與順／倒／插敘・人物描寫與借事抒情・一字多義・標點詞性・反語修辭・實用文家書・文言人稱代詞與虛詞（之也以安因何）。
         </div>
         <div class="subject-stats" id="statsClang"></div>
+      </button>
+
+      <button class="subject-card" id="cardHist" onclick="selectSubject('hist')">
+        <div class="card-top">
+          <div class="subject-name">🏛️ 歷史科 History</div>
+          <span class="subject-tag">EMI・Books 1–3</span>
+        </div>
+        <div class="subject-desc">
+          全英文題目配中英雙語詳解！涵蓋：Book 1 西曆紀年與石器時代・四大河谷古文明；Book 2 古埃及尼羅河、法老與社會金字塔、象形文字、木乃伊與太陽曆；Book 3 古希臘（雅典民主 vs 斯巴達尚武、希波戰爭、亞歷山大與希臘三哲）及古羅馬共和國與帝國。
+        </div>
+        <div class="subject-stats" id="statsHist"></div>
       </button>
     </div>
 
@@ -1201,8 +1216,9 @@
       <button class="icon-btn" onclick="closeLeaderboard()">✕ 關閉</button>
     </div>
     <div class="lb-tabs">
-      <button id="lbTabChist" class="lb-tab active" onclick="switchLeaderboardTab('chist')">📜 中國歷史榜</button>
-      <button id="lbTabClang" class="lb-tab" onclick="switchLeaderboardTab('clang')">📖 中國語文榜</button>
+      <button id="lbTabChist" class="lb-tab active" onclick="switchLeaderboardTab('chist')">📜 中史榜</button>
+      <button id="lbTabClang" class="lb-tab" onclick="switchLeaderboardTab('clang')">📖 中文榜</button>
+      <button id="lbTabHist" class="lb-tab" onclick="switchLeaderboardTab('hist')">🏛️ 歷史榜</button>
     </div>
     <div class="lb-meta-bar">
       <span id="lbSyncStatus">🟢 雲端即時同步中…</span>
@@ -1778,7 +1794,325 @@ const BANK = {
       reason: "元朗信義中一卷二明確規定：1. 丙部作文「不用抄題目，但須註明題號，否則會被扣分」；2. 字數不少於 300 字（標點符號計算在內）；3. 須避免真實個人資料，並提供 HKDSE 十個指定人名（英秀、一心、幼羚、家寶、念慈、思賢、有容、向華、修端、允行）；4. 評分按內容 40＋文句 30＋結構 20＋字體標點 10。",
       tip: "卷二防冤枉扣分四口訣：「寫題號、不抄題、滿 300 字、用指定人名」！",
     }
+  ],
+
+  // ------------------------------------------------------------------
+  // 歷史科 History (EMI)（30 題：上學期 Books 1–3）
+  // 涵蓋：Book 1 Stone Age & Intro to History、Book 2 Ancient Egypt (Nile Valley)、
+  // Book 3 Classical European Civilisation (Ancient Greece & Ancient Rome)
+  // ------------------------------------------------------------------
+  hist: [
+    // ===== TIER 1 (Q1-Q5 基礎必取：10 題) =====
+    {
+      id: "hi1", tier: 1, topic: "Book 1 · Intro to History 歷史入門",
+      q: "Historians divide the human past into 'prehistory' and 'historic times'. Which major breakthrough marked the beginning of historic times?",
+      opts: ["The discovery of fire", "The invention of writing", "The invention of the wheel", "The building of stone pyramids"],
+      ans: 1,
+      source: "YLLSS S.1 History Book 1 — Introduction to History & the Stone Age（上學期校本教科書第一冊）",
+      reason: "Prehistory refers to the long period before humans had written records; once writing was invented (around 4000–3000 BC), people could record events, laws, and daily life, marking the start of historic times. 【中文精解】「史前時代」與「信史（歷史）時代」的分界線就是「文字的發明（invention of writing）」，有了文字記載才進入歷史時期。",
+      tip: "分界鐵律：Prehistory（史前） vs Historic times（歷史時期）＝ Invention of Writing（文字發明）！"
+    },
+    {
+      id: "hi2", tier: 1, topic: "Book 1 · Historical Sources 史料分類",
+      q: "Which of the following is an example of a PRIMARY source for studying Ancient Egypt?",
+      opts: ["A stone tablet carved by an Egyptian scribe in 1500 BC", "A modern S.1 History textbook published in Hong Kong", "A 2025 documentary film about the Nile Valley", "An online encyclopaedia entry written last year"],
+      ans: 0,
+      source: "YLLSS S.1 History Book 1 — Primary and Secondary Sources（第一手與第二手史料）",
+      reason: "A primary source is first-hand evidence created during the historical period being studied (such as ancient inscriptions, artefacts, and diaries). Modern textbooks, documentaries, and encyclopaedias are secondary sources written long afterwards. 【中文精解】第一手史料（Primary source）必須是「當時留下的直接證據」（如公元前 1500 年埃及書吏刻寫的石碑）；現代教科書、紀錄片及百科全書均屬第二手史料。",
+      tip: "史料速辨：當時留下＝Primary（第一手）；後人整理研究＝Secondary（第二手）！"
+    },
+    {
+      id: "hi3", tier: 1, topic: "Book 1 · Early Civilisations 四大古文明",
+      q: "Which of the following is NOT one of the four earliest river-valley civilisations in the world?",
+      opts: ["The Fertile Crescent (Tigris & Euphrates)", "The Nile Valley (Ancient Egypt)", "The Danube Valley (Central Europe)", "The Indus Valley (South Asia)"],
+      ans: 2,
+      source: "YLLSS S.1 History Book 1 — Birth of Early Civilisations（四大河谷古文明）",
+      reason: "The four earliest river-valley civilisations emerged along the Fertile Crescent (Tigris & Euphrates), the Nile Valley (Egypt), the Indus Valley (India/Pakistan), and the Huanghe / Yellow River Valley (China). The Danube Valley in Central Europe was not one of them. 【中文精解】世界四大河谷古文明為：肥沃月彎（兩河流域）、尼羅河流域、印度河流域及黃河流域；中歐多瑙河（Danube）並非其中之一。",
+      tip: "四大古文明口訣：「肥沃兩河、埃及尼羅、印度河、中國黃河」（無多瑙河／亞馬遜河）！"
+    },
+    {
+      id: "hi4", tier: 1, topic: "Book 2 · River Nile 尼羅河之贈禮",
+      q: "Why did the ancient Greek historian Herodotus call Ancient Egypt 'the Gift of the Nile'?",
+      opts: ["Annual flooding left fertile dark silt for farming", "Gold nuggets washed onto the riverbanks every spring", "The river froze every winter to stop foreign armies", "The river flowed straight from Mount Olympus in Greece"],
+      ans: 0,
+      source: "YLLSS S.1 History Book 2 — Civilisation of the Nile Valley（第二冊：尼羅河文明）",
+      reason: "Although Egypt is mostly desert, the River Nile flooded regularly every year and deposited rich, dark fertile silt along its banks, providing water for irrigation, crops, and transport. 【中文精解】古希臘歷史學家希羅多德稱埃及為「尼羅河的贈禮」，因尼羅河每年定期泛濫，退水後留下肥沃的黑色淤泥（fertile dark mud / silt），令沙漠中得以發展農業與交通。",
+      tip: "Gift of the Nile 核心原因：Annual flooding（定期泛濫）→ Fertile silt（肥沃淤泥）→ Farming（農業）！"
+    },
+    {
+      id: "hi5", tier: 1, topic: "Book 2 · Pharaoh 古埃及法老",
+      q: "In Ancient Egypt, what title was given to the ruler who was worshipped as a living god with absolute political and religious power?",
+      opts: ["Consul", "Tribune", "Emperor", "Pharaoh"],
+      ans: 3,
+      source: "YLLSS S.1 History Book 2 — Government and the Pharaoh（法老統治）",
+      reason: "The Pharaoh was both the political king and a living god in Ancient Egypt, owning all land and holding absolute authority over laws, the army, and religion. Consuls and tribunes were Roman officials. 【中文精解】古埃及最高統治者稱為「法老（Pharaoh）」，集政治與宗教大權於一身，被視為神在人間的化身；Consul（執政官）與 Tribune（保民官）屬古羅馬官職。",
+      tip: "古埃及最高神王＝Pharaoh（法老），手持曲柄權杖（crook）與連枷，擁有絕對權力！"
+    },
+    {
+      id: "hi6", tier: 1, topic: "Book 2 · Egyptian Writing 莎草紙",
+      q: "What writing material did ancient Egyptian scribes produce by pressing reeds growing along the River Nile?",
+      opts: ["Silk scrolls", "Papyrus", "Clay bricks", "Bamboo slips"],
+      ans: 1,
+      source: "YLLSS S.1 History Book 2 — Writing and Achievements（書寫與成就）",
+      reason: "Ancient Egyptians cut, soaked, and pressed stalks of the papyrus reed growing along the Nile into flat sheets called papyrus, which is also the origin of the modern English word 'paper'. 【中文精解】古埃及書吏將尼羅河畔的紙莎草（papyrus reeds）壓製成「莎草紙（Papyrus）」來記錄稅收、法律與祈禱文，英文 Paper 一詞亦源於此。",
+      tip: "Egypt 寫字材料＝Papyrus（莎草紙）；古埃及文字＝Hieroglyphs（象形文字）！"
+    },
+    {
+      id: "hi7", tier: 1, topic: "Book 2 · Pyramids 金字塔用途",
+      q: "What was the main purpose of building the Great Pyramids (such as the Great Pyramid of Giza) in Ancient Egypt?",
+      opts: ["Public marketplaces for Nile grain merchants", "Military fortresses guarding the Mediterranean coast", "Royal tombs for Pharaohs and their afterlife treasures", "Amphitheatres for gladiator contests and plays"],
+      ans: 2,
+      source: "YLLSS S.1 History Book 2 — Religion, Afterlife, and Pyramids（宗教、來世與金字塔）",
+      reason: "The Pyramids were gigantic royal tombs built to protect the mummified bodies of Pharaohs (like Khufu) along with food, furniture, and treasures needed in the afterlife. 【中文精解】金字塔（Pyramids）是古埃及法老的皇家陵墓（royal tombs），用來安放木乃伊與陪葬品以供來世享用，絕非市場、軍堡或羅馬鬥獸場。",
+      tip: "金字塔＝Pharaoh 的 Royal Tomb（皇家陵墓），常考「非市場」是非題陷阱！"
+    },
+    {
+      id: "hi8", tier: 1, topic: "Book 3 · Ancient Greece 古希臘城邦",
+      q: "Why did Ancient Greece develop into many independent city-states (each called a 'polis') rather than one unified empire?",
+      opts: ["Mountainous terrain separated communities from one another", "A vast desert covered the entire Greek mainland", "Persian emperors forced every Greek village to split", "Freezing snowstorms blocked all Greek seas year-round"],
+      ans: 0,
+      source: "YLLSS S.1 History Book 3 — Classical European Civilisation: Ancient Greece（第三冊：古希臘）",
+      reason: "Greece consists of steep mountains and scattered Aegean islands, which made overland travel difficult and led each valley or coastal settlement to form its own independent city-state (polis) such as Athens and Sparta. 【中文精解】希臘多山多島（mountainous terrain），陸路交通阻隔，各地區遂發展出獨立自治的城邦（Polis），最著名為雅典與斯巴達。",
+      tip: "地理決定政治：Greece 多山多島 → 獨立城邦 Polis（雅典 Athens、斯巴達 Sparta）！"
+    },
+    {
+      id: "hi9", tier: 1, topic: "Book 3 · Greek Architecture 巴特農神廟",
+      q: "Which famous marble temple dedicated to the goddess Athena stands atop the Acropolis of Athens?",
+      opts: ["The Colosseum", "The Parthenon", "The Great Sphinx", "The Circus Maximus"],
+      ans: 1,
+      source: "YLLSS S.1 History Book 3 — Ancient Greek Art and Architecture（古希臘建築藝術）",
+      reason: "The Parthenon is the iconic marble temple built on the Acropolis of Athens to honour Athena, the city's patron goddess. The Colosseum and Circus Maximus are in Rome; the Great Sphinx is in Egypt. 【中文精解】矗立於雅典衛城（Acropolis）頂部、供奉雅典娜女神的大理石神廟為「巴特農神廟（The Parthenon）」；Colosseum（羅馬鬥獸場）屬古羅馬，Sphinx（獅身人面像）屬古埃及。",
+      tip: "古蹟對號入座：Egypt＝Pyramids/Sphinx；Athens＝Parthenon；Rome＝Colosseum/Aqueducts！"
+    },
+    {
+      id: "hi10", tier: 1, topic: "Book 3 · Ancient Rome 羅馬社會階層",
+      q: "In the early Roman Republic, what were the two main social classes of free Roman citizens?",
+      opts: ["Pharaohs and scribes", "Helots and ephors", "Philosophers and sailors", "Patricians (nobles) and plebeians (commoners)"],
+      ans: 3,
+      source: "YLLSS S.1 History Book 3 — Ancient Rome: Society of the Roman Republic（古羅馬社會）",
+      reason: "Free Roman citizens were divided into patricians (wealthy aristocratic landowners who initially controlled the government) and plebeians (ordinary farmers, artisans, and merchants who later won political rights). 【中文精解】羅馬共和國自由公民分為兩大階層：「貴族（Patricians）」與「平民（Plebeians）」。兩者長期鬥爭促成了保民官與《十二銅表法》的誕生。",
+      tip: "羅馬兩大公民階層：Patricians（貴族，P-a 似爸／貴族） vs Plebeians（平民，P-l 似普通百姓）！"
+    },
+
+    // ===== TIER 2 (Q6-Q10 進階考點：10 題) =====
+    {
+      id: "hi11", tier: 2, topic: "Book 1 · Century Conversion 西曆世紀換算",
+      q: "According to the Gregorian calendar, which of the following historical dates belongs to the 5th century BC?",
+      opts: ["510 BC", "490 BC", "399 BC", "AD 476"],
+      ans: 1,
+      source: "YLLSS S.1 History Book 1 — Counting Time: BC, AD, and Centuries（西曆與世紀換算）",
+      reason: "The 5th century BC runs from 500 BC to 401 BC, so 490 BC falls inside it. 510 BC is in the 6th century BC, 399 BC is in the 4th century BC, and AD 476 is in the 5th century AD (not BC!). 【中文精解】公元前 5 世紀（5th century BC）範圍是 500 BC 至 401 BC！490 BC 屬 5th century BC；510 BC 屬 6th century BC；399 BC 屬 4th century BC；AD 476 則是「公元後」5 世紀。",
+      tip: "世紀換算口訣：「去掉後兩位（十位及個位），前面數字 +1」（整百年除外），切記看清 BC 還是 AD！"
+    },
+    {
+      id: "hi12", tier: 2, topic: "Book 1 · Stone Age 新石器時代革命",
+      q: "Which lifestyle change best distinguishes the New Stone Age (Neolithic) from the Old Stone Age (Palaeolithic)?",
+      opts: ["Hunting wild animals and living in natural caves", "Forging iron swords and bronze war chariots", "Farming, domesticating animals, and living in permanent villages", "Building steam engines and stone aqueducts"],
+      ans: 2,
+      source: "YLLSS S.1 History Book 1 — Old, Middle, and New Stone Ages（舊／中／新石器時代比較）",
+      reason: "In the Old Stone Age, humans were nomadic hunter-gatherers using chipped stone tools and living in caves. In the New Stone Age, people polished stone tools, grew crops, domesticated animals, made pottery and woven cloth, and settled in permanent villages. 【中文精解】舊石器時代以「游牧狩獵採集＋打製石器＋居於洞穴」為主；新石器時代最大突破是「耕種、馴養家畜、磨製石器、製陶織布及建立永久村落」。",
+      tip: "新石器時代關鍵詞：Polished tools（磨製石器）＋ Farming（農耕）＋ Pottery（陶器）＋ Permanent villages（定居村落）！"
+    },
+    {
+      id: "hi13", tier: 2, topic: "Book 1 · Middle Stone Age 中石器時代",
+      q: "During the Middle Stone Age (Mesolithic), which new hunting and fishing inventions helped early humans obtain food more efficiently?",
+      opts: ["Bows, arrows, and fishing hooks", "Bronze spears and iron ploughs", "Gunpowder cannons and steel nets", "Paper maps and magnetic compasses"],
+      ans: 0,
+      source: "YLLSS S.1 History Book 1 — Middle Stone Age（中石器時代演進）",
+      reason: "In the Middle Stone Age, humans refined their stone tools into smaller points and invented bows and arrows for hunting agile game as well as fishing hooks and canoes for catching fish. Metals only appeared later in the Bronze and Iron Ages. 【中文精解】中石器時代（Middle Stone Age）是過渡期，人類開始使用弓箭（bows and arrows）及魚鈎（fishing hooks）提升狩獵與捕魚效率，但尚未懂得冶煉青銅或鐵器。",
+      tip: "石器三時代特徵：Old（打製石器＋用火）→ Middle（弓箭＋魚鈎）→ New（磨製石器＋農耕定居）！"
+    },
+    {
+      id: "hi14", tier: 2, topic: "Book 2 · Unification of Egypt 統一上下埃及",
+      q: "Which ruler unified Upper Egypt and Lower Egypt into a single kingdom around 3100 BC and set up his capital at Memphis?",
+      opts: ["Alexander the Great", "Julius Caesar", "Pericles", "King Menes"],
+      ans: 3,
+      source: "YLLSS S.1 History Book 2 — Rise of the Ancient Egyptian Kingdom（古埃及統一）",
+      reason: "Around 3100 BC, King Menes united the two kingdoms of Upper Egypt (south) and Lower Egypt (north/Nile Delta), established the capital at Memphis, and wore the Double Crown to symbolise unity. 【中文精解】約公元前 3100 年，「美尼斯王（King Menes）」統一上埃及（南方）與下埃及（北方三角洲），定都孟菲斯（Memphis），開啟古埃及統一王朝。",
+      tip: "統一埃及必背人物與首都：King Menes（美尼斯）統一 Upper & Lower Egypt，定都 Memphis（孟菲斯）！"
+    },
+    {
+      id: "hi15", tier: 2, topic: "Book 2 · Nile Irrigation 汲水桿",
+      q: "What simple irrigation device—consisting of a counterweighted wooden pole and bucket—did ancient Egyptian farmers use to lift water from the Nile into their fields?",
+      opts: ["Aqueduct", "Shaduf", "Chariot", "Sundial"],
+      ans: 1,
+      source: "YLLSS S.1 History Book 2 — Nile Farming and Irrigation（尼羅河灌溉工具）",
+      reason: "The shaduf was a hand-operated lever pole with a bucket on one end and a heavy counterweight on the other, enabling Egyptian farmers to lift water from the Nile or canals into higher irrigation ditches. Aqueducts were Roman stone water channels. 【中文精解】古埃及農民使用「汲水桿（Shaduf）」，利用槓桿與配重將尼羅河水吊起灌溉農田；Aqueduct（引水道）是古羅馬石拱工程，Sundial（日晷）是用來計時的。",
+      tip: "埃及引水工具＝Shaduf（汲水桿，圖表題常考！）；羅馬引水工程＝Aqueduct（石拱引水道）！"
+    },
+    {
+      id: "hi16", tier: 2, topic: "Book 2 · Hieroglyphs 羅塞塔石碑",
+      q: "Which archaeological discovery in 1799 allowed modern scholars to finally decipher ancient Egyptian hieroglyphs?",
+      opts: ["The Twelve Tables", "The Edwin Smith Papyrus", "The Rosetta Stone", "The Book of the Dead"],
+      ans: 2,
+      source: "YLLSS S.1 History Book 2 — Hieroglyphs and the Rosetta Stone（象形文字與羅塞塔石碑）",
+      reason: "The Rosetta Stone carried the same royal decree carved in three scripts—Egyptian hieroglyphs, Demotic, and Ancient Greek—which enabled French scholar Champollion to decode hieroglyphs in 1822. 【中文精解】「羅塞塔石碑（The Rosetta Stone）」同時刻有古埃及象形文字、世俗體及古希臘文三種文字，成為學者破譯象形文字的關鍵鑰匙！",
+      tip: "破譯象形文字（Hieroglyphs）的鑰匙＝The Rosetta Stone（羅塞塔石碑）！"
+    },
+    {
+      id: "hi17", tier: 2, topic: "Book 2 · Mummification 木乃伊與來世觀",
+      q: "Why did ancient Egyptians practise mummification on the bodies of Pharaohs and nobles?",
+      opts: ["They believed the soul needed a preserved body to enter and live in the afterlife", "They wanted to display skeletons in public Greek-style museums", "They had no desert land available to dig ordinary graves", "They copied the burial traditions of Roman emperors"],
+      ans: 0,
+      source: "YLLSS S.1 History Book 2 — Religion, Osiris, and Mummification（宗教與木乃伊）",
+      reason: "Ancient Egyptians believed in life after death (judged by Osiris with help from Anubis and the Book of the Dead). They preserved the body as a mummy so the soul could return to it in the afterlife. 【中文精解】古埃及人深信死後有「來世（afterlife）」（由冥神歐西里斯 Osiris 審判、阿努比斯 Anubis 秤心），必須將遺體製成木乃伊妥善保存，靈魂才能重返肉身獲得永生。",
+      tip: "木乃伊核心原因：Preserve the body（保存遺體）→ For the soul in the afterlife（供靈魂在來世重返）！"
+    },
+    {
+      id: "hi18", tier: 2, topic: "Book 3 · Athens vs Sparta 雅典與斯巴達比較",
+      q: "Which pair accurately contrasts the political system and main focus of Ancient Athens and Ancient Sparta?",
+      opts: ["Athens: military barracks & oligarchy; Sparta: direct democracy & arts", "Athens: direct democracy & arts/education; Sparta: military oligarchy (timarchy) & combat training", "Athens: ruled by Roman consuls; Sparta: ruled by an Egyptian Pharaoh", "Athens: banned trade & philosophy; Sparta: valued music & free debate"],
+      ans: 1,
+      source: "YLLSS S.1 History Book 3 — City-States: Athens and Sparta（雅典與斯巴達對比）",
+      reason: "Athens practised direct democracy (male citizens debating and voting in the Popular Assembly) and prized education, arts, philosophy, and maritime trade. Sparta was a military oligarchy (timarchy) where boys left home at age 7 for harsh military training. 【中文精解】雅典（Athens）行「直接民主制（direct democracy）」，重視文藝、哲學、教育與貿易；斯巴達（Sparta）行「軍事寡頭／尚武制（military oligarchy / timarchy）」，男童 7 歲即入軍營接受嚴酷訓練。",
+      tip: "希臘雙城記：Athens＝民主＋文藝哲學；Sparta＝尚武＋7 歲入伍＋寡頭統治！"
+    },
+    {
+      id: "hi19", tier: 2, topic: "Book 3 · Spartan Society 斯巴達希洛人",
+      q: "In Ancient Sparta, who were the 'helots'?",
+      opts: ["Five elected overseers who checked the Spartan kings", "Athenian navy commanders who fought the Persians", "Roman patricians who sat in the Senate", "State-owned enslaved labourers who farmed the land for Spartan citizens"],
+      ans: 3,
+      source: "YLLSS S.1 History Book 3 — Spartan Social Structure（斯巴達社會制度）",
+      reason: "Helots were conquered peoples kept as state-owned enslaved labourers who farmed the fields so that Spartan male citizens could devote their whole lives to military training. Fear of helot revolts also reinforced Sparta's strict army discipline. 【中文精解】「希洛人（Helots）」是斯巴達的國有奴隸農民，負責耕作養活斯巴達公民，令斯巴達男子專注練兵；同時因希洛人數眾多，斯巴達亦靠強大軍力防範其叛亂。",
+      tip: "斯巴達專有名詞：Helots（希洛人）＝國有農奴；Ephors＝監督官！"
+    },
+    {
+      id: "hi20", tier: 2, topic: "Book 3 · Greco-Persian Wars 希波戰爭",
+      q: "Why did rival city-states Athens and Sparta temporarily unite during the Greco-Persian Wars (499–449 BC)?",
+      opts: ["To conquer Ancient Egypt and seize the River Nile", "To overthrow Julius Caesar and the Roman Senate", "To defend the Greek city-states against the invading Persian Empire", "To divide Italy between Athens and Carthage"],
+      ans: 2,
+      source: "YLLSS S.1 History Book 3 — The Greco-Persian Wars（希波戰爭）",
+      reason: "Although Athens and Sparta were often rivals, they formed an alliance to resist the massive invasions of the Persian Empire (famous battles include Marathon and Salamis), eventually securing Greek independence. 【中文精解】雖然雅典與斯巴達平素競爭激烈，但在公元前 499–449 年的「希波戰爭（Greco-Persian Wars）」中，兩邦攜手聯合對抗入侵的波斯帝國，終保希臘獨立。",
+      tip: "希波戰爭（Greco-Persian Wars）：雅典（強海軍）＋斯巴達（強陸軍）聯手擊退波斯帝國！"
+    },
+
+    // ===== TIER 3 (Q11-Q15 滿分挑戰：10 題) =====
+    {
+      id: "hi21", tier: 3, topic: "Book 1 · Stone Age Transition 組合題",
+      q: "Which of the following developments marked the transition from the Old Stone Age to the New Stone Age?\n(1) Polishing stone tools    (2) Farming and pottery\n(3) Making bronze weapons  (4) Settling in permanent villages",
+      opts: ["(1), (2), and (3) only", "(1), (2), and (4) only", "(1), (3), and (4) only", "(2), (3), and (4) only"],
+      ans: 1,
+      source: "YLLSS S.1 History Book 1 — From Old Stone Age to New Stone Age（校本高頻組合選擇題）",
+      reason: "New Stone Age people polished stone tools (1), began farming, weaving, and pottery (2), and built permanent village settlements (4). Bronze weapons (3) belonged to the later Bronze Age, NOT the Stone Age! 【中文精解】(1) 磨製石器、(2) 農耕與陶器、(4) 永久村落均屬新石器時代成就；但 (3) 青銅武器屬於其後的「青銅器時代（Bronze Age）」，是最經典的組合題陷阱！",
+      tip: "石器時代排除法：凡見到 Bronze（青銅）或 Iron（鐵）必屬「金屬時代」，立即刪走！"
+    },
+    {
+      id: "hi22", tier: 3, topic: "Book 1 · Chronology 西曆時序排列",
+      q: "Arrange the following four historical dates in chronological order (from EARLIEST to LATEST):\n(1) 44 BC    (2) AD 476    (3) 2500 BC    (4) 490 BC",
+      opts: ["(3) → (4) → (1) → (2)", "(1) → (4) → (3) → (2)", "(3) → (1) → (4) → (2)", "(4) → (3) → (1) → (2)"],
+      ans: 0,
+      source: "YLLSS S.1 History Book 1 — BC/AD Timelines（時間線排序必考技能）",
+      reason: "For BC dates, a LARGER number is EARLIER (counting backwards towards Year 1); for AD dates, a larger number is later. Thus the earliest-to-latest order is 2500 BC (3) → 490 BC (4) → 44 BC (1) → AD 476 (2). 【中文精解】西曆排序鐵律：「BC 數字愈大愈早（倒數），AD 數字愈大愈遲（順數）」。因此正確時序為 2500 BC（金字塔時期）→ 490 BC（馬拉松戰役）→ 44 BC（凱撒遇刺）→ AD 476（西羅馬滅亡）。",
+      tip: "時間線口訣：「BC 愈大愈古早，AD 愈大愈接近今日」（例如 2500 BC 比 44 BC 早二千多年）！"
+    },
+    {
+      id: "hi23", tier: 3, topic: "Book 2 · Social Pyramid 古埃及社會金字塔",
+      q: "Which sequence shows the correct TOP-TO-BOTTOM order in the Ancient Egyptian social pyramid?",
+      opts: ["Pharaoh → Farmers → Scribes → Priests → Slaves", "Priests → Pharaoh → Craftsmen → Nobles → Slaves", "Pharaoh → Nobles & Priests → Scribes → Farmers → Slaves", "Pharaoh → Scribes → Slaves → Nobles → Farmers"],
+      ans: 2,
+      source: "YLLSS S.1 History Book 2 — Ancient Egyptian Social Hierarchy（古埃及社會金字塔）",
+      reason: "At the top was the Pharaoh, followed by Ministers/Nobles and Priests, then Scribes (highly respected because few people could read or write hieroglyphs), Craftsmen & Merchants, Farmers/Peasants, and Slaves at the very bottom. 【中文精解】古埃及社會金字塔由上至下：法老（Pharaoh）→ 官員貴族與祭司（Nobles & Priests）→ 書吏（Scribes，因極少人懂象形文字而地位高於農民）→ 工匠與商人 → 農民（Farmers）→ 奴隸（Slaves）。",
+      tip: "金字塔口訣：「法老頂尖 → 貴族祭司 → 書吏（識字受尊）→ 工匠農民 → 奴隸墊底」！"
+    },
+    {
+      id: "hi24", tier: 3, topic: "Book 2 · Egyptian Science 古埃及科學與醫學",
+      q: "Which of the following were genuine scientific, mathematical, or medical achievements of Ancient Egypt?\n(1) 365-day solar calendar    (2) Sundial and water clock\n(3) Edwin Smith Papyrus (surgery)  (4) Printing press",
+      opts: ["(1), (2), and (3) only", "(1), (2), and (4) only", "(1), (3), and (4) only", "(2), (3), and (4) only"],
+      ans: 0,
+      source: "YLLSS S.1 History Book 2 — Science, Calendar, and Medicine（古埃及科學與醫學成就）",
+      reason: "Ancient Egyptians created a 365-day solar calendar (1) based on the Sun and Nile floods, measured time with sundials and water clocks (2), used forearm/palm/finger units, and recorded surgical treatments in the Edwin Smith Papyrus (3). The printing press (4) was invented much later. 【中文精解】古埃及科學成就卓越：365 日太陽曆、日晷與水鐘計時、前臂／手掌長度單位，以及記載外科手術的《艾德溫・史密斯紙草書》（Edwin Smith Papyrus）；印刷機（printing press）則屬後世發明。",
+      tip: "古埃及四科學關鍵詞：365-day solar calendar（太陽曆）＋ Sundial/Water clock（計時）＋ Edwin Smith Papyrus（外科醫學）！"
+    },
+    {
+      id: "hi25", tier: 3, topic: "Book 3 · Athenian Democracy 雅典民主局限",
+      q: "Why do historians point out that Ancient Athenian direct democracy had clear limitations despite its remarkable achievements?",
+      opts: ["Adult male Athenian citizens were banned from speaking in the Assembly", "Hereditary kings ruled Athens for life without any citizen votes", "Only Spartan soldiers were permitted to vote on Athenian laws", "Women, foreign residents (metics), and enslaved people had no voting rights"],
+      ans: 3,
+      source: "YLLSS S.1 History Book 3 — Achievements and Limitations of Athenian Democracy（雅典民主成就與局限）",
+      reason: "While Athenian democracy pioneered direct citizen voting, open debate, and choosing officials by drawing lots, citizenship was restricted to adult males born to Athenian parents—excluding women, foreign residents (metics), and slaves, who made up the majority of the population. 【中文精解】雅典民主（Popular Assembly 公民大會＋抽籤任官）雖開現代民主先河，但有明顯局限：只有成年男性公民享有投票權，婦女（women）、外邦人（foreigners / metics）及奴隸（slaves）均被排除在外！",
+      tip: "DBQ 滿分必背：雅典民主「三類無權人士」＝Women（婦女）＋ Foreigners/Metics（外邦人）＋ Slaves（奴隸）！"
+    },
+    {
+      id: "hi26", tier: 3, topic: "Book 3 · Greek Philosophers 希臘三哲",
+      q: "Which of the following correctly matches one of the Three Great Ancient Greek Philosophers with his historical contribution?",
+      opts: ["Socrates — Tutored Alexander the Great in Macedonia", "Plato — Founded the Athenian Academy and wrote The Republic", "Aristotle — Designed and built the Great Pyramid of Giza", "Plato — Commanded the Persian army at the Battle of Marathon"],
+      ans: 1,
+      source: "YLLSS S.1 History Book 3 — Ancient Greek Philosophy: Socrates, Plato, Aristotle（希臘三哲）",
+      reason: "Plato (student of Socrates) founded the Athenian Academy and wrote 'The Republic' on ideal government. Socrates taught by asking probing questions (seeking truth, kindness, and beauty), while Aristotle (student of Plato) tutored Alexander the Great and advanced logic and science. 【中文精解】希臘三哲師徒相承：蘇格拉底（Socrates，提問法／追求真善美）→ 柏拉圖（Plato，創辦雅典學院 Academy、著《理想國》The Republic）→ 亞里士多德（Aristotle，亞歷山大大帝老師、邏輯與科學奠基人）。",
+      tip: "希臘三哲速配：Socrates＝提問法；Plato＝Academy＋《理想國》；Aristotle＝教亞歷山大＋邏輯科學！"
+    },
+    {
+      id: "hi27", tier: 3, topic: "Book 3 · Alexander the Great 亞歷山大帝國",
+      q: "How did Alexander the Great (356–323 BC) of Macedonia reshape the ancient Mediterranean and Near Eastern world?",
+      opts: ["He founded the Roman Republic and wrote the Twelve Tables", "He unified Upper and Lower Egypt and built the Great Sphinx", "He built a vast empire across Europe, Asia, and Africa, spreading Greek culture", "He destroyed Athens and abolished the Greek language across Asia"],
+      ans: 2,
+      source: "YLLSS S.1 History Book 3 — Empire of Alexander the Great（亞歷山大大帝與希臘化文化）",
+      reason: "Tutored by Aristotle, Alexander conquered Greece, Egypt, Persia, and lands reaching India, creating a transcontinental empire across Europe, Asia, and Africa and spreading Greek (Hellenistic) culture, language, and cities such as Alexandria. 【中文精解】馬其頓的亞歷山大大帝（Alexander the Great）建立橫跨歐、亞、非三洲的大帝國，將古希臘文化（Hellenistic / Greek culture）傳播至埃及、波斯及亞洲各地。",
+      tip: "亞歷山大大帝核心影響：橫跨「歐・亞・非」三洲帝國 → 傳播希臘文化（Spread of Greek culture）！"
+    },
+    {
+      id: "hi28", tier: 3, topic: "Book 3 · Roman Republic Checks 羅馬共和國制衡",
+      q: "In the Roman Republic, how did the political system prevent any single leader or class from abusing absolute power?",
+      opts: ["Two consuls served 1-year terms, and tribunes held veto power", "One hereditary Pharaoh ruled for life without any assemblies", "Only plebeians were allowed to sit in the Roman Senate", "Citizens drew lots every week to appoint an absolute dictator"],
+      ans: 0,
+      source: "YLLSS S.1 History Book 3 — Government of the Roman Republic（羅馬共和國權力制衡）",
+      reason: "The Roman Republic used checks and balances: two consuls were elected for only one year (and could check each other), the Senate and Popular Assembly shared law-making roles, and plebeian-elected tribunes held 'veto' power to block unfair decisions. 【中文精解】羅馬共和國設有多重制衡：每年選出兩位執政官（two consuls，任期 1 年、互相制衡）；元老院（Senate）與公民大會（Popular Assembly）分權；平民選出的保民官（tribunes）更擁有「否決權（veto power）」以保障平民權益。",
+      tip: "羅馬共和制衡三寶：Two Consuls（兩位執政官、1 年任期）＋ Senate/Assembly（兩院分權）＋ Tribunes' Veto（保民官否決權）！"
+    },
+    {
+      id: "hi29", tier: 3, topic: "Book 3 · Roman Law 十二銅表法",
+      q: "What was the historical significance of the 'Twelve Tables' (c. 450 BC) in the Roman Republic?",
+      opts: ["They were twelve Egyptian solar calendars written on papyrus", "They were Greek peace treaties signed with the Persian Empire", "They were twelve Roman emperors who ruled during the Pax Romana", "They were Rome's first written laws, displayed publicly to protect plebeians"],
+      ans: 3,
+      source: "YLLSS S.1 History Book 3 — Roman Law and the Twelve Tables（羅馬法與十二銅表法）",
+      reason: "Before the Twelve Tables, unwritten Roman laws were interpreted solely by patrician judges. Engraving Rome's first written code on twelve bronze tablets in the public Forum let plebeians know their legal rights and laid the foundation of Western law. 【中文精解】《十二銅表法》（The Twelve Tables）是古羅馬首部「成文法（first written laws）」，公開刻於廣場銅表上，防止貴族法官任意曲解法律，保障了平民權益，亦成為後世西方法律的重要基石。",
+      tip: "Twelve Tables（十二銅表法）＝Rome's FIRST written laws（古羅馬首部成文法）→ 公開保障平民！"
+    },
+    {
+      id: "hi30", tier: 3, topic: "Book 3 · Roman Empire 凱撒與羅馬帝國",
+      q: "Which statement about Julius Caesar and the Roman Empire is NOT correct?",
+      opts: ["Julius Caesar became dictator for life and was assassinated by senators in 44 BC", "The Western Roman Empire fell to Greek city-states in 44 BC", "Octavian (Augustus) became the first Roman Emperor in 27 BC, starting the Pax Romana", "The Roman Empire later split into Western and Eastern halves, and the Western Empire fell in AD 476"],
+      ans: 1,
+      source: "YLLSS S.1 History Book 3 — Julius Caesar, Augustus, and the Fall of Western Rome（共和轉帝國與西羅馬滅亡）",
+      reason: "Julius Caesar conquered Gaul, reformed land and the calendar, became dictator for life, and was assassinated in 44 BC. His adopted heir Octavian (Augustus) became the first emperor in 27 BC (ushering in the Pax Romana). The Western Roman Empire fell much later in AD 476 to Germanic/barbarian invasions—NOT to Greek city-states in 44 BC! 【中文精解】凱撒（Julius Caesar）征服高盧、推行改革並成終身獨裁官，於 44 BC 遇刺；屋大維（奧古斯都 Augustus）於 27 BC 成首任羅馬皇帝並開啟「羅馬和平（Pax Romana）」；帝國後來東西分裂，西羅馬帝國於 AD 476 年亡於蠻族入侵（絕非 44 BC 亡於希臘城邦）！",
+      tip: "羅馬三關鍵年份必背：44 BC（凱撒遇刺）→ 27 BC（奧古斯都建帝國）→ AD 476（西羅馬帝國滅亡）！"
+    }
   ]
+};
+
+// ==================== SUBJECT METADATA REGISTRY ====================
+const SUBJECT_KEYS = ["chist", "clang", "hist"];
+const SUBJECT_META = {
+  chist: {
+    short: "中史",
+    name: "中國歷史",
+    title: "📜 中國歷史科",
+    boardLabel: "中國歷史榜",
+    teacher: "中史科陳老師",
+    cardId: "cardChist",
+    statsId: "statsChist",
+    tabId: "lbTabChist"
+  },
+  clang: {
+    short: "中文",
+    name: "中國語文",
+    title: "📖 中國語文科",
+    boardLabel: "中國語文榜",
+    teacher: "中文科林老師",
+    cardId: "cardClang",
+    statsId: "statsClang",
+    tabId: "lbTabClang"
+  },
+  hist: {
+    short: "History",
+    name: "History 歷史科",
+    title: "🏛️ History 歷史科",
+    boardLabel: "歷史科 EMI 榜",
+    teacher: "History 科謝老師 (Mr. Tse)",
+    cardId: "cardHist",
+    statsId: "statsHist",
+    tabId: "lbTabHist"
+  }
 };
 
 // ==================== STATE & STORAGE ====================
@@ -1791,6 +2125,8 @@ let audioCtx = null;
 let lbActiveTab = "chist";
 let lastSubmissionPayload = null;
 let timerInterval = null;
+let histCloudReady = true;
+let lastSyncTimeStr = "";
 
 let game = {
   mode: "millionaire", // 'millionaire' | 'wrong'
@@ -1813,8 +2149,9 @@ function loadStore() {
   const def = {
     chist: { bestPrize: 0, mastered: [], wrong: [] },
     clang: { bestPrize: 0, mastered: [], wrong: [] },
+    hist: { bestPrize: 0, mastered: [], wrong: [] },
     profile: { name: "", classTag: "" },
-    cloudCache: { chist: [], clang: [] }
+    cloudCache: { chist: [], clang: [], hist: [] }
   };
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
@@ -1823,6 +2160,7 @@ function loadStore() {
       return {
         chist: Object.assign({}, def.chist, parsed.chist || {}),
         clang: Object.assign({}, def.clang, parsed.clang || {}),
+        hist: Object.assign({}, def.hist, parsed.hist || {}),
         profile: Object.assign({}, def.profile, parsed.profile || {}),
         cloudCache: Object.assign({}, def.cloudCache, parsed.cloudCache || {})
       };
@@ -1965,10 +2303,11 @@ function fmtMoney(n) {
 }
 
 function renderHomeStats() {
-  ["chist", "clang"].forEach(subj => {
+  SUBJECT_KEYS.forEach(subj => {
     const s = store[subj];
     const total = BANK[subj].length;
-    const el = document.getElementById(subj === "chist" ? "statsChist" : "statsClang");
+    const el = document.getElementById(SUBJECT_META[subj].statsId);
+    if (!el) return;
     el.innerHTML = `
       <span class="stat-chip">🏆 最高獎金：${fmtMoney(s.bestPrize)}</span>
       <span class="stat-chip">✅ 已掌握：${s.mastered.length}/${total} 題</span>
@@ -1977,7 +2316,7 @@ function renderHomeStats() {
   });
   const wrongCnt = store[selectedSubject].wrong.length;
   const btn = document.getElementById("btnWrongMode");
-  const subjLabel = selectedSubject === "chist" ? "中國歷史" : "中國語文";
+  const subjLabel = SUBJECT_META[selectedSubject].name;
   btn.textContent = wrongCnt > 0
     ? `📝 ${subjLabel}・錯題重溫特訓（${wrongCnt} 題待攻克）`
     : `📝 ${subjLabel}・錯題重溫特訓（暫無錯題）`;
@@ -1985,10 +2324,13 @@ function renderHomeStats() {
 }
 
 function selectSubject(subj) {
+  if (!SUBJECT_META[subj]) return;
   selectedSubject = subj;
   SFX.click();
-  document.getElementById("cardChist").classList.toggle("selected", subj === "chist");
-  document.getElementById("cardClang").classList.toggle("selected", subj === "clang");
+  SUBJECT_KEYS.forEach(k => {
+    const card = document.getElementById(SUBJECT_META[k].cardId);
+    if (card) card.classList.toggle("selected", k === subj);
+  });
   renderHomeStats();
 }
 
@@ -2056,7 +2398,7 @@ function startGame(mode) {
   document.getElementById("lifelinesBar").classList.toggle("hidden", mode !== "millionaire");
   document.getElementById("hudTimer").classList.toggle("hidden", mode !== "millionaire");
   document.getElementById("topTitle").textContent =
-    (selectedSubject === "chist" ? "📜 中國歷史科" : "📖 中國語文科") +
+    SUBJECT_META[selectedSubject].title +
     (mode === "wrong" ? "・錯題特訓" : "・百萬富翁");
 
   resetLifelineButtons();
@@ -2106,7 +2448,7 @@ function renderQuestion() {
     : "答對即移出錯題本";
 
   document.getElementById("hudSubjBadge").textContent =
-    game.subject === "chist" ? "中史" : "中文";
+    SUBJECT_META[game.subject].short;
 
   if (isMil) {
     document.getElementById("lifeWalk").disabled = (game.idx === 0 || game.revived);
@@ -2295,7 +2637,7 @@ function usePhone() {
 
   const q = game.questions[game.idx];
   const letters = ["A", "B", "C", "D"];
-  const teacher = game.subject === "chist" ? "中史科陳老師" : "中文科林老師";
+  const teacher = SUBJECT_META[game.subject].teacher;
   const conf = q.tier === 1 ? "九成半" : q.tier === 2 ? "八成半" : "八成";
   const hp = document.getElementById("helperPanel");
   hp.classList.remove("hidden");
@@ -2386,7 +2728,7 @@ function toggleLadder(show) {
 // ==================== CLOUD LEADERBOARD API ====================
 function openLeaderboard(subj) {
   SFX.click();
-  lbActiveTab = (subj === "chist" || subj === "clang") ? subj : selectedSubject;
+  lbActiveTab = SUBJECT_KEYS.includes(subj) ? subj : selectedSubject;
   document.getElementById("leaderboardModal").classList.remove("hidden");
   updateLeaderboardTabs();
   renderLeaderboardRows(store.cloudCache[lbActiveTab] || [], true);
@@ -2399,15 +2741,58 @@ function closeLeaderboard() {
 }
 
 function switchLeaderboardTab(subj) {
+  if (!SUBJECT_META[subj]) return;
   SFX.click();
   lbActiveTab = subj;
   updateLeaderboardTabs();
+  updateLbSyncStatusText();
   renderLeaderboardRows(store.cloudCache[lbActiveTab] || [], false);
 }
 
 function updateLeaderboardTabs() {
-  document.getElementById("lbTabChist").classList.toggle("active", lbActiveTab === "chist");
-  document.getElementById("lbTabClang").classList.toggle("active", lbActiveTab === "clang");
+  SUBJECT_KEYS.forEach(k => {
+    const tab = document.getElementById(SUBJECT_META[k].tabId);
+    if (tab) tab.classList.toggle("active", lbActiveTab === k);
+  });
+}
+
+function updateLbSyncStatusText() {
+  const statusEl = document.getElementById("lbSyncStatus");
+  if (!statusEl) return;
+  if (lbActiveTab === "hist" && !histCloudReady) {
+    statusEl.textContent = "🟡 歷史科雲端榜待 Apps Script 更新「新版本」後自動同步（暫存本機榜）";
+  } else if (lastSyncTimeStr) {
+    statusEl.textContent = `🟢 雲端即時同步（更新於 ${lastSyncTimeStr}）`;
+  }
+}
+
+function upsertLocalBoardRow(subj, payload) {
+  const list = Array.isArray(store.cloudCache[subj]) ? store.cloudCache[subj].slice() : [];
+  const acc = payload.total > 0 ? Math.round((payload.correct / payload.total) * 100) : 0;
+  const entry = {
+    name: payload.name,
+    classTag: payload.classTag || "",
+    prize: Number(payload.prize) || 0,
+    correct: Number(payload.correct) || 0,
+    total: Number(payload.total) || 15,
+    accuracy: acc,
+    durationSec: Math.max(1, Number(payload.durationSec) || 1),
+    revived: !!payload.revived
+  };
+  const key = (entry.name.toLowerCase() + "|" + entry.classTag.toLowerCase());
+  const existingIdx = list.findIndex(r => ((r.name || "").toLowerCase() + "|" + (r.classTag || "").toLowerCase()) === key);
+  if (existingIdx >= 0) {
+    const old = list[existingIdx];
+    const better = entry.prize > old.prize ||
+      (entry.prize === old.prize && entry.correct > old.correct) ||
+      (entry.prize === old.prize && entry.correct === old.correct && entry.durationSec < old.durationSec);
+    if (better) list[existingIdx] = entry;
+  } else {
+    list.push(entry);
+  }
+  list.sort((a, b) => (b.prize - a.prize) || (b.correct - a.correct) || (a.durationSec - b.durationSec));
+  store.cloudCache[subj] = list.slice(0, 50);
+  saveStore();
 }
 
 async function refreshLeaderboard() {
@@ -2422,9 +2807,15 @@ async function refreshLeaderboard() {
     if (json && json.ok && json.data) {
       store.cloudCache.chist = Array.isArray(json.data.chist) ? json.data.chist : [];
       store.cloudCache.clang = Array.isArray(json.data.clang) ? json.data.clang : [];
+      if (Array.isArray(json.data.hist)) {
+        histCloudReady = true;
+        store.cloudCache.hist = json.data.hist;
+      } else {
+        histCloudReady = false;
+      }
       saveStore();
-      const nowStr = new Date().toLocaleTimeString("zh-HK", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      statusEl.textContent = `🟢 雲端即時同步（更新於 ${nowStr}）`;
+      lastSyncTimeStr = new Date().toLocaleTimeString("zh-HK", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      updateLbSyncStatusText();
       renderLeaderboardRows(store.cloudCache[lbActiveTab] || [], false);
     } else {
       throw new Error("Bad payload");
@@ -2438,11 +2829,12 @@ async function refreshLeaderboard() {
 function renderLeaderboardRows(rows, isLoading) {
   const listEl = document.getElementById("lbList");
   if (!rows || rows.length === 0) {
-    listEl.innerHTML = `<div class="lb-empty">${
-      isLoading
-        ? "☁️ 正在載入雲端排行榜……"
-        : "🏅 暫時未有挑戰紀錄，立即開局成為第一位登榜的百萬富翁吧！"
-    }</div>`;
+    const emptyMsg = isLoading
+      ? "☁️ 正在載入雲端排行榜……"
+      : (lbActiveTab === "hist" && !histCloudReady
+          ? "🏛️ 本機歷史榜暫無紀錄！開局挑戰即可保存本機紀錄；於 Google Apps Script 更新「新版本」後即與跨手機雲端即時同步！"
+          : "🏅 暫時未有挑戰紀錄，立即開局成為第一位登榜的百萬富翁吧！");
+    listEl.innerHTML = `<div class="lb-empty">${emptyMsg}</div>`;
     return;
   }
 
@@ -2477,6 +2869,7 @@ async function submitCloudScore(payload) {
   banner.classList.remove("hidden", "ok", "warn");
   banner.innerHTML = "☁️ 正在將成績同步至跨手機雲端排行榜……";
 
+  const subjLabel = (SUBJECT_META[payload.subject] && SUBJECT_META[payload.subject].boardLabel) || "排行榜";
   try {
     const res = await fetch(CLOUD_API_URL, {
       method: "POST",
@@ -2486,19 +2879,25 @@ async function submitCloudScore(payload) {
     });
     const json = await res.json();
     if (json && json.ok) {
+      if (payload.subject === "hist") histCloudReady = true;
       if (Array.isArray(json.board)) {
         store.cloudCache[payload.subject] = json.board;
         saveStore();
       }
-      const subjLabel = payload.subject === "chist" ? "中國歷史榜" : "中國語文榜";
       banner.classList.add("ok");
       banner.innerHTML = json.rank
         ? `🎉 <strong>已成功登榜！</strong>「${escapeHtml(payload.name)}」目前在【${subjLabel}】排 <strong>第 ${json.rank} 名</strong>（共 ${json.totalPlayers} 位挑戰者）！`
         : `✅ <strong>成績已上傳至雲端【${subjLabel}】！</strong>`;
+    } else if (payload.subject === "hist" && json && /invalid subject/i.test(String(json.error || ""))) {
+      histCloudReady = false;
+      upsertLocalBoardRow("hist", payload);
+      banner.classList.add("warn");
+      banner.innerHTML = `⏳ <strong>成績已安全保存至本機【${subjLabel}】！</strong>請於 Google Apps Script 更新「新版本」後即啟用歷史科跨手機雲端同步。`;
     } else {
       throw new Error((json && json.error) || "Upload failed");
     }
   } catch (err) {
+    upsertLocalBoardRow(payload.subject, payload);
     banner.classList.add("warn");
     banner.innerHTML = `🟡 暫未能連接雲端排行榜（成績已安全保存於本機）。<button class="icon-btn gold" style="margin-left:8px;padding:4px 10px;font-size:13px;" onclick="retryCloudUpload()">🔄 重試上傳</button>`;
   }
